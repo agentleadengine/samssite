@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cold Email Partner Math</title>
+<meta name="description" content="Estimate the monthly inbox cost, setup fee, and interested replies for a cold email partnership with Sam.">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: offer on top, then a two-column tool (controls left, live bill right) that stacks on phones; comparison and timeline below. */
+:root {
+  --bg: #f4f6f8; --paper: #ffffff; --line: #dbe1e8; --ink: #101a26; --copy: #36424f; --dim: #64717f;
+  --accent: #1b56c4; --accent-soft: #e4ecfb; --mine: #b3541e; --mine-soft: #fbece2;
+  --good: #17713c; --good-soft: #e2f3e8; --warm: #8a6a10; --warm-soft: #f6efd3;
+  --display: "Space Grotesk", Inter, system-ui, sans-serif; --body: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e141b; --paper: #171f29; --line: #2b3643; --ink: #f1f4f8; --copy: #cfd6de; --dim: #96a2af;
+  --accent: #7fa8f5; --accent-soft: #1b2b47; --mine: #f0a274; --mine-soft: #3a2619;
+  --good: #6fd39a; --good-soft: #16301f; --warm: #e6cf7a; --warm-soft: #332d17; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e141b; --paper: #171f29; --line: #2b3643; --ink: #f1f4f8; --copy: #cfd6de; --dim: #96a2af;
+  --accent: #7fa8f5; --accent-soft: #1b2b47; --mine: #f0a274; --mine-soft: #3a2619;
+  --good: #6fd39a; --good-soft: #16301f; --warm: #e6cf7a; --warm-soft: #332d17; color-scheme: dark }
+body { background: var(--bg); color: var(--copy); font: 15.5px/1.55 var(--body);
+  padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1 { font: 700 clamp(28px, 5vw, 40px)/1.1 var(--display); color: var(--ink); margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font: 600 20px/1.25 var(--display); color: var(--ink); margin: 0; text-wrap: balance; }
+h3 { font: 600 14px/1.3 var(--body); color: var(--ink); margin: 0; }
+p { margin: 0; } .lede { max-width: 62ch; font-size: 17px; }
+.eyebrow { font: 600 11.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.head { display: flex; flex-direction: column; gap: 12px; }
+.free { display: inline-flex; align-self: flex-start; font-weight: 600; color: var(--good); background: var(--good-soft); padding: 6px 12px; border-radius: 999px; }
+.tool { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: start; }
+@media (max-width: 800px) { .tool { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.row label { font-weight: 600; color: var(--ink); }
+.big { font: 700 26px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.hint { font-size: 13px; color: var(--dim); }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+details summary { min-height: 44px; display: flex; align-items: center; }
+input[type=range] { min-height: 44px; }
+.chips button { font: 500 14px/1 var(--body); min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer; background: var(--paper); color: var(--copy); border: 1px solid var(--line); }
+.chips button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bill { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 800px) { .bill { position: static; } }
+.price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price b { font: 700 46px/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.lines { display: flex; flex-direction: column; }
+.lines div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.lines div span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+.split { display: flex; height: 14px; border-radius: 7px; overflow: hidden; }
+.split i { flex: 1; } .split .y { background: var(--accent); } .split .m { background: var(--mine); }
+.key { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; flex-wrap: wrap; }
+.key span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.key .y::before { background: var(--accent); } .key .m::before { background: var(--mine); }
+.eq { font: 500 14px/1.7 ui-monospace, "SF Mono", Menlo, monospace; background: var(--accent-soft); color: var(--ink); border-radius: 12px; padding: 14px 16px; overflow-wrap: anywhere; }
+.eq b { color: var(--accent); }
+.cmp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 800px) { .cmp { grid-template-columns: minmax(0, 1fr); } }
+.cmp .panel { gap: 10px; } .cmp .me { border-color: var(--accent); }
+.cmp .amt { font: 700 28px/1.1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.cmp ul { margin: 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.save { color: var(--good); font-weight: 600; }
+.time { display: grid; grid-template-columns: 3fr 4fr 5fr; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+@media (max-width: 800px) { .time { grid-template-columns: minmax(0, 1fr); } }
+.time div { padding: 14px 16px; min-width: 0; } .time .w { background: var(--warm-soft); color: var(--ink); } .time .r { background: var(--accent-soft); color: var(--ink); } .time .s { background: var(--good-soft); color: var(--ink); }
+.time small { display: block; color: var(--copy); }
+.fine { font-size: 13.5px; color: var(--dim); max-width: 75ch; display: flex; flex-direction: column; gap: 8px; }
+.fine a, .cta a { color: var(--accent); }
+details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+details .field { margin-top: 12px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.cta .go { background: var(--accent); color: var(--paper); text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <span class="eyebrow">For friends of Sam</span>
+    <h1>My AI runs your cold email for free. You pay for the inboxes.</h1>
+    <p class="lede">I have an AI system that runs cold email by itself: it builds the lists, writes the emails, sends them and sorts the replies. I run it for my own business, and I will run it for yours. For every inbox that sends for you, you pay for one more that sends for me. That is the whole deal.</p>
+    <span class="free">The leads are free. The work is free.</span>
+    <p class="hint">This is an experiment I am running with a few friends. You get whatever the system produces, with no promise on the number.</p>
+  </header>
+
+  <section class="tool" aria-label="Calculator">
+    <div class="panel">
+      <div class="field">
+        <h3>Your industry</h3>
+        <div class="chips" id="inds"></div>
+        <p class="hint" id="indnote"></p>
+      </div>
+      <div class="field">
+        <div class="row"><label for="leads">Leads you want each month</label><span class="big" id="leadsv"></span></div>
+        <input type="range" id="leads" min="1" max="20" step="1" value="5">
+        <p class="hint">A lead here is a person who replies and is interested.</p>
+      </div>
+      <div class="field">
+        <div class="row"><label for="budget">Money you want to spend each month</label><span class="big" id="budgetv"></span></div>
+        <input type="range" id="budget" min="7" max="700" step="7" value="49">
+        <p class="hint">The two sliders move together. Each $7 adds one inbox for you and one for me.</p>
+      </div>
+      <details>
+        <summary>Change the reply estimate</summary>
+        <div class="field">
+          <div class="row"><label for="rate">Interested replies per 1,000 emails</label><span class="big" id="ratev"></span></div>
+          <input type="range" id="rate" min="0.1" max="5" step="0.1" value="0.6">
+          <p class="hint">From 2025 and 2026 campaign studies that count only real people who reply interested: a slow campaign gets about 0.1 per 1,000 emails, a typical one about 0.6, a good one about 3. Zero is possible. After your first full month we use your real number.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel bill">
+      <div>
+        <div class="price"><b id="monthly"></b><span>a month</span></div>
+        <p class="hint">plus <span id="setup"></span> once to set up (<span id="setupwhy"></span>). First month: <span id="first"></span>.</p>
+      </div>
+      <div class="field">
+        <div class="split" id="split" aria-hidden="true"><i class="y"></i><i class="m"></i></div>
+        <div class="key"><span class="y" id="yk"></span><span class="m" id="mk"></span></div>
+      </div>
+      <div class="lines">
+        <div><span>Emails sent for you each month</span><span id="emails"></span></div>
+        <div><span>People reached (about 2 emails each)</span><span id="people"></span></div>
+        <div><span>Estimated interested replies</span><span id="est"></span></div>
+        <div><span>Slow month to good month</span><span id="rng"></span></div>
+        <div><span>Your cost per lead</span><span id="cpl"></span></div>
+        <div><span>What you pay me</span><span>$0</span></div>
+      </div>
+      <div class="eq" id="eq" aria-label="The equation with your numbers"></div>
+    </div>
+  </section>
+
+  <section class="field">
+    <h2>What the same thing costs other ways</h2>
+    <div class="cmp">
+      <div class="panel me"><h3>With me</h3><div class="amt" id="c-me"></div>
+        <ul><li>Your inboxes plus mine</li><li>Sending software: mine</li><li>Lists, writing, sending, reply sorting: my AI</li><li>Your time: answering the interested replies</li></ul></div>
+      <div class="panel"><h3>Do it yourself</h3><div class="amt" id="c-diy"></div>
+        <ul><li id="d-inb"></li><li id="d-soft"></li><li>Lead lists with checking: about $99 a month</li><li id="d-time"></li></ul>
+        <div class="field"><div class="row"><label for="hour" class="hint">What an hour of your time is worth</label><span id="hourv" class="hint"></span></div>
+        <input type="range" id="hour" min="0" max="150" step="5" value="50"></div>
+        <p class="save" id="s-diy"></p></div>
+      <div class="panel"><h3>Hire an agency</h3><div class="amt">$1,500 to $10,000</div>
+        <ul><li>Published monthly retainers in 2026</li><li>The cheapest ones add about $4,500 up front</li><li>Inboxes and tools often billed on top</li></ul>
+        <p class="save" id="s-ag"></p></div>
+    </div>
+  </section>
+
+  <section class="field">
+    <h2>When the leads start</h2>
+    <div class="time">
+      <div class="w"><b>Weeks 1 to 3</b><small>New inboxes warm up. Nothing is sent to your market yet, so expect no leads in month one.</small></div>
+      <div class="r"><b>Month 2</b><small>Sending starts slow and climbs: 5 emails a day from each inbox, then 10, then 15. Expect a partial month.</small></div>
+      <div class="s"><b>Month 3 onward</b><small>Full speed: 15 emails a day from each inbox, Monday to Friday. The calculator shows a full-speed month.</small></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <a class="go" href="https://samuelochoa.com/contact" target="_blank" rel="noopener">Tell Sam your numbers</a>
+    <span>Sending and tracking runs on <a href="https://salesblink.io/" target="_blank" rel="noopener">SalesBlink</a>.</span>
+  </section>
+
+  <section class="fine">
+    <p><b>How the math works.</b> One inbox sends 15 emails a day, 5 days a week, which is about 325 a month. That count includes follow-ups, so each person gets about 2 emails. Inboxes cost $3.50 each and bill every four weeks. Setup is paid once: $97 to start, plus $12 for each domain, and one domain holds 3 inboxes.</p>
+    <p><b>What is an estimate.</b> The number of leads. Nobody can promise replies, and a month with none can happen. The inbox count, the email volume and the bill are exact.</p>
+    <p><b>Why I do this for free.</b> I get the same number of inboxes for my own outreach. That is my side of the trade.</p>
+    <p>Reply estimate: 2025 and 2026 campaign data published by Sales.co, Danish Lead Co, TomorrowLab and Belkins, counted per email sent with automatic replies removed. There is no solid data by industry, so all five start at the same number. Prices: SalesBlink, Findymail and agency pages, checked December 2026. Hours for doing it yourself (5 a week) is my estimate.</p>
+  </section>
+</div>
+
+<script>
+const PER = 15 * 5 * 52 / 12, INBOX = 3.5, SETUP = 97, DATA = 99, HOURS = 5 * 52 / 12;
+const INDS = [
+  { id: "re", name: "Real estate", rate: 0.6, note: "We would email team leads, brokers and agents in your area." },
+  { id: "np", name: "Nonprofit", rate: 0.6, note: "We would email local business owners, sponsors and foundation contacts." },
+  { id: "ds", name: "Designers", rate: 0.6, note: "We would email founders and marketing leads who need brand or web work." },
+  { id: "hs", name: "Home services", rate: 0.6, note: "We would email property managers, builders and commercial clients." },
+  { id: "ge", name: "General", rate: 0.6, note: "Any business that sells to other businesses." } ];
+const $ = id => document.getElementById(id), usd = n => "$" + n.toLocaleString("en-US", { maximumFractionDigits: n % 1 ? 2 : 0, minimumFractionDigits: n % 1 ? 2 : 0 });
+const leads = $("leads"), budget = $("budget"), rate = $("rate"), hour = $("hour");
+let ind = "ge", n = 7;
+const perLead = () => PER * rate.value / 1000;
+function fromLeads() { n = Math.min(100, Math.max(1, Math.ceil(leads.value / perLead()))); budget.value = n * 7; draw(); }
+function fromBudget() { n = budget.value / 7; leads.value = Math.min(20, Math.max(1, Math.round(n * perLead()))); draw(); }
+function draw() {
+  const est = n * perLead(), monthly = n * 2 * INBOX, emails = Math.round(n * PER);
+  const lo = n * PER * 0.0001, hi = n * PER * 0.003, f = v => v < 10 ? v.toFixed(1) : Math.round(v);
+  $("rng").textContent = f(lo) + " to " + f(hi);
+  $("leadsv").textContent = leads.value; $("budgetv").textContent = usd(monthly); $("ratev").textContent = (+rate.value).toFixed(1);
+  const doms = Math.ceil(n * 2 / 3), setup = SETUP + doms * 12;
+  $("setup").textContent = usd(setup); $("setupwhy").textContent = `$97 to start, plus ${doms} ${doms == 1 ? "domain" : "domains"} at $12`;
+  $("monthly").textContent = usd(monthly); $("first").textContent = usd(monthly + setup);
+  $("yk").textContent = n + (n == 1 ? " inbox sends for you" : " inboxes send for you"); $("mk").textContent = n + (n == 1 ? " inbox sends for me" : " inboxes send for me");
+  $("emails").textContent = emails.toLocaleString("en-US"); $("people").textContent = "about " + Math.round(emails / 2).toLocaleString("en-US");
+  $("est").textContent = "about " + (est < 10 ? est.toFixed(1) : Math.round(est));
+  $("cpl").textContent = "about " + usd(Math.round(monthly / est * 100) / 100);
+  $("eq").innerHTML = `<b>${n}</b> inboxes &times; 325 emails &times; ${(+rate.value).toFixed(1)} per 1,000 = <b>${est < 10 ? est.toFixed(1) : Math.round(est)}</b> leads<br>(<b>${n}</b> yours + <b>${n}</b> mine) &times; $3.50 = <b>${usd(monthly)}</b> a month`;
+  const time = Math.round(HOURS * hour.value), soft = emails <= 10000 ? 29 : 99, diy = n * INBOX + soft + DATA + time;
+  $("d-soft").textContent = `Sending software: $${soft} a month (SalesBlink)`;
+  $("hourv").textContent = usd(+hour.value); $("c-me").textContent = usd(monthly) + " a month"; $("c-diy").textContent = usd(Math.round(diy)) + " a month";
+  $("d-inb").textContent = `Your ${n} ${n == 1 ? "inbox" : "inboxes"}: ${usd(n * INBOX)} a month`;
+  $("d-time").textContent = `Your time: about 5 hours a week, worth ${usd(time)} a month`;
+  const sd = Math.round(diy - monthly);
+  $("s-diy").textContent = sd >= 0 ? `You save about ${usd(sd)} a month with me.` : `In cash, doing it yourself is ${usd(-sd)} a month cheaper.`;
+  $("s-ag").textContent = `You save at least ${usd(Math.max(0, 1500 - monthly))} a month with me.`;
+  const i = INDS.find(x => x.id == ind); $("indnote").textContent = i.note + " Every industry starts at the same estimate until we have your real numbers.";
+  document.querySelectorAll("#inds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id == ind)));
+}
+for (const i of INDS) { const b = document.createElement("button"); b.type = "button"; b.id = "ind-" + i.id; b.dataset.id = i.id; b.textContent = i.name;
+  b.onclick = () => { ind = i.id; rate.value = i.rate; fromLeads(); }; $("inds").append(b); }
+leads.oninput = fromLeads; budget.oninput = fromBudget; rate.oninput = fromLeads; hour.oninput = draw;
+fromLeads();
+</script>
+</body>
+</html>
