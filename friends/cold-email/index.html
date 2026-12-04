@@ -145,9 +145,7 @@ details .field { margin-top: 12px; }
       <div class="panel me"><h3>With me</h3><div class="amt" id="c-me"></div>
         <ul><li>Your inboxes plus mine</li><li>Sending software: mine</li><li>Lists, writing, sending, reply sorting: my AI</li><li>Your time: answering the interested replies</li></ul></div>
       <div class="panel"><h3>Do it yourself</h3><div class="amt" id="c-diy"></div>
-        <ul><li id="d-inb"></li><li id="d-soft"></li><li>Lead lists with checking: about $99 a month</li><li id="d-time"></li></ul>
-        <div class="field"><div class="row"><label for="hour" class="hint">What an hour of your time is worth</label><span id="hourv" class="hint"></span></div>
-        <input type="range" id="hour" min="0" max="150" step="5" value="50"></div>
+        <ul><li id="d-inb"></li><li id="d-soft"></li><li>Lead lists with checking: about $99 a month</li><li>Your time: about 5 hours a week</li></ul>
         <p class="save" id="s-diy"></p></div>
       <div class="panel"><h3>Hire an agency</h3><div class="amt">$1,500 to $10,000</div>
         <ul><li>Published monthly retainers in 2026</li><li>The cheapest ones add about $4,500 up front</li><li>Inboxes and tools often billed on top</li></ul>
@@ -186,7 +184,7 @@ const INDS = [
   { id: "hs", name: "Home services", rate: 0.6, note: "We would email property managers, builders and commercial clients." },
   { id: "ge", name: "General", rate: 0.6, note: "Any business that sells to other businesses." } ];
 const $ = id => document.getElementById(id), usd = n => "$" + n.toLocaleString("en-US", { maximumFractionDigits: n % 1 ? 2 : 0, minimumFractionDigits: n % 1 ? 2 : 0 });
-const leads = $("leads"), budget = $("budget"), rate = $("rate"), hour = $("hour");
+const leads = $("leads"), budget = $("budget"), rate = $("rate");
 let ind = "ge", n = 7;
 const perLead = () => PER * rate.value / 1000;
 function fromLeads() { n = Math.min(100, Math.max(1, Math.ceil(leads.value / perLead()))); budget.value = n * 7; draw(); }
@@ -204,20 +202,20 @@ function draw() {
   $("est").textContent = "about " + (est < 10 ? est.toFixed(1) : Math.round(est));
   $("cpl").textContent = "about " + usd(Math.round(monthly / est * 100) / 100);
   $("eq").innerHTML = `<b>${n}</b> inboxes &times; 325 emails &times; ${(+rate.value).toFixed(1)} per 1,000 = <b>${est < 10 ? est.toFixed(1) : Math.round(est)}</b> leads<br>(<b>${n}</b> yours + <b>${n}</b> mine) &times; $3.50 = <b>${usd(monthly)}</b> a month`;
-  const time = Math.round(HOURS * hour.value), soft = emails <= 10000 ? 29 : 99, diy = n * INBOX + soft + DATA + time;
+  const soft = emails <= 10000 ? 29 : 99, diy = n * INBOX + soft + DATA;
   $("d-soft").textContent = `Sending software: $${soft} a month (SalesBlink)`;
-  $("hourv").textContent = usd(+hour.value); $("c-me").textContent = usd(monthly) + " a month"; $("c-diy").textContent = usd(Math.round(diy)) + " a month";
+  $("c-me").textContent = usd(monthly) + " a month"; $("c-diy").textContent = usd(Math.round(diy)) + " a month";
   $("d-inb").textContent = `Your ${n} ${n == 1 ? "inbox" : "inboxes"}: ${usd(n * INBOX)} a month`;
-  $("d-time").textContent = `Your time: about 5 hours a week, worth ${usd(time)} a month`;
+
   const sd = Math.round(diy - monthly);
-  $("s-diy").textContent = sd >= 0 ? `You save about ${usd(sd)} a month with me.` : `In cash, doing it yourself is ${usd(-sd)} a month cheaper.`;
+  $("s-diy").textContent = sd >= 0 ? `With me you save about ${usd(sd)} a month and about 5 hours a week.` : `In cash, doing it yourself is ${usd(-sd)} a month cheaper, but it takes about 5 hours a week.`;
   $("s-ag").textContent = `You save at least ${usd(Math.max(0, 1500 - monthly))} a month with me.`;
   const i = INDS.find(x => x.id == ind); $("indnote").textContent = i.note + " Every industry starts at the same estimate until we have your real numbers.";
   document.querySelectorAll("#inds button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id == ind)));
 }
 for (const i of INDS) { const b = document.createElement("button"); b.type = "button"; b.id = "ind-" + i.id; b.dataset.id = i.id; b.textContent = i.name;
   b.onclick = () => { ind = i.id; rate.value = i.rate; fromLeads(); }; $("inds").append(b); }
-leads.oninput = fromLeads; budget.oninput = fromBudget; rate.oninput = fromLeads; hour.oninput = draw;
+leads.oninput = fromLeads; budget.oninput = fromBudget; rate.oninput = fromLeads;
 fromLeads();
 </script>
 </body>
