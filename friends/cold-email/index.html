@@ -56,6 +56,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
 .lines { display: flex; flex-direction: column; }
 .lines div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 .lines div span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+.lines .tot { border-top: 2px solid var(--ink); } .lines .tot span { color: var(--ink); font-weight: 700; }
 .split { display: flex; height: 14px; border-radius: 7px; overflow: hidden; }
 .split i { flex: 1; } .split .y { background: var(--accent); } .split .m { background: var(--mine); }
 .key { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; flex-wrap: wrap; }
@@ -127,14 +128,15 @@ details .field { margin-top: 12px; }
         <div class="split" id="split" aria-hidden="true"><i class="y"></i><i class="m"></i></div>
         <div class="key"><span class="y" id="yk"></span><span class="m" id="mk"></span></div>
       </div>
-      <div class="lines">
+      <div class="field"><h3>Your bill, item by item</h3><div class="lines" id="items"></div></div>
+      <div class="field"><h3>What that buys</h3><div class="lines">
         <div><span>Emails sent for you each month</span><span id="emails"></span></div>
         <div><span>People reached (about 2 emails each)</span><span id="people"></span></div>
         <div><span>Estimated interested replies</span><span id="est"></span></div>
         <div><span>Slow month to good month</span><span id="rng"></span></div>
         <div><span>Your cost per lead</span><span id="cpl"></span></div>
         <div><span>What you pay me</span><span>$0</span></div>
-      </div>
+      </div></div>
       <div class="eq" id="eq" aria-label="The equation with your numbers"></div>
     </div>
   </section>
@@ -143,9 +145,9 @@ details .field { margin-top: 12px; }
     <h2>What the same thing costs other ways</h2>
     <div class="cmp">
       <div class="panel me"><h3>With me</h3><div class="amt" id="c-me"></div>
-        <ul><li>Your inboxes plus mine</li><li>Sending software: mine</li><li>Lists, writing, sending, reply sorting: my AI</li><li>Your time: answering the interested replies</li></ul></div>
+        <ul><li>Your inboxes plus mine</li><li>Sending software: mine</li><li>Lists, writing, sending, reply sorting: my AI</li><li>Your time: answering the interested replies</li><li id="m-once"></li></ul></div>
       <div class="panel"><h3>Do it yourself</h3><div class="amt" id="c-diy"></div>
-        <ul><li id="d-inb"></li><li id="d-soft"></li><li>Lead lists with checking: about $99 a month</li><li>Your time: about 5 hours a week</li></ul>
+        <ul><li id="d-inb"></li><li id="d-soft"></li><li>Lead lists with checking: about $99 a month</li><li>Your time: about 5 hours a week</li><li id="d-once"></li></ul>
         <p class="save" id="s-diy"></p></div>
       <div class="panel"><h3>Hire an agency</h3><div class="amt">$1,500 to $10,000</div>
         <ul><li>Published monthly retainers in 2026</li><li>The cheapest ones add about $4,500 up front</li><li>Inboxes and tools often billed on top</li></ul>
@@ -197,6 +199,11 @@ function draw() {
   const doms = Math.ceil(n * 2 / 3), setup = SETUP + doms * 12;
   $("setup").textContent = usd(setup); $("setupwhy").textContent = `$97 to start, plus ${doms} ${doms == 1 ? "domain" : "domains"} at $12`;
   $("monthly").textContent = usd(monthly); $("first").textContent = usd(monthly + setup);
+  const row = (a, b, t) => `<div${t ? ' class="tot"' : ""}><span>${a}</span><span>${b}</span></div>`, ddoms = Math.ceil(n / 3);
+  $("items").innerHTML = row(`Your ${n} ${n == 1 ? "inbox" : "inboxes"} at $3.50`, usd(n * INBOX)) + row(`My ${n} ${n == 1 ? "inbox" : "inboxes"} at $3.50`, usd(n * INBOX)) + row("Every month", usd(monthly), 1)
+    + row("Startup, paid once", usd(SETUP)) + row(`${doms} ${doms == 1 ? "domain" : "domains"} at $12, paid once (1 per 3 inboxes)`, usd(doms * 12)) + row("One-time total", usd(setup), 1) + row("First month, all in", usd(monthly + setup), 1);
+  $("m-once").textContent = `One time: ${usd(setup)} ($97 startup plus ${doms} ${doms == 1 ? "domain" : "domains"})`;
+  $("d-once").textContent = `One time: ${usd(SETUP + ddoms * 12)} ($97 startup plus ${ddoms} ${ddoms == 1 ? "domain" : "domains"})`;
   $("yk").textContent = n + (n == 1 ? " inbox sends for you" : " inboxes send for you"); $("mk").textContent = n + (n == 1 ? " inbox sends for me" : " inboxes send for me");
   $("emails").textContent = emails.toLocaleString("en-US"); $("people").textContent = "about " + Math.round(emails / 2).toLocaleString("en-US");
   $("est").textContent = "about " + (est < 10 ? est.toFixed(1) : Math.round(est));
