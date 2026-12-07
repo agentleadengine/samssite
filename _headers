@@ -4,3 +4,9 @@
 
 /wallder/*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/playbook/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/playbook/archivo.woff2
+  Cache-Control: public, max-age=31536000, immutable
