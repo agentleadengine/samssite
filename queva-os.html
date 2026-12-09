@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Queva OS: a working paper | Sam Ochoa</title>
-<meta name="description" content="Field notes on building Queva OS: everyday business work, owner control, approval by text, and what comes next.">
+<title>Queva: a working paper | Sam Ochoa</title>
+<meta name="description" content="Field notes on building Queva: everyday business work, owner control, approval by text, and what comes next.">
 <meta name="author" content="Samuel Ochoa">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Queva OS: a working paper | Sam Ochoa">
-<meta property="og:description" content="Field notes on building Queva OS: everyday business work, owner control, approval by text, and what comes next.">
+<meta property="og:title" content="Queva: a working paper | Sam Ochoa">
+<meta property="og:description" content="Field notes on building Queva: everyday business work, owner control, approval by text, and what comes next.">
 <meta property="og:site_name" content="Samuel Ochoa">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css?v=20260706">
@@ -44,12 +44,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Samuel Ochoa">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Queva OS: a working paper | Sam Ochoa">
-<meta name="twitter:description" content="Field notes on building Queva OS: everyday business work, owner control, approval by text, and what comes next.">
+<meta name="twitter:title" content="Queva: a working paper | Sam Ochoa">
+<meta name="twitter:description" content="Field notes on building Queva: everyday business work, owner control, approval by text, and what comes next.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
 <meta name="theme-color" content="#4a00e0">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Queva OS: field notes | Sam Ochoa","description":"Field notes on building Queva OS: everyday business work, owner control, approval by text, and what comes next.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/queva-os","image":"https://samuelochoa.com/sam-real.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Queva: field notes | Sam Ochoa","description":"Field notes on building Queva: everyday business work, owner control, approval by text, and what comes next.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/queva-os","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -60,16 +60,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="index.html" class="logo"><img class="brand-logo" src="logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="index.html" class="nav-link">Home</a>
 <a href="about.html" class="nav-link">About</a>
 <a href="expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="snapshots.html">GHL snapshots</a>
-<a href="newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="index.html#papers">White papers</a>
 <a href="framework/index.html">Framework</a>
 <a href="playbooks/index.html">Playbooks</a>
@@ -79,16 +79,17 @@
 </div>
 </div></nav><article class="essay">
 <div class="essay-meta">Version 0.1 · October 2026 · Sam Ochoa</div>
-<h1>Queva OS: a working paper</h1>
+<h1>Queva: a working paper</h1>
+<p>These notes describe the assistant’s architecture. The current product is <a href="https://meetqueva.com">Queva for real estate agents and teams</a>.</p>
 <p class="subtitle">Field notes on what I'm building, how it works, and what comes next.</p>
 <p class="article-meta">Unless a source is marked, details come from my own build notes.</p>
 <h2>Summary</h2>
-<p>I'm building Queva OS as a business assistant on top of the open-source Hermes Agent from Nous Research. <a href="#source-1">[1]</a> It helps prepare everyday work, remembers owner preferences, and connects to selected business tools. Routine preparation can move ahead. Supported actions like publishing a draft or starting a reviewed email campaign ask for the owner's approval by text. It's been built and tested with test data, and it isn't yet tested on real client accounts. These are my field notes on what works in the build and what's next.</p>
+<p>I'm building Queva as a business assistant on top of the open-source Hermes Agent from Nous Research. <a href="#source-1">[1]</a> It helps prepare everyday work, remembers owner preferences, and connects to selected business tools. Routine preparation can move ahead. Supported actions like publishing a draft or starting a reviewed email campaign ask for the owner's approval by text. It's been built and tested with test data, and it isn't yet tested on real client accounts. These are my field notes on what works in the build and what's next.</p>
 <h2>Why I started</h2>
 <p>I'm building this for small business owners and real estate team leads. The work I have in mind is familiar: replying to an inquiry, preparing a reminder, reviewing paperwork, and checking how marketing is doing. An assistant should help move that work along.</p>
 <p>Drafting is a useful starting point. I also want Queva to take supported actions in the tools an owner already uses. That means getting the permissions right. Connecting an account shouldn't give an assistant permission to do everything inside it.</p>
 <p>My approach is to let preparation move ahead and ask at the step that changes something important. The owner gets to review the action before it happens. Some steps stay with the owner, and some are blocked altogether. Those boundaries are part of how I'm building it.</p>
-<h2>What Queva OS is</h2>
+<h2>What Queva is</h2>
 <p>Hermes provides the foundation: the assistant itself, memory, task instructions, scheduled work, and messaging. <a href="#source-2">[2]</a> Queva adds the business profile, private project folders and links, saved owner preferences, support controls, and rules for approving supported actions.</p>
 <p>The business guidance covers inquiry drafts, payment reminders, reviews, paperwork, marketing, and dashboards. I keep the instructions separate from account access. Giving Queva a guide for payment reminders, for example, doesn't connect a payment app or give it permission to move money.</p>
 <p>Hermes supports a standard way to plug in other apps. <a href="#source-5">[5]</a> Queva limits which parts of a connection the assistant can use. I distinguish between an app listed as a setup option and a connection with specific actions built into Queva. The table below shows those actions.</p>
@@ -170,7 +171,7 @@
 </div>
 <div class="essay-foot"><a href="/writing">← All writing</a></div>
 </article><footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a></p>
+<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
@@ -295,7 +296,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

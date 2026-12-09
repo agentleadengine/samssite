@@ -41,16 +41,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="index.html" class="logo"><img class="brand-logo" src="logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="index.html" class="nav-link">Home</a>
 <a href="about.html" class="nav-link">About</a>
 <a href="expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="snapshots.html">GHL snapshots</a>
-<a href="newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="index.html#papers">White papers</a>
 <a href="framework/index.html">Framework</a>
 <a href="playbooks/index.html">Playbooks</a>
@@ -60,49 +60,22 @@
 </div>
 </div></nav><section class="hero hero-compact" style="padding:64px 0 48px;">
 <div class="container">
-<p class="eyebrow" style="color:rgba(255,255,255,0.8); font-weight:700; letter-spacing:0.15em; text-transform:uppercase; font-size:13px;">This quarter</p>
 <h1 style="margin:12px 0 16px;">Now</h1>
 <p class="lead" style="max-width:760px;">What I'm focused on this quarter. Updated periodically.</p>
 
 </div>
 </section>
 
-<section class="block" style="padding:56px 0;"><div class="container"><div style="max-width:860px; margin:0 auto;"><p class="article-meta">Last updated: April 2026</p>
-<div class="cards" style="margin:32px 0;">
-
-<div class="card"><div class="icon">✍️</div><h3>Writing</h3>
-<ul>
-  <li>Expanding <a href="framework/mcp/index.html">the MCP section</a> with more practical server examples</li>
-  <li>Writing up my <a href="framework/patterns/evaluation.html">agent evaluation</a> methodology</li>
-  <li>Drafting a deep dive on <a href="framework/autonomous/safety.html">safety boundaries</a> for autonomous agents</li>
-</ul></div>
-
-<div class="card"><div class="icon">🔬</div><h3>Research</h3>
-<ul>
-  <li>Watching how the MCP ecosystem matures, which servers actually get adopted vs, which stay on the shelf</li>
-  <li>Stress-testing the limits of Claude's extended thinking on multi-hour autonomous tasks</li>
-  <li>Studying failure modes of multi-agent orchestration (spoiler: there are many)</li>
-</ul></div>
-
-<div class="card"><div class="icon">📚</div><h3>Reading</h3>
-<ul>
-  <li>Every new Anthropic release post</li>
-  <li>The latest ReAct and CoT ablation papers</li>
-  <li>MCP spec updates and RFCs</li>
-</ul></div>
-
-<div class="card"><div class="icon">🚫</div><h3>What I'm not doing</h3>
-<ul>
-  <li>Not chasing the next fine-tuning benchmark</li>
-  <li>Not building a training pipeline</li>
-  <li>Not starting an agent-as-a-service SaaS (the space is saturated)</li>
-  <li>Not writing yet-another "why AGI is near" essay</li>
-</ul></div>
-</div>
-
-<p style="color: var(--text-muted); font-style: italic; margin-top: 32px;">Inspired by the <a href="https://nownownow.com/" target="_blank" rel="noopener">/now page movement</a>.</p></div></div></section>
+<section class="block" style="padding:56px 0;"><div class="container"><div style="max-width:860px; margin:0 auto;">
+<p class="article-meta">Updated December 9, 2026</p>
+<h2>Consulting</h2>
+<p>I build AI workflows for small teams using the tools they already run. I work in person in NY, NJ, PA, MA, and CT, and remotely anywhere in the US. I work in English and Spanish. <a href="/#pricing">See the consulting options</a>.</p>
+<h2>Engineering</h2>
+<p>I’m building <a href="https://meetqueva.com">Queva</a> for real estate agents and teams. I also work on <a href="/papers/agent-board/">Artemis</a> for coordinating coding agents and <a href="/papers/content-os/">Content OS</a> for bilingual video production.</p>
+<p>Inspired by the <a href="https://nownownow.com/">/now page movement</a>.</p>
+</div></div></section>
 <footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a></p>
+<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
@@ -227,7 +200,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

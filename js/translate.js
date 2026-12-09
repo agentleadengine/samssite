@@ -1,253 +1,28 @@
-/*
- * Spanish auto-translate for samuelochoa.com
- *
- * Behavior:
- *   - On first visit, if the browser language starts with "es", the page
- *     auto-translates to Spanish via the Google Translate widget.
- *   - A small link at the end of the footer lets visitors toggle ES <-> EN.
- *   - Their choice persists via the googtrans cookie and localStorage.
- *
- * The widget is hidden visually; we only show our own footer link.
- */
 (function () {
   'use strict';
 
-  var COOKIE_NAME = 'googtrans';
-  var PREF_KEY = 'sam-lang-pref';        // 'es' | 'en' | null (no choice yet)
-  var PROMPTED_KEY = 'sam-lang-prompted'; // '1' once we've auto-detected
-
-  // ---- cookie helpers --------------------------------------------------
-  function readCookie(name) {
-    var m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]+)'));
-    return m ? decodeURIComponent(m[1]) : null;
-  }
-
-  function writeCookie(name, value, days) {
-    var maxAge = days * 24 * 60 * 60;
-    var host = window.location.hostname;
-    // Write on the current host and (when applicable) on the apex domain so
-    // the widget picks it up consistently across www/non-www.
-    document.cookie = name + '=' + value + '; path=/; max-age=' + maxAge;
-    if (host && host.indexOf('.') !== -1 && host !== 'localhost') {
-      var apex = host.replace(/^www\./, '');
-      document.cookie = name + '=' + value + '; path=/; domain=.' + apex + '; max-age=' + maxAge;
+  function addLanguageLink() {
+    document.cookie = 'googtrans=; path=/; max-age=0';
+    if (/(^|\.)samuelochoa\.com$/i.test(window.location.hostname)) {
+      document.cookie = 'googtrans=; path=/; domain=samuelochoa.com; max-age=0';
     }
-  }
 
-  function clearCookie(name) {
-    var host = window.location.hostname;
-    document.cookie = name + '=; path=/; max-age=0';
-    if (host && host.indexOf('.') !== -1 && host !== 'localhost') {
-      var apex = host.replace(/^www\./, '');
-      document.cookie = name + '=; path=/; domain=.' + apex + '; max-age=0';
-    }
-  }
+    var footer = document.querySelector('footer');
+    if (!footer || footer.querySelector('a[hreflang]')) return;
 
-  // ---- current language detection -------------------------------------
-  function currentLang() {
-    var c = readCookie(COOKIE_NAME);          // e.g. "/en/es"
-    if (c) {
-      var parts = c.split('/');
-      if (parts.length >= 3 && parts[2]) return parts[2];
-    }
-    return 'en';
-  }
-
-  function setLang(target) {
-    if (target === 'en') {
-      clearCookie(COOKIE_NAME);
-      try { localStorage.setItem(PREF_KEY, 'en'); } catch (e) {}
-    } else {
-      writeCookie(COOKIE_NAME, '/en/' + target, 365);
-      try { localStorage.setItem(PREF_KEY, target); } catch (e) {}
-    }
-    // Reload so the widget re-applies the translation cleanly.
-    window.location.reload();
-  }
-
-  // ---- Google Translate bootstrap -------------------------------------
-  // The widget calls this global on load.
-  window.googleTranslateElementInit = function () {
-    /* global google */
-    new google.translate.TranslateElement({
-      pageLanguage: 'en',
-      includedLanguages: 'es',
-      autoDisplay: false,
-      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-    }, 'google_translate_element');
-  };
-
-  function loadWidgetScript() {
-    if (document.getElementById('gt-widget-script')) return;
-    var s = document.createElement('script');
-    s.id = 'gt-widget-script';
-    s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    s.async = true;
-    document.head.appendChild(s);
-  }
-
-  // ---- UI: hidden host + visible toggle button ------------------------
-  function injectStyles() {
-    if (document.getElementById('sam-lang-style')) return;
-    var css = '' +
-      // Hide Google's chrome — we drive it ourselves.
-      '#google_translate_element { position: fixed; left: -9999px; top: -9999px; visibility: hidden; }' +
-      // Hide ONLY the visible top banner iframe. Google also injects
-      // hidden IPC iframes with class "skiptranslate" — those must stay
-      // displayed (off-screen but live) or the translation pipeline never
-      // delivers results to the page. Target the obfuscated banner class
-      // (currently VIpgJd-ZVi9od-ORHb-OEVmcd, with a fallback to the
-      // legacy goog-te-banner-frame name) and never `iframe.skiptranslate`
-      // on its own.
-      '.goog-te-banner-frame, .goog-te-banner-frame.skiptranslate,' +
-      ' iframe.VIpgJd-ZVi9od-ORHb-OEVmcd, .goog-te-gadget-icon { display: none !important; }' +
-      // Google pushes the body down to make room for its banner; cancel it.
-      'body { top: 0 !important; position: static !important; }' +
-      'html { margin-top: 0 !important; }' +
-      // Our toggle: a plain link at the end of the footer line.
-      '#sam-lang-toggle { color: inherit; text-decoration: underline; cursor: pointer; }';
-    var style = document.createElement('style');
-    style.id = 'sam-lang-style';
-    style.appendChild(document.createTextNode(css));
-    document.head.appendChild(style);
-  }
-
-  function injectHost() {
-    if (document.getElementById('google_translate_element')) return;
-    var host = document.createElement('div');
-    host.id = 'google_translate_element';
-    document.body.appendChild(host);
-  }
-
-  function injectToggle() {
-    if (document.getElementById('sam-lang-toggle')) return;
-    // Footer only: append to the last line of the page footer. No footer, no toggle.
-    var footers = document.querySelectorAll('footer');
-    if (!footers.length) return;
-    var foot = footers[footers.length - 1];
-    var lines = foot.querySelectorAll('p');
-    var line = lines.length ? lines[lines.length - 1] : foot;
-    if (/Espa\u00f1ol|English/.test(line.textContent)) return;
-    var lang = currentLang();
+    var spanish = document.documentElement.lang.toLowerCase().startsWith('es');
+    var lines = footer.querySelectorAll('p');
+    var line = lines[lines.length - 1] || footer;
     var link = document.createElement('a');
-    link.id = 'sam-lang-toggle';
-    link.href = '#';
-    link.setAttribute('role', 'button');
-    link.textContent = lang === 'es' ? 'English' : 'Espa\u00f1ol';
-    link.setAttribute('aria-label', lang === 'es'
-      ? 'Switch site to English'
-      : 'Traducir el sitio al espa\u00f1ol');
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      setLang(currentLang() === 'es' ? 'en' : 'es');
-    });
-    line.appendChild(document.createTextNode(' \u00b7 '));
-    line.appendChild(link);
-  }
-
-  function maybeAutoTranslate() {
-    var alreadyPrompted = false;
-    try { alreadyPrompted = localStorage.getItem(PROMPTED_KEY) === '1'; } catch (e) {}
-    if (alreadyPrompted) return false;
-    try { localStorage.setItem(PROMPTED_KEY, '1'); } catch (e) {}
-
-    if (currentLang() !== 'en') return false; // user already on a translation
-
-    var lang = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    var alsoCheck = (navigator.languages || []).map(function (l) { return l.toLowerCase(); });
-    var isSpanish = lang.indexOf('es') === 0 || alsoCheck.some(function (l) { return l.indexOf('es') === 0; });
-
-    if (isSpanish) {
-      setLang('es'); // triggers reload
-      return true;
-    }
-    return false;
-  }
-
-  // ---- post-translation glossary fixes --------------------------------
-  //
-  // Google Translate makes bad calls on tech shorthand: "LLMs" becomes
-  // "másteres en derecho", "BINDER" becomes "AGLUTINANTE", etc. We can't
-  // pre-wrap terms in <span translate="no"> because that breaks Google's
-  // DOM-merge step entirely. Instead we let the page translate, then
-  // sweep through and put the originals back where Google overreached.
-  //
-  // Pairs are [Spanish-output, English-original]. Case-insensitive match,
-  // whole-word, applied as a global replace inside each text node Google
-  // emits. Only runs while a translation is active.
-  var GLOSSARY_FIXES = [
-    ['máster en derecho', 'LLM'],
-    ['másteres en derecho', 'LLMs'],
-    ['máster\\s*en\\s*derecho', 'LLM'],
-    ['Máster en Derecho', 'LLM'],
-    ['Aglutinante', 'Binder'],
-    ['aglutinante', 'Binder'],
-    ['AGLUTINANTE', 'BINDER'],
-    ['inteligencia artificial', 'AI'],
-    ['Inteligencia Artificial', 'AI'],
-    ['Inteligencia artificial', 'AI']
-  ];
-
-  function applyGlossaryFixes(root) {
-    var walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null);
-    var node;
-    while ((node = walker.nextNode())) {
-      var parent = node.parentNode;
-      if (!parent) continue;
-      var tag = parent.nodeName;
-      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' || tag === 'PRE') continue;
-      var v = node.nodeValue;
-      var changed = false;
-      for (var i = 0; i < GLOSSARY_FIXES.length; i++) {
-        var pair = GLOSSARY_FIXES[i];
-        // Word-boundary, case-insensitive
-        var re = new RegExp('\\b' + pair[0] + '\\b', 'gi');
-        if (re.test(v)) {
-          v = v.replace(re, pair[1]);
-          changed = true;
-        }
-      }
-      if (changed) node.nodeValue = v;
-    }
-  }
-
-  function watchForTranslation() {
-    function isTranslated() {
-      var c = document.documentElement.classList;
-      return c.contains('translated-ltr') || c.contains('translated-rtl');
-    }
-
-    // Run an initial pass in case translation already landed.
-    if (isTranslated()) applyGlossaryFixes();
-
-    // Only watch the <html> class flip — that fires once per language
-    // change. We intentionally do NOT observe body subtree mutations,
-    // because Google Translate uses its own observers and a two-way
-    // ping-pong loop ("LLM" -> "máster en derecho" -> "LLM" -> ...) is
-    // easy to set off. The class flip fires once per translation, and
-    // by the time we run, Google has produced its translated DOM.
-    var htmlObs = new MutationObserver(function () {
-      if (isTranslated()) {
-        // Wait a little more for Google's lazy passes to settle, then sweep.
-        setTimeout(applyGlossaryFixes, 1500);
-      }
-    });
-    htmlObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  }
-
-  // ---- boot ------------------------------------------------------------
-  function boot() {
-    injectStyles();
-    injectHost();
-    if (maybeAutoTranslate()) return; // reloading; nothing else to do
-    loadWidgetScript();
-    injectToggle();
-    watchForTranslation();
+    link.href = spanish ? '/' : '/es/';
+    link.lang = link.hreflang = spanish ? 'en' : 'es';
+    link.textContent = spanish ? 'English' : 'Ver en español';
+    line.append(' · ', link);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
+    document.addEventListener('DOMContentLoaded', addLanguageLink, { once: true });
   } else {
-    boot();
+    addLanguageLink();
   }
 })();

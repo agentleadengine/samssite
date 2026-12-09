@@ -1,175 +1,110 @@
 #!/usr/bin/env python3
-"""Managed AI offer regression check. Run: python3 tests/test_offer.py"""
+"""Regression checks for the consulting offer and bilingual homepages."""
+
 from pathlib import Path
-from html import unescape
 import json
 import re
 import subprocess
-import xml.etree.ElementTree as ET
+import unittest
+
 from bs4 import BeautifulSoup
+from check_site import BANNED, check_link, document, redirect_rules, route
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = 'c9495c1d'
+OFFER_PAGES = ('index.html', 'es/index.html', 'terms.html', 'contact.html', 'ai-consulting.html')
+FOOTER_PAGES = (*OFFER_PAGES, 'about.html', 'privacy.html', 'case-studies/index.html', 'testimonials.html')
+TIERS = {'One Workflow Build': 1000, 'Part-Time AI Consultant': 1500, 'Part-Time Plus': 2500}
+
 
 def read(name):
-    return (ROOT / name).read_text()
+    return BeautifulSoup((ROOT / name).read_text(), 'html.parser')
 
-def text(markup):
-    return ' '.join(unescape(re.sub('<[^>]+>', ' ', markup)).split())
 
-def check():
-    contract = json.loads(read('offer-contract.json'))
-    assert contract['offer_name'] == 'Managed AI'
-    assert contract['product'] == 'QUEVA for Real Estate'
-    assert contract['parent_company'] == contract['system_creator'] == 'Agent Lead Engine'
-    assert contract['system'] == 'QUEVA OS'
-    assert contract['operator'] == 'Samuel Ochoa'
-    previous = json.loads(subprocess.check_output(
-        ['git', 'show', '9d739afb:offer-contract.json'], cwd=ROOT, text=True))
-    for key in ('included_support', 'custom_setup', 'usage'):
-        assert contract[key] == previous[key], key
-    assert contract['status'] == 'current_offer'
-    assert contract['contact_path'] == '/contact'
-    assert contract['audience'] == 'Real estate agents and small teams'
-    assert contract['primary_cta'] == 'Request a demo'
-    for name in ('index.html', 'ai-consulting.html', 'about.html', 'links.html',
-                 'ai.html', 'ghl.html', 'thanks-ai.html', 'thanks-ghl.html'):
-        page = read(name)
-        assert 'real estate' in text(page).lower(), name
-        ctas = re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>Request a demo(?: →)?</a>', page)
-        assert ctas and set(ctas) == {'/contact'}, name
-    for name in ('index.html', 'ai-consulting.html'):
-        page = read(name)
-        assert 'real estate' in text(re.search(r'<h1\b.*?</h1>', page, re.S)[0])
-        assert text(re.search(r'<h1\b.*?</h1>', page, re.S)[0]) == 'Your real estate AI assistant.'
-        assert 'Set up, managed, and supported for you.' in text(page)
-        assert 'QUEVA for Real Estate' in text(page)
-        assert all(phrase in text(page) for phrase in ('follow-ups', 'paperwork', 'routine admin'))
-    for name in ('index.html', 'ai-consulting.html', 'contact.html', 'about.html', 'links.html', 'es/index.html'):
-        page = read(name)
-        assert not re.search(r'showingday|showday|\bromy\b|\banya\b', page, re.I), name
-        body = page.split('<body', 1)[1]
-        description = re.search(r'<meta name="description" content="([^"]+)"', page)[1]
-        for phrase in ('QUEVA for Real Estate', 'QUEVA OS', 'Agent Lead Engine'):
-            assert phrase in text(body) and phrase in description, (name, phrase)
-    assert 'href="/#demo-examples"' in read('ai-consulting.html')
-    assert read('index.html').index('id="demo-examples"') < read('index.html').index('id="proof"')
-    home = BeautifulSoup(read('index.html'), 'html.parser')
-    demos = home.select('#demo-examples article[data-sd-demo]')
-    assert [demo['data-sd-demo'] for demo in demos] == ['followup', 'lease', 'money']
-    assert home.select_one('script[type="module"][src="/assets/real-estate-demo.js"]')
-    assert home.select_one('link[rel="stylesheet"][href="/assets/real-estate-demo.css"]')
-    for demo in demos:
-        assert 'Interactive sample / fictional data' in demo.get_text()
-        assert not demo.select('form, input, textarea, iframe'), demo['data-sd-demo']
-        assert demo.select_one('[data-sd-output][aria-live="polite"]')
-        assert demo.select_one('[data-sd-status][role="status"]')
-        assert demo.select_one('noscript')
-        for action in ('prepare', 'review', 'approve', 'reset'):
-            button = demo.select_one(f'button[data-sd-action="{action}"]')
-            assert button and button['type'] == 'button'
-            assert button.has_attr('disabled') == (action in ('review', 'approve'))
-        for select in demo.select('select'):
-            assert select.find_parent('label')
-    assert 'This sample is not connected to either CRM.' in demos[0].get_text()
-    assert 'signing/delivery not included' in demos[1].get_text()
-    assert 'Beta preview under final validation' in demos[2].get_text()
-    assert [o['value'] for o in demos[2].select('option')] == ['complete', 'missing']
-    assert 'Call, email or message me on LinkedIn' in read('contact.html')
-    assert 'subject=Real%20estate%20AI%20demo%20request' in read('contact.html')
-    assert 'agentes inmobiliarios y equipos pequeños' in read('es/index.html')
-    assert 'href="/contact">Solicitar una demo</a>' in read('es/index.html')
-    support = contract['included_support']
-    assert support['days'] == ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-    assert (support['window_start'], support['window_end'], support['timezone']) == ('09:00', '21:00', 'America/New_York')
-    assert support['response_within_support_hours'] == 2 and not support['resolution_time_guarantee']
-    assert support['requests'] == 'unlimited'
-    assert contract['custom_setup']['hourly_usd'] == 125
-    assert contract['custom_setup']['billing_increment_minutes'] == 15
-    assert contract['custom_setup']['billing_increment_usd'] == 31.25
-    usage = contract['usage']
-    assert usage['monthly_price_usd'] is None and usage['monthly_allowance'] is None
-    assert usage['beta_unlimited_days'] == 30 and usage['monthly_limits_after_beta']
-    assert usage['limit_period'] == 'monthly' and not usage['rolling_five_hour_limits']
-    assert 'beta_is_free_trial' not in usage and usage['price_and_allowance_agreed_before_start']
-    core = ('index.html', 'ai-consulting.html', 'terms.html')
-    for name in core:
-        page = text(read(name))
-        assert 'queva os' in page.lower(), name
-        for phrase in ('9 AM to 9 PM Eastern Time', 'within two support hours',
-                       '$125/hour', '15-minute', '$31.25',
-                       'no rolling five-hour', 'first 30 days', 'Monthly limits apply afterward',
-                       'We agree your price before you start.', 'before starting', 'Unlimited support requests'):
-            assert phrase in page, (name, phrase)
-    assert 'not a guaranteed fix time' in text(read('terms.html'))
-    for name in (*core, 'contact.html'):
-        page = text(read(name))
-        assert 'every day, 9 AM to 9 PM Eastern Time' in page, name
-        assert 'not a free trial or a free month' not in page, name
-        if name != 'terms.html':
-            assert 'not a guaranteed fix time' not in page, name
-    for name in ('index.html', 'ai-consulting.html'):
-        intro = re.search(r'<p class="(?:lp-hsub|intro)">(.*?)</p>', read(name), re.S)[1]
-        assert not text(intro).startswith('We run your AI for you.')
-        assert 'Sam uses' not in intro
-    for name in (*core, 'about.html', 'contact.html', 'links.html', 'es/index.html'):
-        page = read(name)
-        # CRM names are allowed only in the explicitly disconnected fictional sample.
-        offer_copy = re.sub(r'<article class="sd-demo".*?</article>', '', page, flags=re.S)
-        assert 'Follow Up Boss' not in offer_copy, name
-        assert len(re.findall(r'<main\b', page)) == page.count('</main>') == 1, name
-        assert len(re.findall(r'<h1\b', page)) == 1, name
-        assert 'rel="canonical"' in page and 'name="description"' in page, name
-        for stale in ('at Origin', 'three weeks', '$99', '$199', '$349', '$400', 'calendar.app.google', 'calendly.com'):
-            assert stale not in page, (name, stale)
-        for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
-            json.loads(raw)
-    spanish = text(read('es/index.html'))
-    for phrase in ('todos los días, de 9 AM a 9 PM', 'hora del Este', 'dos horas de soporte', '$125', '$31.25',
-                   '15 minutos', 'primeros 30 días', 'Después se aplican los límites mensuales'):
-        assert phrase in spanish, phrase
-    assert 'prueba ni un mes gratis' not in spanish
-    assert 'Acordamos tu precio antes de empezar.' in spanish
-    # Compare the actual quote and video markup to the approved base, not rewritten fixtures.
-    for name, prefix in [('index.html', 'lp'), ('testimonials.html', 'tst')]:
-        before = subprocess.check_output(['git', 'show', f'{BASE}:{name}'], cwd=ROOT, text=True)
-        after = read(name)
-        for pattern, count in [(rf'<p class="{prefix}-quote".*?</p>', None),
-                               (rf'<p class="{prefix}-[t]*name".*?</p>', 5),
-                               (r'<video\b.*?</video>', 3)]:
-            old = re.findall(pattern, before, re.S)
-            assert old and old == re.findall(pattern, after, re.S), (name, pattern)
-            if count: assert len(old) == count, (name, count)
-        assert 'What clients say about working with Sam.' in after, name
-        assert 'not results from' not in after, name
-    routes = [line.split() for line in read('_redirects').splitlines() if line and not line.startswith('#')]
-    targets = {line[0]: line[1] for line in routes}
-    for route in ('/book', '/book/', '/book.html'):
-        assert targets[route] == '/contact', route
-    for route in ('agent', 'assistant', 'queva'):
-        for suffix in ('', '/*', '.html'):
-            assert targets['/' + route + suffix] == '/', (route, suffix)
-    assert 'tel:+15167801385' in read('contact.html')
-    assert 'https://www.linkedin.com/in/samuelochoa' in read('contact.html')
-    urls = [x.text for x in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
-    assert len(urls) > 1000 and len(urls) == len(set(urls))
-    for route in ('/', '/ai-consulting', '/contact', '/es/'):
-        assert 'https://samuelochoa.com' + route in urls
-    for source in targets:
-        assert 'https://samuelochoa.com' + source not in urls, source
-    for name in ('agent/index.html', 'assistant/index.html', 'work.html', 'offer.html',
-                 'audit.html', 'websites.html', 'es/consultoria-ia.html'):
-        page = read(name)
-        assert 'noindex,follow' in page and 'http-equiv="refresh"' in page, name
-        assert '<form' not in page, name
-    # Scan every HTML file, including metadata, for the uniquely retired service promises.
-    for path in ROOT.rglob('*.html'):
-        page = path.read_text()
-        for stale in ('calendar.app.google/mxZWNPV4nBFezjGt8', 'Agent Care', 'Care $99',
-                      'founding_audit_usd', 'Start a free 15-minute leak check',
-                      'I now help small offices use ChatGPT or Claude'):
-            assert stale not in page, (path, stale)
-    print('PASS: QUEVA for Real Estate identity, three accessible sample embeds, unchanged commercial terms, daily support, metadata, Spanish summary, five testimonials and three videos per page, routes, sitemap, all-HTML stale-offer scan')
+def quotes(page, selector):
+    return [quote.get_text() for quote in page.select(selector)]
+
+
+class OfferTests(unittest.TestCase):
+    def test_contract(self):
+        contract = json.loads((ROOT / 'offer-contract.json').read_text())
+        flat, monthly, plus = contract['tiers']
+        self.assertEqual({tier['name']: tier['price_usd'] for tier in contract['tiers']}, TIERS)
+        self.assertEqual([tier['billing'] for tier in contract['tiers']], ['flat', 'monthly', 'monthly'])
+        self.assertEqual((flat['workflows'], monthly['workflows_per_month'], plus['workflows_per_month']), (1, 1, 2))
+        self.assertEqual(flat['upfront_fraction'], 0.5)
+        self.assertTrue(monthly['most_popular'])
+        self.assertEqual(contract['workflow_definition'], {
+            'triggers': 1, 'maximum_connected_tools': 3, 'finished_results': 1,
+        })
+        self.assertEqual(contract['monthly_terms'], {
+            'commitment': 'month to month', 'cancel_before': 'the next month',
+            'upkeep_for_workflows_built': True, 'weekly_working_call_minutes': 30,
+            'reply_by': 'next business day', 'additional_response_time_sla': False,
+        })
+        self.assertTrue(contract['client_owns_accounts_workflows_and_data'])
+        self.assertTrue(contract['client_pays_vendors_directly'])
+        self.assertEqual(contract['human_approval_required'], ['customer-facing actions', 'actions that move money'])
+        self.assertEqual(contract['in_person_states'], ['NY', 'NJ', 'PA', 'MA', 'CT'])
+        self.assertEqual(contract['remote_region'], 'US')
+        self.assertEqual(contract['languages'], ['English', 'Spanish'])
+        self.assertEqual(contract['contact_email'], 'sam@samuelochoa.com')
+        self.assertEqual(contract['contact_path'], '/contact')
+        self.assertEqual(contract['primary_cta'], 'Book a 15 minute call')
+        self.assertEqual(contract['queva']['url'], 'https://meetqueva.com')
+
+    def test_public_prices_and_stale_copy(self):
+        price_pattern = r'\$[\d,]+'
+        expected = [f'${price:,}' for price in TIERS.values()]
+        for name in OFFER_PAGES:
+            with self.subTest(page=name):
+                self.assertIsNone(BANNED.search((ROOT / name).read_text()))
+                soup = read(name)
+                pricing = soup.select_one('#pricing') or soup.main
+                self.assertEqual(re.findall(price_pattern, pricing.get_text()), expected)
+                if name != 'es/index.html':
+                    for tier in TIERS:
+                        self.assertIn(tier, pricing.get_text())
+                self.assertEqual(len(soup.select('main h1')), 1)
+
+    def test_spanish_section_parity_and_original_quotes(self):
+        english, spanish = read('index.html'), read('es/index.html')
+        self.assertEqual(spanish.html['lang'], 'es')
+        self.assertEqual([sec.get('id') for sec in english.select('main > section')],
+                         [sec.get('id') for sec in spanish.select('main > section')])
+        self.assertEqual(len(english.select('.faq-item')), 6)
+        self.assertEqual(len(spanish.select('.faq-item')), 6)
+        self.assertEqual(len(spanish.select('#testimonials article')), 6)
+        self.assertEqual(len(spanish.select('#engineering article')), 6)
+        self.assertEqual(quotes(english, '#testimonials .q'), quotes(spanish, '#testimonials .q[lang=en]'))
+        for name, selector in (('index.html', '#testimonials .q'), ('testimonials.html', '.tst-quote')):
+            prior = subprocess.check_output(['git', 'show', f'a2843d17:{name}'], cwd=ROOT, text=True)
+            self.assertEqual(quotes(BeautifulSoup(prior, 'html.parser'), selector), quotes(read(name), selector))
+
+    def test_navigation_and_footer(self):
+        for name in FOOTER_PAGES:
+            with self.subTest(page=name):
+                soup = read(name)
+                links = {a['href'] for a in soup.select('footer a[href]')}
+                for path in ('/case-studies/', '/privacy', '/terms'):
+                    self.assertTrue({path, path[1:] + '.html'} & links, (path, links))
+                resources = soup.select('.nav-resources .nav-submenu a')
+                self.assertEqual(resources[0]['href'], '/case-studies/')
+                self.assertEqual(len(resources), 5)
+                for link in resources:
+                    self.assertNotRegex(link['href'], r'snapshots|newsletter')
+
+    def test_routes(self):
+        rules = redirect_rules()
+        for source, target in (
+            ('/pricing', '/#pricing'), ('/pricing/', '/#pricing'),
+            ('/consulting', '/'), ('/consulting/', '/'), ('/case-study', '/case-studies/'),
+        ):
+            self.assertIn([source, target, '301'], rules)
+            self.assertIsNone(check_link('/', source, rules))
+        for page in OFFER_PAGES:
+            for _, href in document(ROOT / page).links:
+                self.assertIsNone(check_link(route(page), href, rules), (page, href))
+
 
 if __name__ == '__main__':
-    check()
+    unittest.main()

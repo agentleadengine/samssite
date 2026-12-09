@@ -16,19 +16,19 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
-</head>
+<script defer src="/js/translate.js"></script></head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="index.html" class="logo"><img class="brand-logo" src="logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="index.html" class="nav-link">Home</a>
 <a href="about.html" class="nav-link">About</a>
 <a href="expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="snapshots.html">GHL snapshots</a>
-<a href="newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="index.html#papers">White papers</a>
 <a href="framework/index.html">Framework</a>
 <a href="playbooks/index.html">Playbooks</a>
@@ -37,34 +37,19 @@
 <a href="contact.html" class="nav-link">Contact</a>
 </div>
 </div></nav>
-<div class="container"><div class="page">
-<p style="margin:0 0 28px;"><a href="index.html" style="color:#4a00e0; text-decoration:none; font-weight:600;">&larr; samuelochoa.com</a></p>
-<h1 class="title">Privacy Policy</h1>
-<p class="lede">This policy explains how information submitted through Samuel Ochoa service pages is used.</p>
-
-<h2>Information collected</h2>
-<p>If you submit a form, I may collect your name, email, phone number, company or team name, website, and the workflow details you choose to share.</p>
-
-<h2>How information is used</h2>
-<p>I use this information to review your inquiry, respond to you, evaluate whether there is a fit for managed AI services, and improve the site and advertising performance.</p>
-
-<h2>Service providers</h2>
-<p>Form submissions and follow-up may be processed through third-party tools such as GoHighLevel, Google Ads, and related analytics or communication services. These providers process data according to their own terms and privacy policies.</p>
-
-<h2>Affiliate relationships</h2>
-<p>I am an independent affiliate of HighLevel (GoHighLevel) and of Systeme.io. I do not work for either company and do not speak for them. If you sign up for their products through a link on this site, in my videos, or on my channels, I may earn a commission at no extra cost to you.</p>
-
-<h2>Communication</h2>
-<p>If you provide contact information, I may use it to respond to your inquiry. You can ask me to stop contacting you at any time.</p>
-
-<h2>Data retention</h2>
-<p>I keep inquiry information only as long as reasonably needed for service inquiries, recordkeeping, and follow-up purposes.</p>
-
-<h2>Contact</h2>
-<p>Questions or removal requests can be sent to <a href="mailto:sam@samuelochoa.com">sam@samuelochoa.com</a>.</p>
-
-<p style="color:var(--gray-500); font-size:14px;">Last updated: October 12, 2026</p>
-</div></div>
+<main class="container"><div class="page">
+<h1 class="title">Privacy policy</h1>
+<p>Last updated: December 9, 2026</p>
+<p class="lede">I’m Samuel Ochoa. This policy covers information I receive through samuelochoa.com.</p>
+<h2>Inquiries and sign-ups</h2>
+<p>If you contact me or sign up for email updates, I use the contact details and information you share to respond, discuss consulting work, or send updates you requested. I keep inquiry information as needed for follow-up and recordkeeping.</p>
+<h2>Site services and analytics</h2>
+<p>Netlify processes forms on this site. Microsoft Clarity and Google tags help me understand site use and ad performance and may use cookies. External links, including Queva, lead to sites with their own policies.</p>
+<h2>Affiliate links</h2>
+<p>I may earn a commission if you sign up for HighLevel or Systeme.io through an affiliate link, at no extra cost to you.</p>
+<h2>Questions and requests</h2>
+<p>Email <a href="mailto:sam@samuelochoa.com">sam@samuelochoa.com</a> with privacy questions or requests to remove your information. You can unsubscribe from email updates using the link in the email.</p>
+</div></main>
 <script>
 (function(){
   const bar = document.querySelector('nav.topbar');
@@ -189,7 +174,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));
@@ -198,6 +184,6 @@
 })();
 </script>
 <footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a></p>
+<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
 </div></footer></body>
 </html>

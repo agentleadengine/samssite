@@ -1,47 +1,60 @@
 {
   "status": "current_offer",
-  "offer_name": "Managed AI",
-  "positioning": "Your real estate AI assistant. Set up, managed, and supported for you.",
+  "offer_name": "AI consulting for small businesses",
   "operator": "Samuel Ochoa",
-  "system": "QUEVA OS",
-  "system_description": "Created by Agent Lead Engine; powers QUEVA for Real Estate, set up and run by Samuel Ochoa",
+  "role": "AI consultant and engineer",
+  "audience": {
+    "team_size": [5, 50],
+    "examples": ["law firms", "plumbing and HVAC", "insurance agencies", "clinics", "real estate teams", "local B2B"]
+  },
+  "in_person_states": ["NY", "NJ", "PA", "MA", "CT"],
+  "remote_region": "US",
+  "languages": ["English", "Spanish"],
   "contact_path": "/contact",
-  "included_support": {
-    "requests": "unlimited",
-    "scope": "When something we set up breaks",
-    "window_start": "09:00",
-    "window_end": "21:00",
-    "timezone": "America/New_York",
-    "response_within_support_hours": 2,
-    "resolution_time_guarantee": false,
-    "days": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday"
-    ]
+  "contact_email": "sam@samuelochoa.com",
+  "primary_cta": "Book a 15 minute call",
+  "tiers": [
+    {
+      "name": "One Workflow Build",
+      "price_usd": 1000,
+      "billing": "flat",
+      "workflows": 1,
+      "upfront_fraction": 0.5,
+      "balance_due": "when the workflow is running",
+      "recorded_walkthrough": true
+    },
+    {
+      "name": "Part-Time AI Consultant",
+      "price_usd": 1500,
+      "billing": "monthly",
+      "workflows_per_month": 1,
+      "most_popular": true
+    },
+    {
+      "name": "Part-Time Plus",
+      "price_usd": 2500,
+      "billing": "monthly",
+      "workflows_per_month": 2
+    }
+  ],
+  "monthly_terms": {
+    "commitment": "month to month",
+    "cancel_before": "the next month",
+    "upkeep_for_workflows_built": true,
+    "weekly_working_call_minutes": 30,
+    "reply_by": "next business day",
+    "additional_response_time_sla": false
   },
-  "custom_setup": {
-    "hourly_usd": 125,
-    "billing_increment_minutes": 15,
-    "billing_increment_usd": 31.25,
-    "separate_from_included_support": true
+  "workflow_definition": {
+    "triggers": 1,
+    "maximum_connected_tools": 3,
+    "finished_results": 1
   },
-  "usage": {
-    "limit_period": "monthly",
-    "rolling_five_hour_limits": false,
-    "monthly_price_usd": null,
-    "monthly_allowance": null,
-    "price_and_allowance_agreed_before_start": true,
-    "beta_unlimited_days": 30,
-    "monthly_limits_after_beta": true
-  },
-  "audience": "Real estate agents and small teams",
-  "primary_cta": "Request a demo",
-  "product": "QUEVA for Real Estate",
-  "parent_company": "Agent Lead Engine",
-  "system_creator": "Agent Lead Engine"
+  "client_owns_accounts_workflows_and_data": true,
+  "client_pays_vendors_directly": true,
+  "human_approval_required": ["customer-facing actions", "actions that move money"],
+  "queva": {
+    "audience": "real estate agents and teams",
+    "url": "https://meetqueva.com"
+  }
 }

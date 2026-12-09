@@ -50,9 +50,10 @@ class FunnelTests(unittest.TestCase):
         soup = read('links')
         self.assertIsNone(soup.find('form'))
         self.assertIsNone(soup.find('nav'))
-        self.assertIsNone(soup.find('footer'))
-        self.assertEqual([x['href'] for x in soup.select('.lp-linkstack a')],
-                         ['/ghl', '/newsletter', '/contact', '/#demo-examples', '/ai-consulting', '/about'])
+        self.assertEqual([a['href'] for a in soup.select('.lp-linkstack a')], ['/contact'])
+        self.assertEqual([a['href'] for a in soup.select('.lp-linksecondary a')], [
+            '/#engineering', '/ai-consulting', 'https://meetqueva.com', '/about', '/ghl', '/ai',
+        ])
         self.assertIsNotNone(soup.select_one('img[src="/sam-real.jpg"]'))
 
     def test_copy_and_metadata(self):
@@ -87,9 +88,9 @@ class FunnelTests(unittest.TestCase):
 
     def test_thank_you_and_sitemap(self):
         urls = [x.text for x in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
-        for slug in ('ghl', 'ai', 'newsletter', 'snapshots', 'links'):
+        for slug in ('ghl', 'ai', 'links'):
             self.assertEqual(urls.count('https://samuelochoa.com/' + slug), 1)
-        for slug in ('thanks-ghl', 'thanks-ai', 'thanks-web', 'gracias'):
+        for slug in ('newsletter', 'snapshots', 'thanks-ghl', 'thanks-ai', 'thanks-web', 'gracias'):
             soup = read(slug)
             self.assertIn('noindex', soup.select_one('meta[name="robots"]')['content'])
             self.assertNotIn('https://samuelochoa.com/' + slug, urls)
@@ -106,7 +107,7 @@ class FunnelTests(unittest.TestCase):
             self.assertNotIn('api.leadconnectorhq.com/widget/booking', str(soup))
             for a in soup.select('a[href]'):
                 if re.match(r'book\b', a.get_text(' ', strip=True), re.I):
-                    self.assertEqual(a['href'], '/book')
+                    self.assertIn(a['href'], ('/book', '/contact'))
 
     def test_no_page_has_em_dash_in_body_copy(self):
         for path in ROOT.rglob('*.html'):
@@ -128,7 +129,7 @@ class FunnelTests(unittest.TestCase):
                     continue
                 a = BeautifulSoup(markup, 'html.parser').find('a')
                 if a and re.match(r'book\b', a.get_text(' ', strip=True), re.I):
-                    self.assertEqual(a.get('href'), '/book', str(path))
+                    self.assertIn(a.get('href'), ('/book', '/contact'), str(path))
 
     def test_internal_links_and_assets_resolve(self):
         for slug in (*NEW, 'thanks-web', 'gracias', 'index', 'ai-consulting', 'contact', 'about', 'es/index'):
@@ -155,7 +156,7 @@ class FunnelTests(unittest.TestCase):
                         self.assertIsNotNone(document.find(id=unquote(resolved.fragment)), raw)
 
     def test_resource_strips(self):
-        for name in ('index.html', 'framework/index.html', 'expertise/index.html',
+        for name in ('framework/index.html', 'expertise/index.html',
                      'playbooks/index.html', 'writing.html'):
             soup = BeautifulSoup((ROOT/name).read_text(), 'html.parser')
             strip = soup.select('.resource-strip')

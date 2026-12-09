@@ -41,16 +41,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="index.html" class="logo"><img class="brand-logo" src="logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="index.html" class="nav-link">Home</a>
 <a href="about.html" class="nav-link">About</a>
 <a href="expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="snapshots.html">GHL snapshots</a>
-<a href="newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="index.html#papers">White papers</a>
 <a href="framework/index.html">Framework</a>
 <a href="playbooks/index.html">Playbooks</a>
@@ -62,7 +62,7 @@
 <div class="container">
 <p class="eyebrow" style="color:rgba(255,255,255,0.8); font-weight:700; letter-spacing:0.15em; text-transform:uppercase; font-size:13px;">Proof</p>
 <h1 style="margin:12px 0 16px;">Testimonials</h1>
-<p class="lead" style="max-width:760px;">What clients say about working with Sam.</p>
+<p class="lead" style="max-width:760px;">What clients say about working with me.</p>
 </div>
 </section>
 
@@ -149,16 +149,11 @@
 </div>
 
 <div class="contact-card tst-cta">
-  <h3>Want help with your business systems?</h3><p>I can help your team set up tools and systems for everyday work.</p>
-  <a href="ai-consulting.html" class="btn btn-primary">See how I work &rarr;</a>
-</div>
-
-<div class="contact-card" style="margin-top:40px;">
-  <h3>Want to talk?</h3><p><a href="ai-consulting.html">See how I can help.</a></p>
-  <a href="ai-consulting.html" class="btn btn-primary">See how I can help</a>
+  <h3>Talk through a workflow</h3><p>Tell me what takes up your team’s time. <a href="/case-studies/">Read case studies</a> or <a href="/#pricing">see the consulting options</a>.</p>
+  <a href="/contact" class="btn btn-primary">Book a 15 minute call</a>
 </div>
 </div></div><footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a></p>
+<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
@@ -283,7 +278,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));
