@@ -169,7 +169,7 @@ nav.topbar.nav-open .hamburger span:nth-child(3){transform:translateY(-8px) rota
 .plan.featured .plan-price .amt{color:var(--violet)}
 .plan-price .per{font-size:16px;font-weight:600;color:var(--muted);margin-left:4px}
 .plan-desc{font-size:16.5px;color:var(--muted);margin-bottom:20px;max-width:34ch}
-.plan-list{list-style:none;border-top:1px solid var(--line);padding-top:16px;margin-bottom:24px;display:grid;gap:10px;font-size:16px;line-height:1.45;flex:1}
+.plan-list{list-style:none;border-top:1px solid var(--line);padding-top:16px;margin-bottom:24px;display:grid;align-content:start;gap:10px;font-size:16px;line-height:1.45;flex:1}
 .plan-list li{position:relative;padding-left:18px}
 .plan-list li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--violet)}
 .plan-note{margin-top:32px;font-size:17px;color:var(--muted);max-width:68ch}
