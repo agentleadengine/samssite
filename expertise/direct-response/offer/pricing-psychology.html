@@ -41,16 +41,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../../../index.html" class="logo"><img class="brand-logo" src="../../../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../../../index.html" class="nav-link">Home</a>
 <a href="../../../about.html" class="nav-link">About</a>
 <a href="../../../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../../../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../../../snapshots.html">GHL snapshots</a>
-<a href="../../../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../../../index.html#papers">White papers</a>
 <a href="../../../framework/index.html">Framework</a>
 <a href="../../../playbooks/index.html">Playbooks</a>
@@ -108,12 +108,12 @@
 <blockquote style="border-left:3px solid var(--purple); padding-left:16px; margin:20px 0; color:var(--text-muted);">
 <strong>Without decoy:</strong><br>
 Online only: $59<br>
-Print + online: $125<br>
+Print + online: USD 125<br>
 Sales: 68% online-only, 32% print+online.<br><br>
-<strong>With decoy (print-only at $125):</strong><br>
+<strong>With decoy (print-only at USD 125):</strong><br>
 Online only: $59<br>
-Print only: $125<br>
-Print + online: $125<br>
+Print only: USD 125<br>
+Print + online: USD 125<br>
 Sales: 16% online-only, 0% print-only, 84% print+online.<br><br>
 The decoy doesn't have to sell. It has to make the intended option look like the obvious choice.
 </blockquote>
@@ -326,7 +326,8 @@ The decoy doesn't have to sell. It has to make the intended option look like the
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

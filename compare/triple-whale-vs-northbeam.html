@@ -68,16 +68,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -111,7 +111,7 @@
 
 <h2>Pricing</h2>
 <p>Triple Whale publishes its pricing, which I verified in August 2026. There is a free plan covering tracking, blended ROAS, and a 12-month lookback. Foundation, which adds multi-touch attribution, custom metrics, and a SQL editor, starts at $549 per month. Automate, which adds automations and the prebuilt Moby AI agents, starts at $1,349 per month. Enterprise pricing is custom and aimed at brands above $20 million in GMV. Prices scale with your store's GMV, and annual billing takes two months off. Note that the $129 per month figure still floating around older comparisons reflects a retired pricing model.</p>
-<p>Northbeam does not publish pricing. Third-party pricing guides in 2026 consistently report entry around $1,500 per month, billed month to month, for brands under roughly $125,000 in monthly ad spend, with the Professional tier custom-quoted in the reported range of $2,500 to $3,500 per month. Treat those as reported figures rather than quotes; the only real number is the one Northbeam's sales team gives you for your spend level.</p>
+<p>Northbeam does not publish pricing. Third-party pricing guides in 2026 consistently report entry around $1,500 per month, billed month to month, for brands under roughly USD 125,000 in monthly ad spend, with the Professional tier custom-quoted in the reported range of $2,500 to $3,500 per month. Treat those as reported figures rather than quotes; the only real number is the one Northbeam's sales team gives you for your spend level.</p>
 
 <h2>When to pick Triple Whale</h2>
 <p>Pick Triple Whale if you want one place where the whole business shows up: blended ROAS, product-level margins, cohorts, creative reporting, and attribution in a single dashboard. It is built around Shopify data, and the free tier means you can start using it before you pay anything, which matters when you are deciding whether attribution software is worth it at all.</p>
@@ -264,7 +264,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

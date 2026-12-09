@@ -68,16 +68,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -96,11 +96,11 @@
 <h2>At a glance</h2>
 <div class="cmp-matrix"><table>
 <thead><tr><th></th><th>Pipedrive</th><th>HubSpot</th></tr></thead>
-<tbody><tr><th scope="row">Core focus</th><td>Sales pipeline CRM</td><td>Platform: marketing, sales, service, content, ops</td></tr><tr><th scope="row">Free plan</th><td>None; 14-day trial on every tier</td><td>Yes, free CRM and sales tools</td></tr><tr><th scope="row">Entry price</th><td>Lite, $14/user/mo billed annually ($24 monthly)</td><td>Sales Hub Starter, $7/seat/mo billed annually ($20 monthly) as of August 2026</td></tr><tr><th scope="row">Mid tier</th><td>Growth $39, Premium roughly $49 to $59 per user/mo annual</td><td>Professional $90/seat/mo annual plus a $1,500 one-time onboarding fee</td></tr><tr><th scope="row">Top tier</th><td>Ultimate, $79/user/mo annual ($99 monthly)</td><td>Enterprise, $150/seat/mo plus a $3,500 onboarding fee</td></tr><tr><th scope="row">Marketing tools</th><td>Add-ons (Campaigns, Web Visitors) billed per company</td><td>Full Marketing Hub, priced separately and partly by marketing contacts</td></tr><tr><th scope="row">AI features</th><td>AI deal scoring and data enrichment on Premium and up</td><td>AI features metered through HubSpot Credits included per tier (500 to 5,000/mo)</td></tr><tr><th scope="row">Automation</th><td>Email and workflow automation from Growth up</td><td>Basic automation on lower tiers; sequences and deeper workflows at Professional</td></tr><tr><th scope="row">Learning curve</th><td>Pipeline-first, fast to learn</td><td>Broader product, more admin and setup</td></tr><tr><th scope="row">Best for</th><td>Sales teams that live in the pipeline</td><td>Companies aligning marketing, sales, and service on one record</td></tr></tbody>
+<tbody><tr><th scope="row">Core focus</th><td>Sales pipeline CRM</td><td>Platform: marketing, sales, service, content, ops</td></tr><tr><th scope="row">Free plan</th><td>None; 14-day trial on every tier</td><td>Yes, free CRM and sales tools</td></tr><tr><th scope="row">Entry price</th><td>Lite, $14/user/mo billed annually ($24 monthly)</td><td>Sales Hub Starter, $7/seat/mo billed annually ($20 monthly) as of August 2026</td></tr><tr><th scope="row">Mid tier</th><td>Growth $39, Premium roughly $49 to $59 per user/mo annual</td><td>Professional $90/seat/mo annual plus a $1,500 one-time onboarding fee</td></tr><tr><th scope="row">Top tier</th><td>Ultimate, $79/user/mo annual (USD 99 monthly)</td><td>Enterprise, $150/seat/mo plus a $3,500 onboarding fee</td></tr><tr><th scope="row">Marketing tools</th><td>Add-ons (Campaigns, Web Visitors) billed per company</td><td>Full Marketing Hub, priced separately and partly by marketing contacts</td></tr><tr><th scope="row">AI features</th><td>AI deal scoring and data enrichment on Premium and up</td><td>AI features metered through HubSpot Credits included per tier (500 to 5,000/mo)</td></tr><tr><th scope="row">Automation</th><td>Email and workflow automation from Growth up</td><td>Basic automation on lower tiers; sequences and deeper workflows at Professional</td></tr><tr><th scope="row">Learning curve</th><td>Pipeline-first, fast to learn</td><td>Broader product, more admin and setup</td></tr><tr><th scope="row">Best for</th><td>Sales teams that live in the pipeline</td><td>Companies aligning marketing, sales, and service on one record</td></tr></tbody>
 </table></div>
 
 <h2>Pricing</h2>
-<p>Pipedrive renamed its plans, so older articles about Essential, Advanced, Professional, and Power are describing the same ladder under different labels. The current lineup is Lite, Growth, Premium, and Ultimate. On annual billing the published per-user prices run $14, $39, roughly $49 to $59 for Premium depending on when and where you check, and $79. Month-to-month billing is meaningfully higher, roughly $24 to $99 across the same tiers. There is no free plan, every tier has a 14-day trial, and add-ons like Campaigns and Web Visitors are billed per company on top of seats.</p>
+<p>Pipedrive renamed its plans, so older articles about Essential, Advanced, Professional, and Power are describing the same ladder under different labels. The current lineup is Lite, Growth, Premium, and Ultimate. On annual billing the published per-user prices run $14, $39, roughly $49 to $59 for Premium depending on when and where you check, and $79. Month-to-month billing is meaningfully higher, roughly $24 to USD 99 across the same tiers. There is no free plan, every tier has a 14-day trial, and add-ons like Campaigns and Web Visitors are billed per company on top of seats.</p>
 <p>HubSpot's free tools cost nothing and include a workable basic CRM. Sales Hub Starter was listed at $7 per seat per month on annual billing when I checked in August 2026, or $20 month to month, with 500 HubSpot Credits included. Professional is $90 per seat per month on annual billing ($100 monthly) with 3,000 credits and a required one-time $1,500 onboarding fee. Enterprise is $150 per seat per month with 5,000 credits and a $3,500 onboarding fee. If you add Marketing Hub later, expect pricing that scales partly with how many marketing contacts you store.</p>
 
 <h2>When to pick Pipedrive</h2>
@@ -257,7 +257,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

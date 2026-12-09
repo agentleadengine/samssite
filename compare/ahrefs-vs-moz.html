@@ -68,16 +68,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -96,16 +96,16 @@
 <h2>At a glance</h2>
 <div class="cmp-matrix"><table>
 <thead><tr><th></th><th>Ahrefs</th><th>Moz</th></tr></thead>
-<tbody><tr><th scope="row">Entry plan</th><td>Lite, $129/mo</td><td>Standard, $99/mo ($79/mo billed annually)</td></tr><tr><th scope="row">Budget tier</th><td>Starter, $29/mo</td><td>Starter, around $49/mo for a single site</td></tr><tr><th scope="row">Tracked keywords, entry tier</th><td>750</td><td>300</td></tr><tr><th scope="row">Projects, entry tier</th><td>5 projects</td><td>3 campaigns</td></tr><tr><th scope="row">Extra seats</th><td>$40 to $80 per user per month, by tier</td><td>2 users included on Medium, 3 on Large</td></tr><tr><th scope="row">Signature metric</th><td>Domain Rating (DR)</td><td>Domain Authority (DA), the original authority score</td></tr><tr><th scope="row">AI search tracking</th><td>5 to 20 tracked AI prompts by tier, plus a Brand Radar add-on from $199/mo</td><td>Not published on its pricing page</td></tr><tr><th scope="row">Annual discount</th><td>Up to 17%</td><td>20%</td></tr><tr><th scope="row">Free option</th><td>Ahrefs Free, a limited plan for verified site owners</td><td>Free trial of Moz Pro</td></tr><tr><th scope="row">Top end</th><td>Enterprise, $1,499/mo with annual commitment</td><td>Large, $299/mo</td></tr></tbody>
+<tbody><tr><th scope="row">Entry plan</th><td>Lite, $129/mo</td><td>Standard, USD 99/mo ($79/mo billed annually)</td></tr><tr><th scope="row">Budget tier</th><td>Starter, $29/mo</td><td>Starter, around $49/mo for a single site</td></tr><tr><th scope="row">Tracked keywords, entry tier</th><td>750</td><td>300</td></tr><tr><th scope="row">Projects, entry tier</th><td>5 projects</td><td>3 campaigns</td></tr><tr><th scope="row">Extra seats</th><td>$40 to $80 per user per month, by tier</td><td>2 users included on Medium, 3 on Large</td></tr><tr><th scope="row">Signature metric</th><td>Domain Rating (DR)</td><td>Domain Authority (DA), the original authority score</td></tr><tr><th scope="row">AI search tracking</th><td>5 to 20 tracked AI prompts by tier, plus a Brand Radar add-on from USD 199/mo</td><td>Not published on its pricing page</td></tr><tr><th scope="row">Annual discount</th><td>Up to 17%</td><td>20%</td></tr><tr><th scope="row">Free option</th><td>Ahrefs Free, a limited plan for verified site owners</td><td>Free trial of Moz Pro</td></tr><tr><th scope="row">Top end</th><td>Enterprise, $1,499/mo with annual commitment</td><td>Large, $299/mo</td></tr></tbody>
 </table></div>
 
 <h2>Pricing</h2>
 <p>Prices below are from each vendor's own pricing page, checked in August 2026, at monthly billing unless noted.</p>
 <div class="cmp-matrix"><table>
 <thead><tr><th>Plan</th><th>Price</th><th>What you get</th></tr></thead>
-<tbody><tr><th scope="row">Ahrefs Starter</th><td>$29/mo</td><td>Light limits for hobby-level checking</td></tr><tr><th scope="row">Ahrefs Lite</th><td>$129/mo</td><td>5 projects, 750 tracked keywords, 1,000 credits per user</td></tr><tr><th scope="row">Ahrefs Standard</th><td>$249/mo</td><td>20 projects, 2,000 tracked keywords, uncapped credits</td></tr><tr><th scope="row">Ahrefs Advanced</th><td>$449/mo</td><td>50 projects, 5,000 tracked keywords</td></tr><tr><th scope="row">Ahrefs Enterprise</th><td>$1,499/mo</td><td>Annual commitment, API access, SSO</td></tr><tr><th scope="row">Moz Starter</th><td>About $49/mo</td><td>One site with reduced limits</td></tr><tr><th scope="row">Moz Standard</th><td>$99/mo ($79 annual)</td><td>3 campaigns, 300 tracked keywords, 1 user</td></tr><tr><th scope="row">Moz Medium</th><td>$179/mo ($143 annual)</td><td>10 campaigns, 1,500 tracked keywords, 2 users</td></tr><tr><th scope="row">Moz Large</th><td>$299/mo ($239 annual)</td><td>25 campaigns, 3,000 tracked keywords, 3 users</td></tr></tbody>
+<tbody><tr><th scope="row">Ahrefs Starter</th><td>$29/mo</td><td>Light limits for hobby-level checking</td></tr><tr><th scope="row">Ahrefs Lite</th><td>$129/mo</td><td>5 projects, 750 tracked keywords, 1,000 credits per user</td></tr><tr><th scope="row">Ahrefs Standard</th><td>$249/mo</td><td>20 projects, 2,000 tracked keywords, uncapped credits</td></tr><tr><th scope="row">Ahrefs Advanced</th><td>$449/mo</td><td>50 projects, 5,000 tracked keywords</td></tr><tr><th scope="row">Ahrefs Enterprise</th><td>$1,499/mo</td><td>Annual commitment, API access, SSO</td></tr><tr><th scope="row">Moz Starter</th><td>About $49/mo</td><td>One site with reduced limits</td></tr><tr><th scope="row">Moz Standard</th><td>USD 99/mo ($79 annual)</td><td>3 campaigns, 300 tracked keywords, 1 user</td></tr><tr><th scope="row">Moz Medium</th><td>$179/mo ($143 annual)</td><td>10 campaigns, 1,500 tracked keywords, 2 users</td></tr><tr><th scope="row">Moz Large</th><td>$299/mo ($239 annual)</td><td>25 campaigns, 3,000 tracked keywords, 3 users</td></tr></tbody>
 </table></div>
-<p>Ahrefs discounts annual billing by up to 17 percent and Moz by 20 percent. Ahrefs also sells add-ons that can grow the bill past the sticker price: Brand Radar for AI search visibility starts at $199 a month and Content Kit at $99.</p>
+<p>Ahrefs discounts annual billing by up to 17 percent and Moz by 20 percent. Ahrefs also sells add-ons that can grow the bill past the sticker price: Brand Radar for AI search visibility starts at USD 199 a month and Content Kit at USD 99.</p>
 
 <h2>When to pick Ahrefs</h2>
 <p>If backlink work is part of the job, index depth decides this, and Ahrefs has it. Link prospecting, competitor gap analysis, and disavow research all get better as the index gets bigger and fresher. Agencies and content sites that run these reports weekly are the core Ahrefs customer, and in my experience most working SEOs treat it as the default for exactly that reason.</p>
@@ -260,7 +260,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

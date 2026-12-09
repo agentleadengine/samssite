@@ -68,16 +68,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -128,7 +128,7 @@
 
 <h2>What most comparisons miss</h2>
 <p>First, this is not an either-or choice. The frameworks compose. A pattern I like is LlamaIndex as the retrieval layer inside a LangGraph agent: LlamaIndex handles parsing and indexing, and the agent framework handles control flow. Most comparison posts treat the two as rivals for the same slot, and that framing pushes people into a false decision.</p>
-<p>Second, the monetization split predicts the roadmaps. LangChain raised a $125 million Series B in 2025 and calls itself an agent engineering platform, so expect continued investment in observability, evals, and deployment. LlamaIndex sells parsing by the page, so expect continued investment in document understanding. Pick the framework whose commercial incentive lines up with your problem, because that is where the polish will accumulate.</p>
+<p>Second, the monetization split predicts the roadmaps. LangChain raised a USD 125 million Series B in 2025 and calls itself an agent engineering platform, so expect continued investment in observability, evals, and deployment. LlamaIndex sells parsing by the page, so expect continued investment in document understanding. Pick the framework whose commercial incentive lines up with your problem, because that is where the polish will accumulate.</p>
 <p>Third, the versioning gap is an operational fact, not a scorecard point. LangChain 1.x comes with a stability commitment; LlamaIndex 0.x does not. If you run a small team that cannot absorb upgrade churn, that difference is worth more than most feature rows above.</p>
 <p>Finally, you might need neither. If your app is a single prompt chain with no retrieval and no branching, the model provider's SDK plus fifty lines of your own code is easier to debug than either framework.</p>
 
@@ -272,7 +272,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

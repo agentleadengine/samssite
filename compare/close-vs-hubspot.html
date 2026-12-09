@@ -68,16 +68,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -96,11 +96,11 @@
 <h2>At a glance</h2>
 <div class="cmp-matrix"><table>
 <thead><tr><th></th><th>Close</th><th>HubSpot</th></tr></thead>
-<tbody><tr><th scope="row">Focus</th><td>Outbound and inside sales CRM</td><td>Full platform; sales is one hub</td></tr><tr><th scope="row">Free plan</th><td>No; 14-day trial</td><td>Yes, free tools for up to 2 users</td></tr><tr><th scope="row">Entry paid</th><td>Solo: $9 per user per month annual ($19 monthly), capped at 1 user</td><td>Starter: $7 per seat per month annual ($20 monthly)</td></tr><tr><th scope="row">Mid tiers</th><td>Essentials $35, Growth $99 per user per month annual</td><td>Professional: $90 per seat per month annual ($100 monthly)</td></tr><tr><th scope="row">Top tier</th><td>Scale: $139 per user per month annual ($149 monthly)</td><td>Enterprise: from $150 per seat per month</td></tr><tr><th scope="row">Onboarding fees</th><td>None</td><td>$1,500 (Professional), $3,500 (Enterprise), one time</td></tr><tr><th scope="row">Built-in calling</th><td>All plans, usage billed; power dialer on Growth, predictive dialer on Scale</td><td>Included features vary by tier</td></tr><tr><th scope="row">Workflow automation</th><td>Growth plan and up</td><td>Deeper automation in the higher tiers</td></tr><tr><th scope="row">AI</th><td>Chloe AI agent on every plan, with monthly credits</td><td>HubSpot Credits: 500 to 5,000 per month by tier</td></tr><tr><th scope="row">Best fit</th><td>Sales-led teams living on phone and email</td><td>Companies aligning marketing, sales, and service</td></tr></tbody>
+<tbody><tr><th scope="row">Focus</th><td>Outbound and inside sales CRM</td><td>Full platform; sales is one hub</td></tr><tr><th scope="row">Free plan</th><td>No; 14-day trial</td><td>Yes, free tools for up to 2 users</td></tr><tr><th scope="row">Entry paid</th><td>Solo: $9 per user per month annual ($19 monthly), capped at 1 user</td><td>Starter: $7 per seat per month annual ($20 monthly)</td></tr><tr><th scope="row">Mid tiers</th><td>Essentials $35, Growth USD 99 per user per month annual</td><td>Professional: $90 per seat per month annual ($100 monthly)</td></tr><tr><th scope="row">Top tier</th><td>Scale: $139 per user per month annual ($149 monthly)</td><td>Enterprise: from $150 per seat per month</td></tr><tr><th scope="row">Onboarding fees</th><td>None</td><td>$1,500 (Professional), $3,500 (Enterprise), one time</td></tr><tr><th scope="row">Built-in calling</th><td>All plans, usage billed; power dialer on Growth, predictive dialer on Scale</td><td>Included features vary by tier</td></tr><tr><th scope="row">Workflow automation</th><td>Growth plan and up</td><td>Deeper automation in the higher tiers</td></tr><tr><th scope="row">AI</th><td>Chloe AI agent on every plan, with monthly credits</td><td>HubSpot Credits: 500 to 5,000 per month by tier</td></tr><tr><th scope="row">Best fit</th><td>Sales-led teams living on phone and email</td><td>Companies aligning marketing, sales, and service</td></tr></tbody>
 </table></div>
 
 <h2>Pricing</h2>
-<p>Close prices per user per month, with a meaningful annual discount. Solo is $9 billed annually or $19 monthly and is capped at one user. Essentials is $35 annually ($49 monthly), Growth is $99 ($109), and Scale is $139 ($149). Every plan includes calling, SMS, and email with usage-based telecom costs on top, plus the Chloe AI agent with a monthly credit allowance. Workflows and the power dialer arrive at Growth; the predictive dialer, roles and permissions, and call coaching at Scale. Add-ons include premium phone numbers at $19 per line and a call assistant at $50 per month plus $0.02 per minute. There is no onboarding fee, and there is a 14-day free trial.</p>
+<p>Close prices per user per month, with a meaningful annual discount. Solo is $9 billed annually or $19 monthly and is capped at one user. Essentials is $35 annually ($49 monthly), Growth is USD 99 ($109), and Scale is $139 ($149). Every plan includes calling, SMS, and email with usage-based telecom costs on top, plus the Chloe AI agent with a monthly credit allowance. Workflows and the power dialer arrive at Growth; the predictive dialer, roles and permissions, and call coaching at Scale. Add-ons include premium phone numbers at $19 per line and a call assistant at $50 per month plus $0.02 per minute. There is no onboarding fee, and there is a 14-day free trial.</p>
 <p>HubSpot Sales Hub starts free for up to two users. Starter was listed at $7 per seat per month billed annually ($20 month to month) when I checked. Professional is $90 per seat annually ($100 monthly) plus a one-time $1,500 onboarding fee, and Enterprise starts at $150 per seat with a $3,500 onboarding fee. Each tier includes a monthly allowance of HubSpot Credits (500, 3,000, and 5,000 respectively) that power the AI features, with extra credits at about a penny each on annual terms. I checked both vendors' pricing pages in August 2026.</p>
 
 <h2>When to pick Close</h2>
@@ -255,7 +255,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

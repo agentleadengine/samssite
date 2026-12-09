@@ -68,16 +68,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -102,8 +102,8 @@
 <tr><th scope="row">Backlink data</th><td>Best in class, its original specialty</td><td>Solid, has closed much of the gap</td></tr>
 <tr><th scope="row">Keyword research</th><td>Strong, clean Keywords Explorer</td><td>Strong, larger reported database</td></tr>
 <tr><th scope="row">PPC research</th><td>Basic ad data only</td><td>Full PPC toolkit, its clear edge</td></tr>
-<tr><th scope="row">Content tools</th><td>Content Kit add-on from $99/mo</td><td>Built into higher plans</td></tr>
-<tr><th scope="row">AI visibility tracking</th><td>Brand Radar add-on from $199/mo</td><td>AI prompt tracking included per plan</td></tr>
+<tr><th scope="row">Content tools</th><td>Content Kit add-on from USD 99/mo</td><td>Built into higher plans</td></tr>
+<tr><th scope="row">AI visibility tracking</th><td>Brand Radar add-on from USD 199/mo</td><td>AI prompt tracking included per plan</td></tr>
 <tr><th scope="row">Extra users</th><td>Paid add-on, plans include 1 user</td><td>Paid add-on, roughly $45+ per user/mo</td></tr>
 <tr><th scope="row">Site audit</th><td>100k crawl credits on Lite</td><td>Included, limits vary by plan</td></tr>
 <tr><th scope="row">Best for</th><td>SEO specialists, link builders</td><td>Generalist marketers, PPC + SEO teams</td></tr>
@@ -117,7 +117,7 @@
 <tbody>
 <tr><th scope="row">Budget</th><td>Starter, $29/mo</td><td>None (7-day trial)</td></tr>
 <tr><th scope="row">Entry</th><td>Lite, $129/mo</td><td>SEO, $139/mo</td></tr>
-<tr><th scope="row">Mid</th><td>Standard, $249/mo</td><td>Starter, $199/mo</td></tr>
+<tr><th scope="row">Mid</th><td>Standard, $249/mo</td><td>Starter, USD 199/mo</td></tr>
 <tr><th scope="row">Upper</th><td>Advanced, $449/mo</td><td>Pro+, $299/mo</td></tr>
 <tr><th scope="row">Top</th><td>Enterprise, $1,499/mo (annual)</td><td>Advanced, $549/mo</td></tr>
 </tbody>
@@ -136,7 +136,7 @@
 
 <h2>What most comparisons miss</h2>
 <p>Most comparisons treat this as a data-quality contest, and the data has largely converged. For typical keyword and rank tracking work, both tools will give you answers that lead to the same decisions. Where they have not converged is pricing architecture. Ahrefs sells a lean core and monetizes everything else as add-ons. Semrush bundles more into each plan but charges hard for seats. Which model is cheaper depends entirely on your team shape, so price out your actual seat count and add-on needs before comparing headline numbers.</p>
-<p>The other thing worth watching in 2026 is that both companies are racing to sell AI search visibility, meaning how often your brand appears in ChatGPT and AI Overview style answers. Semrush includes AI prompt tracking in its plans, while Ahrefs sells Brand Radar from $199 a month. If AI visibility reporting is becoming part of your client deliverables, that difference changes the math quickly.</p>
+<p>The other thing worth watching in 2026 is that both companies are racing to sell AI search visibility, meaning how often your brand appears in ChatGPT and AI Overview style answers. Semrush includes AI prompt tracking in its plans, while Ahrefs sells Brand Radar from USD 199 a month. If AI visibility reporting is becoming part of your client deliverables, that difference changes the math quickly.</p>
 
 <div class="cmp-verdict">
 <h3>My verdict</h3>
@@ -276,7 +276,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

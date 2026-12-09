@@ -50,16 +50,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="index.html" class="logo"><img class="brand-logo" src="logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="index.html" class="nav-link">Home</a>
 <a href="about.html" class="nav-link">About</a>
 <a href="expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="snapshots.html">GHL snapshots</a>
-<a href="newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="index.html#papers">White papers</a>
 <a href="framework/index.html">Framework</a>
 <a href="playbooks/index.html">Playbooks</a>
@@ -97,7 +97,7 @@
 </div>
 </div></div><section class="resource-strip" aria-labelledby="youtube-resources"><div class="resource-strip-inner"><h2 id="youtube-resources">From my YouTube channels</h2><div class="resource-strip-links"><a href="/ghl"><h3>GHL snapshots and tips</h3><p>I am building free workflow snapshots and sharing practical GHL tips.</p></a><a href="/ai"><h3>AI for small businesses</h3><p>I am preparing a daily AI brief and playbooks for one useful business task at a time.</p></a></div></div></section>
 <footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a></p>
+<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="framework/index.html">Framework</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
@@ -222,7 +222,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

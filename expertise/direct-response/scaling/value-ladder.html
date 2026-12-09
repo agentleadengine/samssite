@@ -41,16 +41,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../../../index.html" class="logo"><img class="brand-logo" src="../../../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../../../index.html" class="nav-link">Home</a>
 <a href="../../../about.html" class="nav-link">About</a>
 <a href="../../../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../../../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../../../snapshots.html">GHL snapshots</a>
-<a href="../../../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../../../index.html#papers">White papers</a>
 <a href="../../../framework/index.html">Framework</a>
 <a href="../../../playbooks/index.html">Playbooks</a>
@@ -84,7 +84,7 @@
  <li><strong>High-ticket service / group. $2K, 25K.</strong> For the top segment.</li>
  <li><strong>Premium / mastermind. $25K+.</strong> For the top 1, 3% of the audience.</li>
 </ol>
-<p>Not every business has all five levels. A SaaS company might have free trial → $99/mo → $999/mo enterprise. A consulting firm might have free newsletter → $500 course → $25K advisory. The shape varies; the logic is the same.</p>
+<p>Not every business has all five levels. A SaaS company might have free trial → USD 99/mo → $999/mo enterprise. A consulting firm might have free newsletter → $500 course → $25K advisory. The shape varies; the logic is the same.</p>
 
 <h2>Why the ladder works</h2>
 
@@ -335,7 +335,8 @@ Notice: one coaching customer produces more revenue than 100 tripwire buyers. Bu
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

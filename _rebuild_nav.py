@@ -18,8 +18,7 @@ ROOT = Path(__file__).resolve().parent
 # Each entry is (label, href) pointing at that section's landing page.
 # -----------------------------------------------------------------------------
 RESOURCES = [
-    ("GHL snapshots", "snapshots.html"),
-    ("Daily AI brief", "newsletter.html"),
+    ("Case studies", "case-studies/"),
     ("White papers", "index.html#papers"),
     ("Framework", "framework/index.html"),
     ("Playbooks", "playbooks/index.html"),
@@ -33,26 +32,41 @@ def rel_prefix(html_path: Path) -> str:
     return "../" * depth
 
 
-def build_nav(R: str) -> str:
+SPANISH = {
+    "Home": "Inicio", "About": "Sobre mí", "Expertise": "Experiencia",
+    "Resources": "Recursos", "Contact": "Contacto", "Toggle menu": "Menú",
+    "Case studies": "Casos de estudio", "White papers": "Artículos técnicos",
+    "Framework": "Marco de trabajo", "Playbooks": "Guías", "Writing": "Artículos",
+}
+
+
+def build_nav(R: str, spanish: bool = False) -> str:
+    def label(text: str) -> str:
+        return SPANISH[text] if spanish else text
+
+    home = "/es/" if spanish else f"{R}index.html"
+    papers = "/es/#papers" if spanish else f"{R}index.html#papers"
     lines = [
         '<nav class="topbar"><div class="topbar-inner">',
-        f'<a href="{R}index.html" class="logo"><img class="brand-logo" src="{R}logo.png" alt="Samuel Ochoa"></a>',
-        '<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>',
-        '<div class="nav-links">',
-        f'<a href="{R}index.html" class="nav-link">Home</a>',
-        f'<a href="{R}about.html" class="nav-link">About</a>',
-        f'<a href="{R}expertise/index.html" class="nav-link">Expertise</a>',
+        f'<a href="{home}" class="logo"><img class="brand-logo" src="{R}logo.png" alt="Samuel Ochoa"></a>',
+        f'<button class="hamburger" type="button" aria-label="{label("Toggle menu")}" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>',
+        '<div class="nav-links" id="site-nav-links">',
+        f'<a href="{home}" class="nav-link">{label("Home")}</a>',
+        f'<a href="{R}about.html" class="nav-link">{label("About")}</a>',
+        f'<a href="{R}expertise/index.html" class="nav-link">{label("Expertise")}</a>',
         # Resources dropdown - knowledge base folded into one menu
-        '<div class="nav-group">',
-        f'<a href="{R}framework/index.html" class="nav-link nav-has-submenu">Resources</a>',
+        '<div class="nav-group nav-resources">',
+        f'<a href="{R}framework/index.html" class="nav-link nav-has-submenu">{label("Resources")}</a>',
+        f'<span class="nav-link nav-mobile-label">{label("Resources")}</span>',
         '<div class="nav-submenu">',
     ]
-    for label, href in RESOURCES:
-        lines.append(f'<a href="{R}{href}">{label}</a>')
+    for text, href in RESOURCES:
+        target = papers if text == "White papers" else f"/{href}" if text == "Case studies" else f"{R}{href}"
+        lines.append(f'<a href="{target}">{label(text)}</a>')
     lines.append('</div></div>')
 
     # Simple links
-    lines.append(f'<a href="{R}contact.html" class="nav-link">Contact</a>')
+    lines.append(f'<a href="{R}contact.html" class="nav-link">{label("Contact")}</a>')
 
     lines.append('</div>')  # nav-links
     lines.append('</div></nav>')
@@ -183,7 +197,8 @@ NAV_SCRIPT = """<script>
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));
@@ -205,33 +220,38 @@ replaced_script = 0
 scanned = 0
 
 for html in sorted(ROOT.rglob("*.html")):
-    # Keep the YouTube funnel rollout inside its approved file boundary.
+    # Leave private client work, standalone funnels and noindex pages alone.
     rel = html.relative_to(ROOT)
     if rel.as_posix() in {"audit.html", "links.html", "thanks-ghl.html", "thanks-ai.html", "thanks-web.html", "gracias.html"}:
         continue
-    scanned += 1
+    if rel.parts[0] in {"wallder", "playbook"} or any(part.lower().startswith("zack") for part in rel.parts):
+        continue
     text = html.read_text(encoding="utf-8")
+    if re.search(r"""<meta\b(?=[^>]*name=["']robots["'])(?=[^>]*noindex)""", text, re.I):
+        continue
+    scanned += 1
     orig = text
     if not NAV_RE.search(text):
         continue
 
     R = rel_prefix(html)
-    new_nav = build_nav(R)
+    new_nav = build_nav(R, spanish=rel.as_posix() == "es/index.html")
 
     if NAV_RE.search(text):
         text = NAV_RE.sub(lambda _m: new_nav, text, count=1)
         if text != orig:
             replaced_nav += 1
 
-    # Replace any existing nav-init script.
-    if SCRIPT_RE.search(text):
-        text = SCRIPT_RE.sub(lambda _m: NAV_SCRIPT, text, count=1)
+    # Existing nav scripts already support the hamburger and desktop dropdown.
+    if "dataset.navInit" not in text and "</body>" in text:
+        text = text.replace("</body>", NAV_SCRIPT + "\n</body>", 1)
         replaced_script += 1
-    else:
-        # Inject nav script before </body> if no init script exists yet
-        if "</body>" in text and "dataset.navInit" not in text:
-            text = text.replace("</body>", NAV_SCRIPT + "\n</body>", 1)
-            replaced_script += 1
+
+    text = text.replace(
+        "      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();",
+        "      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();\n"
+        "      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();",
+    )
 
     if text != orig:
         html.write_text(text, encoding="utf-8")

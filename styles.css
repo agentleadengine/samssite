@@ -2120,8 +2120,9 @@ footer p { margin: 0; letter-spacing: 0.02em; }
 .funnel .lp-linkstack{display:grid;gap:12px;margin:28px 0 16px;}
 .funnel .lp-linkstack a{display:flex;align-items:center;justify-content:center;min-height:60px;padding:16px 20px;border:1px solid #d9ccef;border-radius:12px;background:var(--soft);font-weight:700;line-height:1.4;text-decoration:none;}
 .funnel .lp-linkstack a:hover{background:#ede4ff;}
-.funnel .lp-linksecondary{display:flex;flex-wrap:wrap;justify-content:center;gap:0 20px;}
-.funnel .lp-linksecondary a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;}
+.funnel .lp-linksecondary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;}
+@media (max-width:480px){.funnel .lp-linksecondary{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.funnel .lp-linksecondary a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;}
 .funnel .lp-confirm{max-width:760px;padding-top:100px;padding-bottom:72px;}
 .funnel .lp-confirm h1{font-size:clamp(36px,6vw,52px);}
 .funnel .lp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
@@ -2148,3 +2149,30 @@ footer p { margin: 0; letter-spacing: 0.02em; }
  .funnel .lp-actions{flex-direction:column;}
 }
 @media(prefers-reduced-motion:reduce){.funnel *{scroll-behavior:auto;transition:none;}}
+
+nav.topbar .nav-mobile-label { display: none; }
+
+@media (max-width: 960px) {
+    nav.topbar.nav-open .nav-links:has(.nav-resources) {
+        height: calc(100dvh - 70px);
+        max-height: none;
+        overscroll-behavior: contain;
+    }
+    nav.topbar .nav-resources > .nav-has-submenu { display: none; }
+    nav.topbar .nav-resources > .nav-mobile-label {
+        display: block;
+        cursor: default;
+        padding-bottom: 8px;
+    }
+    nav.topbar .nav-resources > .nav-submenu {
+        display: block;
+        border: 0;
+        background: transparent;
+        padding: 0 24px 12px 36px;
+    }
+    nav.topbar .nav-resources > .nav-submenu > a {
+        min-height: 44px;
+        margin-bottom: 4px;
+    }
+    nav.topbar .nav-links > a { min-height: 44px; }
+}

@@ -37,16 +37,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -58,7 +58,7 @@
 <div class="container">
 <p class="eyebrow" style="color:var(--primary-purple); font-weight:700; letter-spacing:0.15em; text-transform:uppercase; font-size:13px;">Case studies</p>
 <h1 style="margin:12px 0 16px;">Systems I have built and run.</h1>
-<p class="lead" style="max-width:720px;">Not polished client logos. Just real architectures I put together, written up honestly, with the same hand-drawn diagrams I use to think them through. Every write-up is something I actually run, and the numbers are from real runs, not a sales deck.</p>
+<p class="lead" style="max-width:720px;">I write up the systems I’ve built and run, with diagrams that show how they fit together and numbers from real runs.</p>
 </div>
 </section>
 <div class="container"><div class="page" style="padding-top:24px;">
@@ -77,7 +77,7 @@
   </a>
 </div>
 <div class="callout note" style="margin-top:40px;"><strong>More on the way.</strong> I write these up as I build them. If there is a system you want walked through in this much detail, <a href="../contact.html">say so</a> and it might be the next one.</div>
-</div></div></div></div><footer><div class="container"><p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="../case-studies/index.html">Case Studies</a> &middot; <a href="../framework/index.html">Framework</a></p></div></footer><script>
+</div></div><footer><div class="container"><p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="../framework/index.html">Framework</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
   if (!bar || bar.dataset.navInit) return;
@@ -201,7 +201,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));

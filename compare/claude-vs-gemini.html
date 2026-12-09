@@ -68,16 +68,16 @@
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
 <a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
-<button class="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-<div class="nav-links">
+<button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
 <a href="../about.html" class="nav-link">About</a>
 <a href="../expertise/index.html" class="nav-link">Expertise</a>
-<div class="nav-group">
+<div class="nav-group nav-resources">
 <a href="../framework/index.html" class="nav-link nav-has-submenu">Resources</a>
+<span class="nav-link nav-mobile-label">Resources</span>
 <div class="nav-submenu">
-<a href="../snapshots.html">GHL snapshots</a>
-<a href="../newsletter.html">Daily AI brief</a>
+<a href="/case-studies/">Case studies</a>
 <a href="../index.html#papers">White papers</a>
 <a href="../framework/index.html">Framework</a>
 <a href="../playbooks/index.html">Playbooks</a>
@@ -96,14 +96,14 @@
 <h2>At a glance</h2>
 <div class="cmp-matrix"><table>
 <thead><tr><th></th><th>Claude</th><th>Gemini</th></tr></thead>
-<tbody><tr><th scope="row">Maker</th><td>Anthropic</td><td>Google</td></tr><tr><th scope="row">Free tier</th><td>Yes, limited daily usage</td><td>Yes, generous, plus Gemini features inside Google products</td></tr><tr><th scope="row">Entry paid plan</th><td>Pro: $20/mo</td><td>Google AI Pro: $19.99/mo</td></tr><tr><th scope="row">Top individual plan</th><td>Max 20x: $200/mo</td><td>Google AI Ultra: $199.99/mo</td></tr><tr><th scope="row">Coding agent</th><td>Claude Code, included in paid plans</td><td>Gemini CLI and Jules, tied to Google plans</td></tr><tr><th scope="row">Context window</th><td>Large; long-context options on recent models</td><td>Very large; 1M-token class windows are the headline feature</td></tr><tr><th scope="row">Multimodality</th><td>Text, images, documents</td><td>Native across text, image, audio, and video, plus image and video generation</td></tr><tr><th scope="row">Ecosystem</th><td>API, MCP standard, agent tooling</td><td>Gmail, Docs, Search, Android, Chrome, Workspace</td></tr><tr><th scope="row">Storage extras</th><td>None</td><td>AI Pro bundles 2 TB of Google One storage</td></tr><tr><th scope="row">Best for</th><td>Writing, coding, agents, sustained deep work</td><td>Research across huge inputs, Google-centric workflows, multimodal tasks</td></tr></tbody>
+<tbody><tr><th scope="row">Maker</th><td>Anthropic</td><td>Google</td></tr><tr><th scope="row">Free tier</th><td>Yes, limited daily usage</td><td>Yes, generous, plus Gemini features inside Google products</td></tr><tr><th scope="row">Entry paid plan</th><td>Pro: $20/mo</td><td>Google AI Pro: $19.99/mo</td></tr><tr><th scope="row">Top individual plan</th><td>Max 20x: $200/mo</td><td>Google AI Ultra: USD 199.99/mo</td></tr><tr><th scope="row">Coding agent</th><td>Claude Code, included in paid plans</td><td>Gemini CLI and Jules, tied to Google plans</td></tr><tr><th scope="row">Context window</th><td>Large; long-context options on recent models</td><td>Very large; 1M-token class windows are the headline feature</td></tr><tr><th scope="row">Multimodality</th><td>Text, images, documents</td><td>Native across text, image, audio, and video, plus image and video generation</td></tr><tr><th scope="row">Ecosystem</th><td>API, MCP standard, agent tooling</td><td>Gmail, Docs, Search, Android, Chrome, Workspace</td></tr><tr><th scope="row">Storage extras</th><td>None</td><td>AI Pro bundles 2 TB of Google One storage</td></tr><tr><th scope="row">Best for</th><td>Writing, coding, agents, sustained deep work</td><td>Research across huge inputs, Google-centric workflows, multimodal tasks</td></tr></tbody>
 </table></div>
 
 <h2>Pricing</h2>
 <p>The consumer plans have converged to nearly identical price points. These are the published monthly prices as of August 2026.</p>
 <div class="cmp-matrix"><table>
 <thead><tr><th>Tier</th><th>Claude</th><th>Gemini</th></tr></thead>
-<tbody><tr><th scope="row">Free</th><td>$0, limited usage</td><td>$0, limited usage plus in-product features</td></tr><tr><th scope="row">Entry</th><td>Pro: $20/mo</td><td>Google AI Pro: $19.99/mo</td></tr><tr><th scope="row">Middle</th><td>Max 5x: $100/mo</td><td>AI Ultra (lower tier): $99.99/mo</td></tr><tr><th scope="row">Top</th><td>Max 20x: $200/mo</td><td>AI Ultra: $199.99/mo (down from $249.99 earlier in 2026)</td></tr><tr><th scope="row">API</th><td>Per token, varies by model</td><td>Per token, varies by model; Gemini's list prices generally run cheaper per token</td></tr></tbody>
+<tbody><tr><th scope="row">Free</th><td>$0, limited usage</td><td>$0, limited usage plus in-product features</td></tr><tr><th scope="row">Entry</th><td>Pro: $20/mo</td><td>Google AI Pro: $19.99/mo</td></tr><tr><th scope="row">Middle</th><td>Max 5x: $100/mo</td><td>AI Ultra (lower tier): USD 99.99/mo</td></tr><tr><th scope="row">Top</th><td>Max 20x: $200/mo</td><td>AI Ultra: USD 199.99/mo (down from $249.99 earlier in 2026)</td></tr><tr><th scope="row">API</th><td>Per token, varies by model</td><td>Per token, varies by model; Gemini's list prices generally run cheaper per token</td></tr></tbody>
 </table></div>
 <p>Two wrinkles worth knowing. Claude's paid plans include Claude Code from one shared usage pool, so the coding agent is effectively free if you already subscribe. Google's AI Pro plan bundles 2 TB of Google One storage and higher limits inside Gmail and Docs, so if you were paying for storage anyway, part of the subscription pays for itself.</p>
 
@@ -257,7 +257,8 @@
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       const focusedGroup = groups.find(g => g.contains(document.activeElement));
-      if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
       bar.classList.remove('nav-open');
       if (hamb) hamb.setAttribute('aria-expanded', 'false');
       groups.forEach(g => g.classList.remove('is-open'));
