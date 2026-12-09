@@ -124,6 +124,9 @@ class FunnelTests(unittest.TestCase):
         for path in ROOT.rglob('*.html'):
             html = path.read_text()
             self.assertNotIn('api.leadconnectorhq.com/widget/booking', html, str(path))
+            # The Queva team-pilot ad landing pages book through their own on-page form (#demo).
+            if path.relative_to(ROOT).parts[0] == 'queva':
+                continue
             for markup in re.findall(r'<a\b[^>]*>.*?</a>', html, re.S | re.I):
                 if 'book' not in markup.lower():
                     continue
