@@ -103,7 +103,7 @@
 <tr><th scope="row">Logs</th><td>$0.10/GB to ingest, plus $1.70 per million events indexed (15-day retention)</td><td>Same per-GB ingest rate as everything else</td></tr>
 <tr><th scope="row">Free tier</th><td>Free trial, then paid per product</td><td>100 GB of ingest and 1 full platform user free every month</td></tr>
 <tr><th scope="row">Data rates</th><td>Priced per SKU, not one per-GB rate</td><td>$0.40/GB beyond free (Original), $0.60/GB with Data Plus</td></tr>
-<tr><th scope="row">User pricing</th><td>No per-user platform fee</td><td>Standard: $10 first user, USD 99 each additional (max 5); Pro: USD 349 per user/mo on annual terms</td></tr>
+<tr><th scope="row">User pricing</th><td>No per-user platform fee</td><td>Standard: $10 first user, $99 each additional (max 5); Pro: $349 per user/mo on annual terms</td></tr>
 <tr><th scope="row">Product breadth</th><td>Very wide: security, synthetics, RUM, CI visibility, each a separate line item</td><td>One bundled platform; most features included</td></tr>
 <tr><th scope="row">Bill predictability</th><td>Hard; every product, host, and custom metric adds cost</td><td>Two dials: GB ingested and full platform seats</td></tr>
 <tr><th scope="row">Best fit</th><td>Platform teams consolidating many tools who will govern the spend</td><td>APM-centric teams that want a simple cost model</td></tr>
@@ -112,7 +112,7 @@
 
 <h2>Pricing</h2>
 <p>Datadog prices each product separately. Infrastructure monitoring is $15 per host per month on the Pro plan with annual billing ($18 on demand) and $23 on Enterprise ($27 on demand). APM starts at $31 per host per month when bundled with infrastructure, and the DevSecOps bundles run $22 to $34 per host. Logs are metered twice: $0.10 per GB to ingest, then $1.70 per million events to index with 15-day retention. Real user monitoring, synthetics, and the security products are all their own SKUs on top.</p>
-<p>New Relic bills on two things: data and people. Every account gets 100 GB of ingest and one full platform user free each month. Beyond that, data costs $0.40 per GB on the Original option or $0.60 per GB with Data Plus. Full platform users cost $10 for the first and USD 99 each for up to five on the Standard edition; the Pro edition runs USD 349 per user per month on annual terms ($418.80 month to month) with unlimited full users. Basic users are free and unlimited, and there are no per-host charges.</p>
+<p>New Relic bills on two things: data and people. Every account gets 100 GB of ingest and one full platform user free each month. Beyond that, data costs $0.40 per GB on the Original option or $0.60 per GB with Data Plus. Full platform users cost $10 for the first and $99 each for up to five on the Standard edition; the Pro edition runs $349 per user per month on annual terms ($418.80 month to month) with unlimited full users. Basic users are free and unlimited, and there are no per-host charges.</p>
 
 <h2>When to pick Datadog</h2>
 <p>I would pick Datadog when the goal is consolidating many tools into one vendor. The product surface is genuinely wider: infrastructure, APM, logs, security monitoring, synthetics, real user monitoring, and CI visibility all live in one place with shared tagging. If you are replacing four or five point tools, that consolidation is worth real money and real attention.</p>
@@ -122,7 +122,7 @@
 <h2>When to pick New Relic</h2>
 <p>I would pick New Relic when APM is the center of the job and you want a cost model you can explain in one sentence: gigabytes in, seats on. There is no per-host math, so containers, autoscaling groups, and short-lived infrastructure do not multiply the bill the way they can on Datadog.</p>
 <p>The free tier is also genuinely useful, not a demo. 100 GB of ingest per month plus one full platform user covers a small production app indefinitely, which makes New Relic the cheaper way to start for a small team. Unlimited free basic users mean the whole company can look at dashboards without buying seats.</p>
-<p>The tradeoff shows up at scale: full platform seats at USD 349 per user per month on Pro add up fast for a large engineering org, and teams start rationing who gets a real seat. If everyone needs full access, model that cost honestly before committing.</p>
+<p>The tradeoff shows up at scale: full platform seats at $349 per user per month on Pro add up fast for a large engineering org, and teams start rationing who gets a real seat. If everyone needs full access, model that cost honestly before committing.</p>
 
 <h2>What most comparisons miss</h2>
 <p>The two bills grow along different axes, and that matters more than any feature checklist. A Datadog bill grows when you add products, hosts, custom metrics, or indexed logs, so it creeps upward through a hundred small decisions nobody reviews. A New Relic bill grows when you send more data or grant more full seats, which is fewer dials but means engineers start asking who really needs access, and that has its own cost.</p>

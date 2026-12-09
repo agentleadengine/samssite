@@ -151,7 +151,8 @@ def main():
             markup = path.read_text()
             if name == 'papers/agent-board/index.html':
                 markup = markup.replace('formerly Agent Board', '', 1)
-            for match in BANNED.finditer(markup):
+            pattern = BANNED if name in OFFER_PAGES else BANNED_SITEWIDE
+            for match in pattern.finditer(markup):
                 line = markup.count('\n', 0, match.start()) + 1
                 failures.append(f'{name}:{line}: {match[0]}')
     print('\n'.join(failures) if failures else f'PASS: {args.check} on {len(pages)} pages')
@@ -164,6 +165,20 @@ BANNED = re.compile(
     r'[\u2013\u2014]|&[mn]dash;|&#(?:821[12]|x201[34]);|Agent Board|Independent AI researcher'
     r'|\$(?:99|199|349|125)\b|\$400 setup|Managed Queva|QUEVA OS|sam@agentleadengine\.com'
     r'|2-hour|30 days free', re.I,
+)
+
+# Old offer prices are only banned where Sam's own offer is described; library pages quote
+# third-party tool prices (for example Moz at $99/mo) that must stay as written.
+OFFER_PAGES = {
+    'index.html', 'es/index.html', 'about.html', 'contact.html', 'ai-consulting.html',
+    'terms.html', 'privacy.html', 'links.html', 'now.html', 'testimonials.html', 'work.html',
+    'case-studies/index.html', 'case-studies/agencyzoom-automation.html',
+    'case-studies/free-lead-engine.html', 'case-studies/voice-intake.html',
+    'queva/index.html', 'queva/es/index.html', 'queva-os.html', 'ai.html', 'ghl.html',
+}
+BANNED_SITEWIDE = re.compile(
+    r'[\u2013\u2014]|&[mn]dash;|&#(?:821[12]|x201[34]);|Agent Board|Independent AI researcher'
+    r'|Managed Queva|QUEVA OS|sam@agentleadengine\.com', re.I,
 )
 
 if __name__ == '__main__':
