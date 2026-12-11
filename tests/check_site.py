@@ -151,8 +151,12 @@ def main():
             markup = path.read_text()
             if name == 'papers/agent-board/index.html':
                 markup = markup.replace('formerly Agent Board', '', 1)
-            pattern = BANNED if name in OFFER_PAGES else BANNED_SITEWIDE
-            for match in pattern.finditer(markup):
+            patterns = [BANNED if name in OFFER_PAGES else BANNED_SITEWIDE]
+            if not name.startswith('demos/'):
+                patterns.append(PUBLIC_OFFER_BANNED)
+            if name in CONSULTING_PRICE_PAGES:
+                patterns.append(CONSULTING_PRICE_BANNED)
+            for match in (match for pattern in patterns for match in pattern.finditer(markup)):
                 line = markup.count('\n', 0, match.start()) + 1
                 failures.append(f'{name}:{line}: {match[0]}')
     print('\n'.join(failures) if failures else f'PASS: {args.check} on {len(pages)} pages')
@@ -179,6 +183,19 @@ OFFER_PAGES = {
 BANNED_SITEWIDE = re.compile(
     r'[\u2013\u2014]|&[mn]dash;|&#(?:821[12]|x201[34]);|Agent Board|Independent AI researcher'
     r'|Managed Queva|QUEVA OS|sam@agentleadengine\.com', re.I,
+)
+PUBLIC_OFFER_BANNED = re.compile(
+    r'\b(?:part[-\s]time (?:plus|ai consultant)|one workflow build|'
+    r'consultor[ií]a (?:de IA )?a tiempo parcial(?: plus)?)\b|'
+    r'#pricing\b|\bid\s*=\s*["\']pricing["\']', re.I,
+)
+CONSULTING_PRICE_PAGES = {
+    'index.html', 'es/index.html', 'ai-consulting.html', 'contact.html',
+    'now.html', 'terms.html', 'testimonials.html',
+}
+CONSULTING_PRICE_BANNED = re.compile(
+    r'(?:\$|\bUSD\s+)\s*\d|'
+    r'\b(?:flat fee|tarifa fija|monthly plans?|plan(?:es)? mensual(?:es)?)\b', re.I,
 )
 
 if __name__ == '__main__':

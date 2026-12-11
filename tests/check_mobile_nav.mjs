@@ -75,16 +75,19 @@ await withSite({ dir: '.', pages: pages.join(','), browser: selectedBrowser }, a
   assert.equal(await spanishToggle.getAttribute('aria-expanded'), 'false');
 
   await page.setViewportSize({ width: 320, height: 844 });
-  await page.goto(localURL('es/#pricing'), { waitUntil: 'domcontentloaded' });
+  await page.goto(localURL('es/'), { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => document.fonts.ready);
-  const pricingButton = page.locator('#pricing .featured .btn');
-  const labelLines = await pricingButton.evaluate(button => {
+  const workLink = page.locator('.hero-actions').getByRole('link', { name: 'Mira lo que construyo' });
+  const labelLines = await workLink.evaluate(button => {
     const range = document.createRange();
     range.selectNodeContents(button);
     return range.getClientRects().length;
   });
-  assert.equal(labelLines, 1, 'Spanish pricing CTA should fit at 320px');
-  await page.locator('#pricing .featured').screenshot({ path: resolve(outDir, `spanish-plan-${selectedBrowser}-320.png`) });
+  assert.equal(labelLines, 1, 'Spanish work CTA should fit at 320px');
+  await page.locator('.hero-actions').screenshot({ path: resolve(outDir, `spanish-hero-actions-${selectedBrowser}-320.png`) });
+  await workLink.click();
+  await page.waitForURL(localURL('es/#what-i-do'));
+  assert.ok(await page.locator('#what-i-do').isVisible());
 
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto(localURL('case-studies/'));

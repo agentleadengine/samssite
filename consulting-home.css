@@ -158,26 +158,10 @@ nav.topbar.nav-open .hamburger span:nth-child(3){transform:translateY(-8px) rota
 .split li:first-child{border-top:none;padding-top:0}
 @media (max-width:760px){.split{grid-template-columns:1fr}}
 
-/* pricing / engagement options */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.8vw,32px);align-items:stretch}
-.plan{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding:26px 0 12px}
-.plan.featured{background:var(--surface);border:1.5px solid var(--violet);border-top:4px solid var(--violet);border-radius:16px;padding:28px 26px}
-.plan-tag{font-family:"Inter",system-ui,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--violet);margin-bottom:10px}
-.plan h3{font-size:22px;font-variation-settings:"wdth" 102,"wght" 780;line-height:1.2}
-.plan-price{margin:14px 0 12px;line-height:0.95;font-variant-numeric:tabular-nums}
-.plan-price .amt{font-size:clamp(46px,4.8vw,68px);font-variation-settings:"wdth" 76,"wght" 860;letter-spacing:-0.035em;color:var(--ink)}
-.plan.featured .plan-price .amt{color:var(--violet)}
-.plan-price .per{font-size:16px;font-weight:600;color:var(--muted);margin-left:4px}
-.plan-desc{font-size:16.5px;color:var(--muted);margin-bottom:20px;max-width:34ch}
-.plan-list{list-style:none;border-top:1px solid var(--line);padding-top:16px;margin-bottom:24px;display:grid;align-content:start;gap:10px;font-size:16px;line-height:1.45;flex:1}
-.plan-list li{position:relative;padding-left:18px}
-.plan-list li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--violet)}
-.plan-note{margin-top:32px;font-size:17px;color:var(--muted);max-width:68ch}
-.plan-note strong{color:var(--ink);font-weight:700}
-@media (max-width:920px){.plans{grid-template-columns:1fr}}
-
 /* steps */
 .steps{list-style:none;border-top:2px solid var(--ink)}
+.steps-note{margin-top:32px;font-size:17px;color:var(--muted);max-width:68ch}
+.steps-note strong{color:var(--ink);font-weight:700}
 .step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.6fr) minmax(0,6fr);gap:clamp(12px,3vw,40px);align-items:baseline;padding:clamp(22px,2.5vw,32px) 0;border-bottom:1px solid var(--line)}
 .step .sn{font-size:clamp(36px,4.4vw,64px);line-height:0.9;font-variation-settings:"wdth" 120,"wght" 240;color:var(--violet);font-variant-numeric:tabular-nums}
 .step h3{font-size:clamp(22px,2.3vw,32px);line-height:1.06;font-variation-settings:"wdth" 82,"wght" 820;letter-spacing:-0.02em;text-wrap:balance}
