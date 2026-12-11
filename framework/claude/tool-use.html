@@ -10,12 +10,17 @@
 <meta property="og:title" content="Tool use | Samuel Ochoa">
 <meta property="og:description" content="How tool use works mechanically. JSON schemas, parallel calls, errors, multi-turn loops.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=20260706">
-<link rel="icon" type="image/png" href="../../logo.png">
 
-<script defer src="../../js/sketch.js"></script>
-<script defer src="../../js/translate.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="../../styles.css?v=20261211">
+
+
+<script defer src="../../js/sketch.js?v=20261211"></script>
+<script defer src="../../js/translate.js?v=20261211"></script>
 
 <link rel="canonical" href="https://samuelochoa.com/framework/claude/tool-use">
 <meta property="og:url" content="https://samuelochoa.com/framework/claude/tool-use">
@@ -27,7 +32,7 @@
 <meta name="twitter:title" content="Tool use | Samuel Ochoa">
 <meta name="twitter:description" content="How tool use works mechanically. JSON schemas, parallel calls, errors, multi-turn loops.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Tool use | Samuel Ochoa","description":"How tool use works mechanically. JSON schemas, parallel calls, errors, multi-turn loops.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about.html"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/framework/claude/tool-use.html","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samuelochoa.com/"},{"@type":"ListItem","position":2,"name":"Framework","item":"https://samuelochoa.com/framework/"},{"@type":"ListItem","position":3,"name":"Claude","item":"https://samuelochoa.com/framework/claude/"},{"@type":"ListItem","position":4,"name":"Tool Use","item":"https://samuelochoa.com/framework/claude/tool-use"}]}</script>
@@ -38,9 +43,10 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
-<a href="../../index.html" class="logo"><img class="brand-logo" src="../../logo.png" alt="Samuel Ochoa"></a>
+<a href="../../index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="../../index.html" class="nav-link">Home</a>
@@ -58,7 +64,7 @@
 </div></div>
 <a href="../../contact.html" class="nav-link">Contact</a>
 </div>
-</div></nav><div class="framework-layout"><aside class="framework-sidebar"><h4>Foundations</h4><ul><li><a href="../index.html">Overview</a></li><li><a href="../what-is-autonomous-ai.html">What is autonomous AI</a></li><li><a href="../the-autonomy-spectrum.html">The autonomy spectrum</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h4>Claude</h4><ul><li><a href="../claude/overview.html">Overview</a></li><li><a href="../claude/prompting-for-agents.html">Prompting for agents</a></li><li><a href="../claude/extended-thinking.html">Extended thinking</a></li><li><a href="../claude/tool-use.html" class="active">Tool use</a></li></ul><h4>MCP</h4><ul><li><a href="../mcp/index.html">Overview</a></li><li><a href="../mcp/what-is-mcp.html">What is MCP</a></li><li><a href="../mcp/anatomy.html">Anatomy</a></li><li><a href="../mcp/transports.html">Transports</a></li><li><a href="../mcp/servers.html">Servers</a></li><li><a href="../mcp/clients.html">Clients</a></li><li><a href="../mcp/security.html">Security</a></li><li><a href="../mcp/directory.html">Directory</a></li></ul><h4>Plugins</h4><ul><li><a href="../plugins/index.html">Overview</a></li><li><a href="../plugins/vs-mcp.html">Plugins vs MCP</a></li><li><a href="../plugins/marketplace.html">Marketplace</a></li></ul><h4>Claude Code</h4><ul><li><a href="../claude-code/index.html">Overview</a></li><li><a href="../claude-code/settings.html">Settings</a></li><li><a href="../claude-code/permissions.html">Permissions</a></li><li><a href="../claude-code/hooks.html">Hooks</a></li><li><a href="../claude-code/skills.html">Skills</a></li><li><a href="../claude-code/memory.html">Memory</a></li></ul><h4>Patterns</h4><ul><li><a href="../patterns/index.html">Overview</a></li><li><a href="../patterns/react-loop.html">ReAct loop</a></li><li><a href="../patterns/plan-execute.html">Plan-execute</a></li><li><a href="../patterns/multi-agent.html">Multi-agent</a></li><li><a href="../patterns/evaluation.html">Evaluation</a></li><li><a href="../patterns/prompt-caching.html">Prompt caching</a></li></ul><h4>Autonomous</h4><ul><li><a href="../autonomous/index.html">Overview</a></li><li><a href="../autonomous/headless.html">Headless</a></li><li><a href="../autonomous/scheduling.html">Scheduling</a></li><li><a href="../autonomous/self-monitoring.html">Self-monitoring</a></li><li><a href="../autonomous/safety.html">Safety</a></li></ul><h4>Build Guides</h4><ul><li><a href="../build/index.html">Overview</a></li><li><a href="../build/first-agent.html">First agent (60 min)</a></li><li><a href="../build/voice-agent.html">Voice agent</a></li><li><a href="../build/research-agent.html">Research agent</a></li></ul><h4>Tools</h4><ul><li><a href="../tools/browser-automation.html">Browser automation</a></li><li><a href="../tools/desktop-control.html">Desktop control</a></li></ul></aside><div class="framework-content"><div class="breadcrumbs"><a href="../../index.html">Home</a><span class="sep">›</span><a href="../index.html">Framework</a><span class="sep">›</span><span>Claude</span><span class="sep">›</span><span>Tool use</span></div><h1 class="title" style="font-size:clamp(32px,4.5vw,42px);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:16px;">Tool use</h1><div class="article-meta"><span>📖 5 min read</span><span>Updated 2026-04-18</span></div>
+</div></nav><div class="framework-layout"><aside class="framework-sidebar"><h4>Foundations</h4><ul><li><a href="../index.html">Overview</a></li><li><a href="../what-is-autonomous-ai.html">What is autonomous AI</a></li><li><a href="../the-autonomy-spectrum.html">The autonomy spectrum</a></li><li><a href="../glossary.html">Glossary</a></li></ul><h4>Claude</h4><ul><li><a href="../claude/overview.html">Overview</a></li><li><a href="../claude/prompting-for-agents.html">Prompting for agents</a></li><li><a href="../claude/extended-thinking.html">Extended thinking</a></li><li><a href="../claude/tool-use.html" class="active">Tool use</a></li></ul><h4>MCP</h4><ul><li><a href="../mcp/index.html">Overview</a></li><li><a href="../mcp/what-is-mcp.html">What is MCP</a></li><li><a href="../mcp/anatomy.html">Anatomy</a></li><li><a href="../mcp/transports.html">Transports</a></li><li><a href="../mcp/servers.html">Servers</a></li><li><a href="../mcp/clients.html">Clients</a></li><li><a href="../mcp/security.html">Security</a></li><li><a href="../mcp/directory.html">Directory</a></li></ul><h4>Plugins</h4><ul><li><a href="../plugins/index.html">Overview</a></li><li><a href="../plugins/vs-mcp.html">Plugins vs MCP</a></li><li><a href="../plugins/marketplace.html">Marketplace</a></li></ul><h4>Claude Code</h4><ul><li><a href="../claude-code/index.html">Overview</a></li><li><a href="../claude-code/settings.html">Settings</a></li><li><a href="../claude-code/permissions.html">Permissions</a></li><li><a href="../claude-code/hooks.html">Hooks</a></li><li><a href="../claude-code/skills.html">Skills</a></li><li><a href="../claude-code/memory.html">Memory</a></li></ul><h4>Patterns</h4><ul><li><a href="../patterns/index.html">Overview</a></li><li><a href="../patterns/react-loop.html">ReAct loop</a></li><li><a href="../patterns/plan-execute.html">Plan-execute</a></li><li><a href="../patterns/multi-agent.html">Multi-agent</a></li><li><a href="../patterns/evaluation.html">Evaluation</a></li><li><a href="../patterns/prompt-caching.html">Prompt caching</a></li></ul><h4>Autonomous</h4><ul><li><a href="../autonomous/index.html">Overview</a></li><li><a href="../autonomous/headless.html">Headless</a></li><li><a href="../autonomous/scheduling.html">Scheduling</a></li><li><a href="../autonomous/self-monitoring.html">Self-monitoring</a></li><li><a href="../autonomous/safety.html">Safety</a></li></ul><h4>Build Guides</h4><ul><li><a href="../build/index.html">Overview</a></li><li><a href="../build/first-agent.html">First agent (60 min)</a></li><li><a href="../build/voice-agent.html">Voice agent</a></li><li><a href="../build/research-agent.html">Research agent</a></li></ul><h4>Tools</h4><ul><li><a href="../tools/browser-automation.html">Browser automation</a></li><li><a href="../tools/desktop-control.html">Desktop control</a></li></ul></aside><div class="framework-content"><div class="breadcrumbs"><a href="../../index.html">Home</a><span class="sep">›</span><a href="../index.html">Framework</a><span class="sep">›</span><span>Claude</span><span class="sep">›</span><span>Tool use</span></div><h1 class="title">Tool use</h1><div class="article-meta"><span> 5 min read</span><span>Updated 2026-04-18</span></div>
 <p class="lede">"Tool use" is the mechanism that lets an agent actually <em>do</em> things in the real world. The model never touches anything directly. It asks: "I'd like to call this tool with these arguments." Your harness runs the tool, hands back the result, and the model reads it. That back-and-forth is the whole game. Getting the details right here, how you describe tools, how you handle errors, how you structure results, is the single most leveraged thing you can do for agent reliability.</p>
 
 <h2>The contract. Three things that define a tool.</h2>
@@ -76,7 +82,7 @@
 
 <div class="sketch" data-viewbox="0 0 900 450" id="dg-tool-loop">
   <svg></svg>
-  <div class="sketch-caption">~ how a tool-use turn actually plays out ~</div>
+  <div class="sketch-caption">how a tool-use turn actually plays out</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -118,7 +124,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 900 300" id="dg-error-format">
   <svg></svg>
-  <div class="sketch-caption">~ bad error vs good error ~</div>
+  <div class="sketch-caption">bad error vs good error</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -178,7 +184,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 900 290" id="dg-tool-failures">
   <svg></svg>
-  <div class="sketch-caption">~ four failures you WILL hit ~</div>
+  <div class="sketch-caption">four failures you WILL hit</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -237,7 +243,7 @@ document.addEventListener('sketch:ready', function() {
 <p class="video-caption">Andrej Karpathy - State of GPT (Microsoft Build)</p>
 </div>
 <div class="prev-next"><a href="extended-thinking.html" class="prev"><div class="label">← Previous</div><div class="title">Extended thinking</div></a><a href="../mcp/index.html" class="next"><div class="label">Next →</div><div class="title">MCP overview</div></a></div></div></div><footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="../../framework/index.html">Framework</a></p>
+<p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="../../framework/index.html">Framework</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');

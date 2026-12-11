@@ -10,12 +10,17 @@
 <meta property="og:title" content="AI Agents | Samuel Ochoa">
 <meta property="og:description" content="A 45-page reference on building production AI agents: loops, tools, memory, multi-agent systems, evaluation, and patterns.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../styles.css?v=20260706">
-<link rel="icon" type="image/png" href="../../logo.png">
 
-<script defer src="../../js/sketch.js"></script>
-<script defer src="../../js/translate.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="../../styles.css?v=20261211">
+
+
+<script defer src="../../js/sketch.js?v=20261211"></script>
+<script defer src="../../js/translate.js?v=20261211"></script>
 
 <link rel="canonical" href="https://samuelochoa.com/expertise/agents/">
 <meta property="og:url" content="https://samuelochoa.com/expertise/agents/">
@@ -27,7 +32,7 @@
 <meta name="twitter:title" content="AI Agents | Samuel Ochoa">
 <meta name="twitter:description" content="A 45-page reference on building production AI agents: loops, tools, memory, multi-agent systems, evaluation, and patterns.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI Agents | Samuel Ochoa","description":"A 45-page reference on building production AI agents: loops, tools, memory, multi-agent systems, evaluation, and patterns.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about.html"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/expertise/agents/","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samuelochoa.com/"},{"@type":"ListItem","position":2,"name":"Expertise","item":"https://samuelochoa.com/expertise/"},{"@type":"ListItem","position":3,"name":"Agents","item":"https://samuelochoa.com/expertise/agents"}]}</script>
@@ -38,9 +43,10 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
-<a href="../../index.html" class="logo"><img class="brand-logo" src="../../logo.png" alt="Samuel Ochoa"></a>
+<a href="../../index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="../../index.html" class="nav-link">Home</a>
@@ -62,7 +68,7 @@
 <p class="lede">Agents are the productization of LLMs - the layer that turns 'interesting chatbot' into 'software that actually does things for you.' This 90-page knowledge base covers the full stack: foundations (what makes an agent an agent), frameworks, the canonical patterns, tool use, memory, multi-agent orchestration, evaluation, and production deployment. It pairs naturally with the Framework section on this site (which is Claude-specific) - this one is more broadly about agents regardless of which model you use. If the future of software is 'it kind of runs itself,' this is where you learn to build it.</p>
 <div class="sketch" data-viewbox="0 0 900 422" id="dg-hub-agents">
   <svg></svg>
-  <div class="sketch-caption">~ the sections of this knowledge base ~</div>
+  <div class="sketch-caption">the sections of this knowledge base</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -105,7 +111,7 @@ document.addEventListener('sketch:ready', function() {
 <a href="frameworks/claude-agent-sdk.html" class="card"><h3>Frameworks</h3><p>Claude Agent SDK, LangGraph, CrewAI, AutoGen.</p></a>
 </div>
 
-<h2 style="margin-top:40px;">How to read this</h2>
+<h2>How to read this</h2>
 <p>Start at <a href="foundations/what-is-an-agent.html">Foundations</a>. If you already know what agents are, jump to <a href="loops/react.html">Loops</a> then <a href="tools/tool-design.html">Tools</a>. <a href="eval/why-eval-agents.html">Evaluation</a> and <a href="prod/observability.html">Production</a> are where naive agents fall apart at scale.</p>
 <!-- further-reading -->
 <div class="further-reading">
@@ -123,7 +129,7 @@ document.addEventListener('sketch:ready', function() {
 <p class="video-caption">Andrej Karpathy - Intro to Large Language Models (1 hour)</p>
 </div>
 <div class="prev-next"><a href="foundations/what-is-an-agent.html" class="next"><div class="label">Next →</div><div class="title">What is an AI agent?</div></a></div></div></div><footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="../../expertise/index.html">Expertise</a></p>
+<p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="../../expertise/index.html">Expertise</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');

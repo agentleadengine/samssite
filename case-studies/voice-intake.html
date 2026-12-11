@@ -10,11 +10,16 @@
 <meta property="og:title" content="Calls that file themselves | Samuel Ochoa">
 <meta property="og:description" content="A GHL to Whisper to GHL loop. Dialer call recordings get transcribed locally with Whisper, qualified from the transcript, and written back into GoHighLevel so the right automation fires.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20260706">
-<link rel="icon" type="image/png" href="../logo.png">
-<script defer src="../js/sketch.js"></script>
-<script defer src="../js/translate.js"></script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="../styles.css?v=20261211">
+
+<script defer src="../js/sketch.js?v=20261211"></script>
+<script defer src="../js/translate.js?v=20261211"></script>
 <link rel="canonical" href="https://samuelochoa.com/case-studies/voice-intake">
 <meta property="og:url" content="https://samuelochoa.com/case-studies/voice-intake">
 <meta property="og:image" content="https://samuelochoa.com/sam-real.jpg">
@@ -24,7 +29,7 @@
 <meta name="twitter:title" content="Calls that file themselves | Samuel Ochoa">
 <meta name="twitter:description" content="A GHL to Whisper to GHL loop. Dialer call recordings get transcribed locally with Whisper, qualified from the transcript, and written back into GoHighLevel so the right automation fires.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Calls that file themselves | Samuel Ochoa","description":"A GHL to Whisper to GHL loop. Dialer call recordings get transcribed locally with Whisper, qualified from the transcript, and written back into GoHighLevel so the right automation fires.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about.html"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/case-studies/voice-intake.html","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samuelochoa.com/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://samuelochoa.com/case-studies/"},{"@type":"ListItem","position":3,"name":"Calls that file themselves","item":"https://samuelochoa.com/case-studies/voice-intake.html"}]}</script>
@@ -35,9 +40,10 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
-<a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
+<a href="../index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
@@ -56,7 +62,7 @@
 <a href="../contact.html" class="nav-link">Contact</a>
 </div>
 </div></nav><div class="container"><div class="page">
-<p class="eyebrow" style="color:var(--primary-purple); font-weight:700; letter-spacing:0.15em; text-transform:uppercase; font-size:13px; margin-bottom:10px;"><a href="index.html" style="color:inherit;">Case studies</a> / Calls that file themselves</p>
+<p class="eyebrow"><a href="index.html" style="color:inherit;">Case studies</a> / Calls that file themselves</p>
 <h1 class="title">Calls that file themselves</h1>
 <p class="lede">A dialer makes hundreds of calls a day and records every one. The useful part, who is hot, who said call back, who is a dead end, is locked inside the audio. This is the loop I built to get it out. GoHighLevel hands off the recording, Whisper transcribes it on a machine I own, a model qualifies the transcript, and the answer gets written straight back into GHL so the right automation fires. Nobody has to listen to the calls.</p>
 
@@ -69,7 +75,7 @@
 
 <div class="sketch" data-viewbox="0 0 960 250" id="dg-voice-loop">
   <svg></svg>
-  <div class="sketch-caption">~ ghl out, whisper and qualify in the middle, ghl back in ~</div>
+  <div class="sketch-caption">ghl out, whisper and qualify in the middle, ghl back in</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -88,8 +94,8 @@ document.addEventListener('sketch:ready', function() {
   stages.forEach(function(s) {
     var o = { x: s.x, y: 70, w: 150, h: 104, title: s.title, sub: s.sub, dim: s.dim,
       titleY: 46, subY: 74, titleSize: 19, subSize: 12 };
-    if (s.local) { o.fillColor = '#fff7ed'; o.strokeColor = '#d97706'; o.textColor = '#b45309'; o.subColor = '#b45309'; }
-    if (s.go)    { o.fillColor = '#ecfdf5'; o.strokeColor = '#059669'; o.textColor = '#047857'; o.subColor = '#047857'; }
+    if (s.local) { o.fillColor = 'var(--surface)'; o.strokeColor = 'var(--warning)'; o.textColor = 'var(--warning)'; o.subColor = 'var(--warning)'; }
+    if (s.go)    { o.fillColor = 'var(--surface)'; o.strokeColor = 'var(--success)'; o.textColor = 'var(--success)'; o.subColor = 'var(--success)'; }
     sketch.box(svg, rc, o);
   });
   for (var i = 0; i < stages.length - 1; i++) {
@@ -111,7 +117,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 340" id="dg-voice-qualify">
   <svg></svg>
-  <div class="sketch-caption">~ one call, read and routed in seconds ~</div>
+  <div class="sketch-caption">one call, read and routed in seconds</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -126,17 +132,17 @@ document.addEventListener('sketch:ready', function() {
     titleY: 70, subY: 100, titleSize: 30, subSize: 15 });
   sketch.box(svg, rc, { x: 700, y: 24, w: 196, h: 84, title: 'Hot', sub: 'book a call',
     titleY: 40, subY: 64, titleSize: 22, subSize: 13,
-    fillColor: '#ecfdf5', strokeColor: '#059669', textColor: '#047857', subColor: '#047857' });
+    fillColor: 'var(--surface)', strokeColor: 'var(--success)', textColor: 'var(--success)', subColor: 'var(--success)' });
   sketch.box(svg, rc, { x: 700, y: 128, w: 196, h: 84, title: 'Nurture', sub: 'into a sequence',
     titleY: 40, subY: 64, titleSize: 22, subSize: 13,
-    fillColor: '#fffbeb', strokeColor: '#d97706', textColor: '#b45309', subColor: '#b45309' });
+    fillColor: 'var(--surface)', strokeColor: 'var(--warning)', textColor: 'var(--warning)', subColor: 'var(--warning)' });
   sketch.box(svg, rc, { x: 700, y: 232, w: 196, h: 84, title: 'Not now', sub: 'suppress + tag',
     titleY: 40, subY: 64, titleSize: 22, subSize: 13,
-    fillColor: '#fef2f2', strokeColor: '#dc2626', textColor: '#b91c1c', subColor: '#b91c1c' });
+    fillColor: 'var(--surface)', strokeColor: 'var(--error)', textColor: 'var(--error)', subColor: 'var(--error)' });
   sketch.arrow(svg, rc, { x1: 214, x2: 350, y: 170, bidirectional: false });
-  sketch.arrow(svg, rc, { x1: 560, y1: 140, x2: 700, y2: 66,  bidirectional: false, color: '#059669' });
-  sketch.arrow(svg, rc, { x1: 560, y1: 170, x2: 700, y2: 170, bidirectional: false, color: '#d97706' });
-  sketch.arrow(svg, rc, { x1: 560, y1: 200, x2: 700, y2: 274, bidirectional: false, color: '#dc2626' });
+  sketch.arrow(svg, rc, { x1: 560, y1: 140, x2: 700, y2: 66,  bidirectional: false, color: 'var(--success)' });
+  sketch.arrow(svg, rc, { x1: 560, y1: 170, x2: 700, y2: 170, bidirectional: false, color: 'var(--warning)' });
+  sketch.arrow(svg, rc, { x1: 560, y1: 200, x2: 700, y2: 274, bidirectional: false, color: 'var(--error)' });
   sketch.note(svg, 283, 152, 'one of three', { size: 14 });
 });
 </script>
@@ -148,7 +154,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 290" id="dg-voice-table">
   <svg></svg>
-  <div class="sketch-caption">~ the disposition map, transcript signal to the right workflow ~</div>
+  <div class="sketch-caption">the disposition map, transcript signal to the right workflow</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -183,7 +189,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 280" id="dg-voice-funnel">
   <svg></svg>
-  <div class="sketch-caption">~ a full day of calls, and you only touch the hot 48 ~</div>
+  <div class="sketch-caption">a full day of calls, and you only touch the hot 48</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -209,7 +215,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 300" id="dg-voice-compare">
   <svg></svg>
-  <div class="sketch-caption">~ why the transcription runs at home ~</div>
+  <div class="sketch-caption">why the transcription runs at home</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -273,7 +279,7 @@ document.addEventListener('sketch:ready', function() {
     <p>Advisory and build engagements on systems like this one.</p>
   </a>
 </div>
-</div></div><footer><div class="container"><p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="../framework/index.html">Framework</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer><script>
+</div></div><footer><div class="container"><p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="../framework/index.html">Framework</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
   if (!bar || bar.dataset.navInit) return;

@@ -10,11 +10,16 @@
 <meta property="og:title" content="The free lead engine | Samuel Ochoa">
 <meta property="og:description" content="How I wired LeadScrape, Reoon, Claude, and Instantly into one autonomous outbound pipeline that scrapes leads for nothing, qualifies them with AI, and runs itself.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20260706">
-<link rel="icon" type="image/png" href="../logo.png">
-<script defer src="../js/sketch.js"></script>
-<script defer src="../js/translate.js"></script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="../styles.css?v=20261211">
+
+<script defer src="../js/sketch.js?v=20261211"></script>
+<script defer src="../js/translate.js?v=20261211"></script>
 <link rel="canonical" href="https://samuelochoa.com/case-studies/free-lead-engine">
 <meta property="og:url" content="https://samuelochoa.com/case-studies/free-lead-engine">
 <meta property="og:image" content="https://samuelochoa.com/sam-real.jpg">
@@ -24,7 +29,7 @@
 <meta name="twitter:title" content="The free lead engine | Samuel Ochoa">
 <meta name="twitter:description" content="How I wired LeadScrape, Reoon, Claude, and Instantly into one autonomous outbound pipeline that scrapes leads for nothing, qualifies them with AI, and runs itself.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The free lead engine | Samuel Ochoa","description":"How I wired LeadScrape, Reoon, Claude, and Instantly into one autonomous outbound pipeline that scrapes leads for nothing, qualifies them with AI, and runs itself.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about.html"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/case-studies/free-lead-engine.html","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samuelochoa.com/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://samuelochoa.com/case-studies/"},{"@type":"ListItem","position":3,"name":"The free lead engine","item":"https://samuelochoa.com/case-studies/free-lead-engine.html"}]}</script>
@@ -35,9 +40,10 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
-<a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
+<a href="../index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
@@ -56,7 +62,7 @@
 <a href="../contact.html" class="nav-link">Contact</a>
 </div>
 </div></nav><div class="container"><div class="page">
-<p class="eyebrow" style="color:var(--primary-purple); font-weight:700; letter-spacing:0.15em; text-transform:uppercase; font-size:13px; margin-bottom:10px;"><a href="index.html" style="color:inherit;">Case studies</a> / The free lead engine</p>
+<p class="eyebrow"><a href="index.html" style="color:inherit;">Case studies</a> / The free lead engine</p>
 <h1 class="title">The free lead engine</h1>
 <p class="lede">I wired four cheap tools into one pipeline that scrapes leads for nothing, throws most of them away on purpose, and emails the rest. Then I handed the whole thing to a bot so I would stop touching it. Here is how it fits together.</p>
 
@@ -69,7 +75,7 @@
 
 <div class="sketch" data-viewbox="0 0 960 230" id="dg-pipeline">
   <svg></svg>
-  <div class="sketch-caption">~ the whole pipeline, one row ~</div>
+  <div class="sketch-caption">the whole pipeline, one row</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -109,7 +115,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 320" id="dg-qualify">
   <svg></svg>
-  <div class="sketch-caption">~ the qualification step, where most of the list gets thrown away ~</div>
+  <div class="sketch-caption">the qualification step, where most of the list gets thrown away</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -124,13 +130,13 @@ document.addEventListener('sketch:ready', function() {
     titleY: 70, subY: 100, titleSize: 30, subSize: 15 });
   sketch.box(svg, rc, { x: 700, y: 36, w: 196, h: 100, title: 'Qualify', sub: 'score + first line',
     titleY: 46, subY: 72, titleSize: 24, subSize: 14,
-    fillColor: '#ecfdf5', strokeColor: '#059669', textColor: '#047857', subColor: '#047857' });
+    fillColor: 'var(--surface)', strokeColor: 'var(--success)', textColor: 'var(--success)', subColor: 'var(--success)' });
   sketch.box(svg, rc, { x: 700, y: 196, w: 196, h: 100, title: 'Skip', sub: 'off-ICP, no send',
     titleY: 46, subY: 72, titleSize: 24, subSize: 14,
-    fillColor: '#fef2f2', strokeColor: '#dc2626', textColor: '#b91c1c', subColor: '#b91c1c' });
+    fillColor: 'var(--surface)', strokeColor: 'var(--error)', textColor: 'var(--error)', subColor: 'var(--error)' });
   sketch.arrow(svg, rc, { x1: 224, x2: 350, y: 165, bidirectional: false });
-  sketch.arrow(svg, rc, { x1: 570, y1: 150, x2: 700, y2: 92,  bidirectional: false, color: '#059669' });
-  sketch.arrow(svg, rc, { x1: 570, y1: 182, x2: 700, y2: 240, bidirectional: false, color: '#dc2626' });
+  sketch.arrow(svg, rc, { x1: 570, y1: 150, x2: 700, y2: 92,  bidirectional: false, color: 'var(--success)' });
+  sketch.arrow(svg, rc, { x1: 570, y1: 182, x2: 700, y2: 240, bidirectional: false, color: 'var(--error)' });
   sketch.note(svg, 285, 130, 'scores 1-5', { size: 14 });
 });
 </script>
@@ -142,7 +148,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 300" id="dg-funnel">
   <svg></svg>
-  <div class="sketch-caption">~ 10k scraped becomes 2.4k worth emailing ~</div>
+  <div class="sketch-caption">10k scraped becomes 2.4k worth emailing</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -171,7 +177,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 240" id="dg-loop">
   <svg></svg>
-  <div class="sketch-caption">~ the bot that babysits the campaigns, every morning ~</div>
+  <div class="sketch-caption">the bot that babysits the campaigns, every morning</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -200,7 +206,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 300" id="dg-compare">
   <svg></svg>
-  <div class="sketch-caption">~ same output, a fraction of the stack ~</div>
+  <div class="sketch-caption">same output, a fraction of the stack</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -264,7 +270,7 @@ document.addEventListener('sketch:ready', function() {
     <p>Advisory and build engagements on systems like this one.</p>
   </a>
 </div>
-</div></div><footer><div class="container"><p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="../framework/index.html">Framework</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer><script>
+</div></div><footer><div class="container"><p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="../framework/index.html">Framework</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
   if (!bar || bar.dataset.navInit) return;

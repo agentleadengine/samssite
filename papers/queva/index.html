@@ -10,12 +10,17 @@
 <meta property="og:title" content="Queva: a single-tenant, message-native agent runtime for small-business operations | Sam Ochoa">
 <meta property="og:description" content="WP-01, stealth edition: the design principles behind Queva, a single-tenant, message-native agent runtime for small-business operations.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20260706">
-<link rel="icon" type="image/png" href="/logo.png">
-<script defer src="/js/translate.js"></script>
+
+
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="/styles.css?v=20261211">
+
+<script defer src="/js/translate.js?v=20261211"></script>
 <link rel="canonical" href="https://samuelochoa.com/papers/queva/">
 <meta property="og:url" content="https://samuelochoa.com/papers/queva/">
 <meta property="og:image" content="https://samuelochoa.com/sam-real.jpg">
@@ -26,118 +31,10 @@
 <meta name="twitter:title" content="Queva: a single-tenant, message-native agent runtime for small-business operations | Sam Ochoa">
 <meta name="twitter:description" content="WP-01, stealth edition: the design principles behind Queva, a single-tenant, message-native agent runtime for small-business operations.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Queva: a single-tenant, message-native agent runtime for small-business operations","description":"WP-01, stealth edition: the design principles behind Queva, a single-tenant, message-native agent runtime for small-business operations.","datePublished":"2026-10-23","inLanguage":"en","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/papers/queva/","image":"https://samuelochoa.com/sam-real.jpg"}</script>
-<style>
-.wp {
-  --bg: #faf8f4;
-  --surface: #ffffff;
-  --ink: #1d1c1a;
-  --muted: #5c5955;
-  --line: #e4dfd6;
-  --brand: #4a3f8f;
-  --accent: #b2531f;
-  --quote-bg: #f1ede4;
-  --code-bg: #efece6;
-  --font-head: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-.wp * { box-sizing: border-box; }
-.wp {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-.wp .wp-wrap {
-  max-width: 760px;
-  margin: 0 auto;
-  padding-top: 48px;
-  padding-bottom: 80px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wp h1,
-.wp h2,
-.wp h3 {
-  font-family: var(--font-head);
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-}
-.wp h1 { font-size: clamp(32px, 6vw, 46px); margin: 0 0 12px; }
-.wp h2 { font-size: clamp(24px, 4.2vw, 30px); margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--line); }
-.wp h3 { font-size: 20px; margin: 30px 0 8px; }
-.wp p { margin: 0 0 16px; overflow-wrap: anywhere; }
-.wp .kicker { color: var(--muted); font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; }
-.wp .lede { font-size: 19px; color: var(--muted); margin-bottom: 28px; }
-.wp .meta { font-size: 14px; color: var(--muted); border-left: 3px solid var(--brand); padding: 8px 14px; margin: 0 0 32px; background: var(--surface); }
-.wp nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; margin-bottom: 40px; }
-.wp nav.toc h2 { border: 0; margin: 0 0 10px; padding: 0; font-size: 18px; }
-.wp nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; font-size: 15px; }
-.wp nav.toc li { break-inside: avoid; margin-bottom: 4px; }
-@media (max-width: 520px) { .wp nav.toc ol { columns: 1; } }
-.wp a { color: var(--brand); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-.wp ul,
-.wp ol { padding-left: 24px; margin: 0 0 16px; }
-.wp li { margin-bottom: 6px; overflow-wrap: anywhere; }
-.wp blockquote.pull {
-  font-family: var(--font-head);
-  font-size: 20px;
-  line-height: 1.4;
-  margin: 28px 0;
-  padding: 18px 22px;
-  background: var(--quote-bg);
-  border-left: 4px solid var(--accent);
-  border-radius: 0 6px 6px 0;
-}
-.wp blockquote.pull cite { display: block; font-family: var(--font-body); font-style: normal; font-size: 13px; color: var(--muted); margin-top: 10px; }
-.wp code,
-.wp .path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
-.wp .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0 24px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-.wp table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14.5px; }
-.wp th,
-.wp td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-.wp th { font-weight: 600; background: var(--quote-bg); white-space: nowrap; }
-.wp tr:last-child td { border-bottom: 0; }
-.wp .note { font-size: 14px; color: var(--muted); }
-.wp .conf-high { color: #2f7a3a; font-weight: 600; }
-.wp .conf-medium { color: #9a6b12; font-weight: 600; }
-.wp .conf-low { color: #a33a2a; font-weight: 600; }
-.wp .sources { font-size: 14px; }
-.wp .sources li { margin-bottom: 4px; }
-.wp hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
-.wp h1, .wp h2, .wp h3 { text-transform: none; }
 
-.wp figure.fig { margin: 40px 0 44px; width: min(1040px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
-.wp .fig-card { background: #fff; border: 1px solid #e3e1ea; border-radius: 22px; padding: 22px 22px 20px; box-shadow: 0 34px 70px -52px rgba(70,0,160,.5); }
-.wp .fig-kicker { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6f00ff; margin: 0 0 14px; }
-.wp .fig-svg { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.wp .fig-svg svg { display: block; width: 100%; height: auto; min-width: 760px; }
-.wp figure.fig figcaption { font-size: 14px; color: var(--muted); margin: 12px auto 0; max-width: 760px; padding: 0 4px; }
-.wp .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.wp .shot img, .wp .split img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid #e3e1ea; }
-.wp .shot p { font-size: 13.5px; color: var(--muted); margin: 10px 2px 0; line-height: 1.45; }
-.wp .fig-n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; color: #6f00ff; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-right: 4px; }
-.wp .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 34px; align-items: start; }
-.wp .callouts { list-style: none; padding: 0; margin: 0; }
-.wp .callouts li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #e3e1ea; margin: 0; }
-.wp .callouts li:first-child { border-top: 2px solid #0a0a0c; }
-.wp .callouts .sn { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; color: #6f00ff; padding-top: 3px; }
-.wp .callouts h4 { font-family: "Archivo", system-ui, sans-serif; font-size: 18px; font-weight: 800; margin: 0 0 4px; }
-.wp .callouts p { margin: 0; color: var(--muted); font-size: 15px; }
-@media (max-width: 760px) {
-  .wp .shots { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
-  .wp .split { grid-template-columns: 1fr; }
-  .wp .split img { max-width: 360px; margin: 0 auto; }
-}
-</style>
 <script type="text/javascript">
 (function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -145,10 +42,12 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<link rel="stylesheet" href="/papers.css?v=20261211">
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body>
 <nav class="topbar"><div class="topbar-inner">
-<a href="../../index.html" class="logo"><img class="brand-logo" src="../../logo.png" alt="Samuel Ochoa"></a>
+<a href="../../index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="../../index.html" class="nav-link">Home</a>
@@ -180,7 +79,7 @@ Architecture, prompts, model choices, thresholds, evaluation data and costs are 
 published then.</div>
 
 <figure class="fig"><div class="fig-card"><p class="fig-kicker">Fig. 1 · Trust boundaries, simplified</p>
-<div class="fig-svg"><svg viewBox="0 0 1040 250" role="img" aria-labelledby="sgt sgd" xmlns="http://www.w3.org/2000/svg"><title id="sgt">Queva at the level of trust boundaries</title><desc id="sgd">The owner sends plain-language requests to Queva, which runs inside an isolated tenant the owner holds. Actions on the owner's tools pass an approval step.</desc><defs><marker id="sa" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0a0a0c"/></marker></defs><rect x="20" y="70" width="200" height="120" rx="18" fill="#fff" stroke="#0a0a0c" stroke-width="1.5"/><text x="120" y="122" font-family="Archivo, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0a0a0c" text-anchor="middle">Owner</text><text x="120" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#4b4b57" text-anchor="middle">plain-language messages</text><rect x="300" y="30" width="440" height="200" rx="26" fill="#f0eaff"/><rect x="320" y="44" width="236" height="24" rx="12" fill="#6f00ff"/><text x="438" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle" letter-spacing="0.6">ISOLATED TENANT · OWNER-HELD</text><rect x="350" y="96" width="340" height="100" rx="18" fill="#6f00ff"/><text x="520" y="138" font-family="Archivo, system-ui, sans-serif" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">Queva</text><text x="520" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#e8ddff" text-anchor="middle">details withheld while in stealth</text><rect x="820" y="70" width="200" height="120" rx="18" fill="#fff" stroke="#0a0a0c" stroke-width="1.5"/><text x="920" y="122" font-family="Archivo, system-ui, sans-serif" font-size="15" font-weight="700" fill="#0a0a0c" text-anchor="middle">The owner&#x27;s tools</text><text x="920" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="#4b4b57" text-anchor="middle">web, apps, pages</text><path d="M220 130 H348" stroke="#0a0a0c" stroke-width="1.6" marker-end="url(#sa)"/><path d="M348 150 H222" stroke="#0a0a0c" stroke-width="1.6" marker-end="url(#sa)" stroke-dasharray="5 5"/><path d="M692 146 H818" stroke="#0a0a0c" stroke-width="1.6" marker-end="url(#sa)"/><rect x="716" y="112" width="78" height="24" rx="12" fill="#0a0a0c"/><text x="755" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#fff" text-anchor="middle">approval</text><text x="284" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4b4b57" text-anchor="middle">request</text><text x="284" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#4b4b57" text-anchor="middle">answer</text></svg></div></div>
+<div class="fig-svg"><svg viewBox="0 0 1040 250" role="img" aria-labelledby="sgt sgd" xmlns="http://www.w3.org/2000/svg"><title id="sgt">Queva at the level of trust boundaries</title><desc id="sgd">The owner sends plain-language requests to Queva, which runs inside an isolated tenant the owner holds. Actions on the owner's tools pass an approval step.</desc><defs><marker id="sa" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs><rect x="20" y="70" width="200" height="120" rx="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="120" y="122" font-family="Archivo, system-ui, sans-serif" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">Owner</text><text x="120" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="var(--ink)" text-anchor="middle">plain-language messages</text><rect x="300" y="30" width="440" height="200" rx="26" fill="var(--surface)"/><rect x="320" y="44" width="236" height="24" rx="12" fill="var(--accent)"/><text x="438" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="var(--surface)" text-anchor="middle" letter-spacing="0.6">ISOLATED TENANT · OWNER-HELD</text><rect x="350" y="96" width="340" height="100" rx="18" fill="var(--accent)"/><text x="520" y="138" font-family="Archivo, system-ui, sans-serif" font-size="20" font-weight="800" fill="var(--surface)" text-anchor="middle">Queva</text><text x="520" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="var(--surface)" text-anchor="middle">details withheld while in stealth</text><rect x="820" y="70" width="200" height="120" rx="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="920" y="122" font-family="Archivo, system-ui, sans-serif" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">The owner&#x27;s tools</text><text x="920" y="142" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" fill="var(--ink)" text-anchor="middle">web, apps, pages</text><path d="M220 130 H348" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#sa)"/><path d="M348 150 H222" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#sa)" stroke-dasharray="5 5"/><path d="M692 146 H818" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#sa)"/><rect x="716" y="112" width="78" height="24" rx="12" fill="var(--ink)"/><text x="755" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="var(--surface)" text-anchor="middle">approval</text><text x="284" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="var(--ink)" text-anchor="middle">request</text><text x="284" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="var(--ink)" text-anchor="middle">answer</text></svg></div></div>
 <figcaption>Everything inside the lilac boundary belongs to one owner. Nothing crosses into the owner's tools without passing the approval step.</figcaption></figure>
 
 <h2 id="s1">1. Problem</h2>
@@ -214,7 +113,7 @@ architecture, evaluation and failure analysis, will be published at release. To 
 </main>
 <footer>
   <div class="container">
-    <p>&copy; 2026 Samuel Ochoa · <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> · <a href="/framework/index.html">Framework</a> · <a href="/expertise/index.html">Expertise</a> · <a href="/compare/index.html">Comparisons</a> · <a href="/playbooks/index.html">Playbooks</a> · <a href="/es/index.html">Español</a></p>
+    <p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> · <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> · <a href="/framework/index.html">Framework</a> · <a href="/expertise/index.html">Expertise</a> · <a href="/compare/index.html">Comparisons</a> · <a href="/playbooks/index.html">Playbooks</a> · <a href="/es/index.html">Español</a></p>
   </div>
 </footer>
 <script>

@@ -10,39 +10,18 @@
 <meta property="og:title" content="Comparisons | Samuel Ochoa">
 <meta property="og:description" content="Head-to-head comparisons of tools and approaches.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20260706">
-<style>
-.cmp-layout { max-width: 960px; margin: 0 auto; padding: 48px 32px; }
-.cmp-topic { display: inline-block; background: #f3f0ff; color: #4a00e0; padding: 4px 12px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 12px; }
-.cmp-title { font-size: 36px; font-weight: 800; margin: 0 0 8px 0; }
-.cmp-subtitle { font-size: 17px; color: #666; margin: 0 0 32px 0; }
-.cmp-summary { font-size: 17px; line-height: 1.7; margin-bottom: 32px; padding: 20px; background: #fafafa; border-radius: 8px; border-left: 4px solid #4a00e0; }
-.cmp-matrix { overflow-x: auto; }
-.cmp-matrix table { width: 100%; border-collapse: collapse; margin: 24px 0; }
-.cmp-matrix th, .cmp-matrix td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #e5e5ea; font-size: 14px; line-height: 1.5; }
-.cmp-matrix th { background: #fafafa; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; }
-.cmp-verdict { background: #f3f0ff; border: 1px solid #e0d4ff; padding: 20px 24px; border-radius: 10px; margin: 32px 0; }
-.cmp-verdict h3 { margin-top: 0; color: #4a00e0; }
-.cmp-content h2 { font-size: 24px; margin: 32px 0 12px; }
-.cmp-content p, .cmp-content li { font-size: 16px; line-height: 1.7; }
-.cmp-index { max-width: 1100px; margin: 0 auto; padding: 48px 32px; }
-.cmp-filter { display: flex; gap: 8px; margin: 16px 0 24px; flex-wrap: wrap; }
-.cmp-chip { padding: 6px 14px; background: #fff; border: 1px solid #e5e5ea; color: #333; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500; font-family: inherit; }
-.cmp-chip:hover { border-color: #4a00e0; color: #4a00e0; }
-.cmp-chip.active { background: #4a00e0; color: #fff; border-color: #4a00e0; }
-.cmp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-.cmp-card { display: block; padding: 16px 18px; background: #fff; border: 1px solid #e5e5ea; border-radius: 8px; text-decoration: none; color: #333; }
-.cmp-card:hover { border-color: #4a00e0; }
-.cmp-card.hidden { display: none; }
-.cmp-card-title { font-weight: 600; font-size: 16px; color: #4a00e0; }
-.cmp-card-topic { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #666; margin: 2px 0 6px 0; }
-.cmp-card-summary { font-size: 13px; color: #666; line-height: 1.5; }
-</style>
-<link rel="icon" type="image/png" href="../logo.png">
 
-<script defer src="../js/sketch.js"></script>
-<script defer src="../js/translate.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="../styles.css?v=20261211">
+
+
+
+<script defer src="../js/sketch.js?v=20261211"></script>
+<script defer src="../js/translate.js?v=20261211"></script>
 
 <link rel="canonical" href="https://samuelochoa.com/compare/">
 <meta property="og:url" content="https://samuelochoa.com/compare/">
@@ -54,7 +33,7 @@
 <meta name="twitter:title" content="Comparisons | Samuel Ochoa">
 <meta name="twitter:description" content="Head-to-head comparisons of tools and approaches.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Comparisons | Samuel Ochoa","description":"Head-to-head comparisons of tools and approaches.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about.html"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/compare/","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samuelochoa.com/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://samuelochoa.com/compare"}]}</script>
@@ -65,9 +44,11 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<link rel="stylesheet" href="/library.css?v=20261211">
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
-<a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
+<a href="../index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
@@ -86,10 +67,10 @@
 <a href="../contact.html" class="nav-link">Contact</a>
 </div>
 </div></nav><div class="cmp-index">
-<h1 style="font-size: 42px; margin: 0 0 8px 0;">Comparisons</h1>
-<p style="font-size: 17px; color: #666; margin: 0 0 24px 0;">Head-to-head breakdowns of the tools and approaches I actually use and evaluate.</p>
-<div class="cmp-filter"><button class="cmp-chip active" data-topic="all">All</button><button class="cmp-chip" data-topic="AI Models">AI Models</button><button class="cmp-chip" data-topic="AI Patterns">AI Patterns</button><button class="cmp-chip" data-topic="AI Techniques">AI Techniques</button><button class="cmp-chip" data-topic="AI Writing">AI Writing</button><button class="cmp-chip" data-topic="Agent Frameworks">Agent Frameworks</button><button class="cmp-chip" data-topic="Analytics">Analytics</button><button class="cmp-chip" data-topic="Attribution">Attribution</button><button class="cmp-chip" data-topic="Automation">Automation</button><button class="cmp-chip" data-topic="B2B Data">B2B Data</button><button class="cmp-chip" data-topic="BaaS">BaaS</button><button class="cmp-chip" data-topic="CRM">CRM</button><button class="cmp-chip" data-topic="CSS Frameworks">CSS Frameworks</button><button class="cmp-chip" data-topic="Caching">Caching</button><button class="cmp-chip" data-topic="Cloud">Cloud</button><button class="cmp-chip" data-topic="Coding Agents">Coding Agents</button><button class="cmp-chip" data-topic="Cold Email">Cold Email</button><button class="cmp-chip" data-topic="Communication">Communication</button><button class="cmp-chip" data-topic="Data Warehouses">Data Warehouses</button><button class="cmp-chip" data-topic="Databases">Databases</button><button class="cmp-chip" data-topic="Deliverability">Deliverability</button><button class="cmp-chip" data-topic="Design Tools">Design Tools</button><button class="cmp-chip" data-topic="E2E Testing">E2E Testing</button><button class="cmp-chip" data-topic="Ecommerce Platforms">Ecommerce Platforms</button><button class="cmp-chip" data-topic="Email Marketing">Email Marketing</button><button class="cmp-chip" data-topic="Email Warming">Email Warming</button><button class="cmp-chip" data-topic="Embeddings">Embeddings</button><button class="cmp-chip" data-topic="Hosting">Hosting</button><button class="cmp-chip" data-topic="LLM Frameworks">LLM Frameworks</button><button class="cmp-chip" data-topic="ML Frameworks">ML Frameworks</button><button class="cmp-chip" data-topic="Messaging">Messaging</button><button class="cmp-chip" data-topic="Monitoring">Monitoring</button><button class="cmp-chip" data-topic="Newsletters">Newsletters</button><button class="cmp-chip" data-topic="Notes">Notes</button><button class="cmp-chip" data-topic="Outreach">Outreach</button><button class="cmp-chip" data-topic="Paid Ads">Paid Ads</button><button class="cmp-chip" data-topic="Payments">Payments</button><button class="cmp-chip" data-topic="Product Analytics">Product Analytics</button><button class="cmp-chip" data-topic="Productivity">Productivity</button><button class="cmp-chip" data-topic="Project Management">Project Management</button><button class="cmp-chip" data-topic="Publishing">Publishing</button><button class="cmp-chip" data-topic="SEO Tools">SEO Tools</button><button class="cmp-chip" data-topic="Sales Engagement">Sales Engagement</button><button class="cmp-chip" data-topic="Sales Intelligence">Sales Intelligence</button><button class="cmp-chip" data-topic="Scheduling">Scheduling</button><button class="cmp-chip" data-topic="Transactional Email">Transactional Email</button><button class="cmp-chip" data-topic="Vector DBs">Vector DBs</button><button class="cmp-chip" data-topic="Video Conferencing">Video Conferencing</button><button class="cmp-chip" data-topic="Writing Tools">Writing Tools</button></div>
-<p style="color: #666; font-size: 14px; margin-bottom: 12px;"><span id="cmp-count">77</span> comparisons</p>
+<h1>Comparisons</h1>
+<p style="font-size: 17px; color: var(--muted); margin: 0 0 24px 0;">Head-to-head breakdowns of the tools and approaches I actually use and evaluate.</p>
+<div class="cmp-filter"><button class="cmp-chip active" data-topic="all" data-chip>All</button><button class="cmp-chip" data-topic="AI Models" data-chip>AI Models</button><button class="cmp-chip" data-topic="AI Patterns" data-chip>AI Patterns</button><button class="cmp-chip" data-topic="AI Techniques" data-chip>AI Techniques</button><button class="cmp-chip" data-topic="AI Writing" data-chip>AI Writing</button><button class="cmp-chip" data-topic="Agent Frameworks" data-chip>Agent Frameworks</button><button class="cmp-chip" data-topic="Analytics" data-chip>Analytics</button><button class="cmp-chip" data-topic="Attribution" data-chip>Attribution</button><button class="cmp-chip" data-topic="Automation" data-chip>Automation</button><button class="cmp-chip" data-topic="B2B Data" data-chip>B2B Data</button><button class="cmp-chip" data-topic="BaaS" data-chip>BaaS</button><button class="cmp-chip" data-topic="CRM" data-chip>CRM</button><button class="cmp-chip" data-topic="CSS Frameworks" data-chip>CSS Frameworks</button><button class="cmp-chip" data-topic="Caching" data-chip>Caching</button><button class="cmp-chip" data-topic="Cloud" data-chip>Cloud</button><button class="cmp-chip" data-topic="Coding Agents" data-chip>Coding Agents</button><button class="cmp-chip" data-topic="Cold Email" data-chip>Cold Email</button><button class="cmp-chip" data-topic="Communication" data-chip>Communication</button><button class="cmp-chip" data-topic="Data Warehouses" data-chip>Data Warehouses</button><button class="cmp-chip" data-topic="Databases" data-chip>Databases</button><button class="cmp-chip" data-topic="Deliverability" data-chip>Deliverability</button><button class="cmp-chip" data-topic="Design Tools" data-chip>Design Tools</button><button class="cmp-chip" data-topic="E2E Testing" data-chip>E2E Testing</button><button class="cmp-chip" data-topic="Ecommerce Platforms" data-chip>Ecommerce Platforms</button><button class="cmp-chip" data-topic="Email Marketing" data-chip>Email Marketing</button><button class="cmp-chip" data-topic="Email Warming" data-chip>Email Warming</button><button class="cmp-chip" data-topic="Embeddings" data-chip>Embeddings</button><button class="cmp-chip" data-topic="Hosting" data-chip>Hosting</button><button class="cmp-chip" data-topic="LLM Frameworks" data-chip>LLM Frameworks</button><button class="cmp-chip" data-topic="ML Frameworks" data-chip>ML Frameworks</button><button class="cmp-chip" data-topic="Messaging" data-chip>Messaging</button><button class="cmp-chip" data-topic="Monitoring" data-chip>Monitoring</button><button class="cmp-chip" data-topic="Newsletters" data-chip>Newsletters</button><button class="cmp-chip" data-topic="Notes" data-chip>Notes</button><button class="cmp-chip" data-topic="Outreach" data-chip>Outreach</button><button class="cmp-chip" data-topic="Paid Ads" data-chip>Paid Ads</button><button class="cmp-chip" data-topic="Payments" data-chip>Payments</button><button class="cmp-chip" data-topic="Product Analytics" data-chip>Product Analytics</button><button class="cmp-chip" data-topic="Productivity" data-chip>Productivity</button><button class="cmp-chip" data-topic="Project Management" data-chip>Project Management</button><button class="cmp-chip" data-topic="Publishing" data-chip>Publishing</button><button class="cmp-chip" data-topic="SEO Tools" data-chip>SEO Tools</button><button class="cmp-chip" data-topic="Sales Engagement" data-chip>Sales Engagement</button><button class="cmp-chip" data-topic="Sales Intelligence" data-chip>Sales Intelligence</button><button class="cmp-chip" data-topic="Scheduling" data-chip>Scheduling</button><button class="cmp-chip" data-topic="Transactional Email" data-chip>Transactional Email</button><button class="cmp-chip" data-topic="Vector DBs" data-chip>Vector DBs</button><button class="cmp-chip" data-topic="Video Conferencing" data-chip>Video Conferencing</button><button class="cmp-chip" data-topic="Writing Tools" data-chip>Writing Tools</button></div>
+<p style="color: var(--muted); font-size: 14px; margin-bottom: 12px;"><span id="cmp-count">77</span> comparisons</p>
 <div class="cmp-grid" id="cmp-grid"><a href="agent-vs-workflow.html" class="cmp-card" data-topic="AI Patterns" data-search="agent workflow">
 <div class="cmp-card-title">Agent vs Workflow</div>
 <div class="cmp-card-topic">AI Patterns</div>
@@ -433,7 +414,7 @@
 </ul>
 </div>
 <footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a></p>
+<p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');

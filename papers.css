@@ -1,0 +1,432 @@
+.wp * {
+    box-sizing: border-box;
+}
+
+.wp {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.wp .wp-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-top: 48px;
+    padding-bottom: 80px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.wp h1, .wp h2, .wp h3 {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: var(--card-title);
+}
+
+.wp h1 {
+    margin: 0 0 12px;
+    font-family: var(--display);
+    font-weight: 450;
+    font-size: var(--article-title);
+}
+
+.wp h2 {
+    margin: 56px 0 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: var(--display);
+    font-weight: 450;
+    font-size: var(--section-title);
+}
+
+.wp h3 {
+    margin: 30px 0 8px;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: var(--card-title);
+}
+
+.wp p {
+    margin: 0 0 16px;
+    overflow-wrap: anywhere;
+}
+
+.wp .kicker {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+}
+
+.wp .lede {
+    font-size: 19px;
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.wp .meta {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 8px 14px;
+    margin: 0 0 32px;
+    background: var(--surface);
+}
+
+.wp nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    margin-bottom: 40px;
+}
+
+.wp nav.toc h2 {
+    border: 0;
+    margin: 0 0 10px;
+    padding: 0;
+    font-family: var(--display);
+    font-weight: 450;
+    font-size: var(--section-title);
+}
+
+.wp nav.toc ol {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 28px;
+    font-size: 15px;
+}
+
+.wp nav.toc li {
+    break-inside: avoid;
+    margin-bottom: 4px;
+}
+
+@media (max-width: 520px) {
+    .wp nav.toc ol {
+        columns: 1;
+    }
+}
+
+.wp a {
+    color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.wp ul, .wp ol {
+    padding-left: 24px;
+    margin: 0 0 16px;
+}
+
+.wp li {
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.wp blockquote.pull {
+    font-family: var(--display);
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 28px 0;
+    padding: 18px 22px;
+    background: var(--tint);
+    border-radius: var(--radius-lg);
+}
+
+.wp blockquote.pull cite {
+    display: block;
+    font-family: var(--body);
+    font-style: normal;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.wp code, .wp .path {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--tint);
+    padding: 1px 5px;
+    border-radius: var(--radius-lg);
+    overflow-wrap: anywhere;
+}
+
+.wp .tablewrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 16px 0 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.wp table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 560px;
+    font-size: 14.5px;
+}
+
+.wp th, .wp td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.wp th {
+    font-weight: 600;
+    background: var(--tint);
+    white-space: nowrap;
+}
+
+.wp tr:last-child td {
+    border-bottom: 0;
+}
+
+.wp .note {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.wp .conf-high {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.wp .conf-medium {
+    color: var(--warning);
+    font-weight: 600;
+}
+
+.wp .conf-low {
+    color: var(--error);
+    font-weight: 600;
+}
+
+.wp .sources {
+    font-size: 14px;
+}
+
+.wp .sources li {
+    margin-bottom: 4px;
+}
+
+.wp hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 40px 0;
+}
+
+.wp h1, .wp h2, .wp h3 {
+    text-transform: none;
+}
+
+.wp figure.fig {
+    margin: 40px 0 44px;
+    width: min(1040px, calc(100vw - 32px));
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.wp .fig-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px 22px 20px;
+}
+
+.wp .fig-kicker {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .08em;
+    color: var(--accent);
+    margin: 0 0 14px;
+}
+
+.wp .fig-svg {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.wp .fig-svg svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 760px;
+}
+
+.wp figure.fig figcaption {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 12px auto 0;
+    max-width: 760px;
+    padding: 0 4px;
+}
+
+.wp .shots {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.wp .shot img, .wp .split img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+}
+
+.wp .shot p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 10px 2px 0;
+    line-height: 1.45;
+}
+
+.wp .fig-n {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: .04em;
+    margin-right: 4px;
+}
+
+.wp .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 34px;
+    align-items: start;
+}
+
+.wp .callouts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.wp .callouts li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px 0;
+    margin: 0;
+}
+
+.wp .callouts .sn {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 3px;
+}
+
+.wp .callouts h4 {
+    font-family: var(--body);
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 4px;
+}
+
+.wp .callouts p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+@media (max-width: 760px) {
+    .wp .shots {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .wp .split {
+        grid-template-columns: 1fr;
+    }
+
+    .wp .split img {
+        max-width: 360px;
+        margin: 0 auto;
+    }
+}
+
+.wp .split2 {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 26px;
+    align-items: start;
+}
+
+@media (max-width: 760px) {
+    .wp .split2 {
+        grid-template-columns: 1fr;
+    }
+
+    .wp .split2 .shot {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+}
+
+.wp .eq {
+    font-family: var(--mono);
+    font-size: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    margin: 0 0 18px;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.55;
+}
+
+@media (max-width: 520px) {
+    .wp nav.toc ol {
+        columns: 1;
+    }
+}
+
+@media (max-width: 760px) {
+    .wp .shots {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+        margin: 0 auto;
+    }
+
+    .wp .split {
+        grid-template-columns: 1fr;
+    }
+
+    .wp .split img {
+        max-width: 360px;
+        margin: 0 auto;
+    }
+}
+
+.wp .wp-wrap { max-width: 850px; padding-inline: var(--gutter); }
+.wp .wp-wrap > :is(p, ul, ol) { max-width: 68ch; }
+.wp h1 { font: 450 var(--article-title)/1.06 var(--display); }
+.wp h2 { font: 450 var(--section-title)/1.13 var(--display); }
+.wp h3 { font: 500 var(--card-title)/1.2 var(--display); }
+.wp :is(.kicker, .fig-kicker, .fig-n) { letter-spacing: normal; }
+.wp .meta { background: var(--tint); border-radius: var(--radius); }
+.wp .fig-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.wp .fig-svg { overflow-x: auto; }
+.wp .fig-svg svg { min-width: 475px; }
+.wp .tablewrap table { min-width: 34rem; }
+
+@media (max-width: 760px) {
+    .wp nav.toc ol { columns: 1; }
+}

@@ -10,32 +10,18 @@
 <meta property="og:title" content="Queva: a working paper | Sam Ochoa">
 <meta property="og:description" content="Field notes on building Queva: everyday business work, owner control, approval by text, and what comes next.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20260706">
-<style>
-.essay { max-width: 720px; margin: 0 auto; padding: 56px 32px; }
-.essay-meta { font-size: 13px; color: #8e8e93; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
-.essay h1 { font-size: 42px; line-height: 1.15; margin: 0 0 16px 0; font-weight: 800; }
-.essay .subtitle { font-size: 19px; color: #4a4a52; margin: 0 0 48px 0; line-height: 1.5; }
-.essay h2 { font-size: 24px; margin: 40px 0 14px 0; font-weight: 700; }
-.essay h3 { font-size: 19px; margin: 28px 0 10px 0; font-weight: 600; }
-.essay p { font-size: 18px; line-height: 1.75; margin: 16px 0; color: #1a1a2e; }
-.essay ul, .essay ol { font-size: 18px; line-height: 1.75; padding-left: 28px; }
-.essay li { margin: 4px 0; }
-.essay blockquote { border-left: 4px solid #4a00e0; padding-left: 20px; margin: 24px 0; color: #4a4a52; font-style: italic; }
-.essay-foot { margin-top: 56px; padding-top: 32px; border-top: 1px solid #e5e5ea; font-size: 14px; color: #666; }
-.connector-table-wrap { overflow-x: auto; padding: 20px; }
-.connector-table { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
-.connector-table caption { text-align: left; font-weight: 600; padding-bottom: 12px; }
-.connector-table th, .connector-table td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--gray-100); }
-.connector-table thead th { color: var(--gray-900); }
-.connector-table-wrap:hover { transform: none; }
-.essay .article-meta { font-size: 13px; color: var(--gray-500); margin-bottom: 40px; }
-</style>
-<link rel="icon" type="image/png" href="/logo.png">
 
-<script defer src="/js/sketch.js"></script>
-<script defer src="/js/translate.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="/styles.css?v=20261211">
+
+
+
+<script defer src="/js/sketch.js?v=20261211"></script>
+<script defer src="/js/translate.js?v=20261211"></script>
 
 <link rel="canonical" href="https://samuelochoa.com/queva-os">
 <meta property="og:url" content="https://samuelochoa.com/queva-os">
@@ -47,7 +33,7 @@
 <meta name="twitter:title" content="Queva: a working paper | Sam Ochoa">
 <meta name="twitter:description" content="Field notes on building Queva: everyday business work, owner control, approval by text, and what comes next.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Queva: field notes | Sam Ochoa","description":"Field notes on building Queva: everyday business work, owner control, approval by text, and what comes next.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/queva-os","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="text/javascript">
@@ -57,9 +43,11 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<link rel="stylesheet" href="/library.css?v=20261211">
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
-<a href="index.html" class="logo"><img class="brand-logo" src="logo.png" alt="Samuel Ochoa"></a>
+<a href="index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="index.html" class="nav-link">Home</a>
@@ -171,7 +159,7 @@
 </div>
 <div class="essay-foot"><a href="/writing">← All writing</a></div>
 </article><footer><div class="container">
-<p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
+<p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
 </div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');

@@ -10,11 +10,16 @@
 <meta property="og:title" content="The clicks nobody has to make | Samuel Ochoa">
 <meta property="og:description" content="An insurance agency runs AgencyZoom. We automated the whole new-business workflow by letting Claude operate AgencyZoom through the Chrome browser integration.">
 <meta property="og:site_name" content="Samuel Ochoa">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20260706">
-<link rel="icon" type="image/png" href="../logo.png">
-<script defer src="../js/sketch.js"></script>
-<script defer src="../js/translate.js"></script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="../styles.css?v=20261211">
+
+<script defer src="../js/sketch.js?v=20261211"></script>
+<script defer src="../js/translate.js?v=20261211"></script>
 <link rel="canonical" href="https://samuelochoa.com/case-studies/agencyzoom-automation">
 <meta property="og:url" content="https://samuelochoa.com/case-studies/agencyzoom-automation">
 <meta property="og:image" content="https://samuelochoa.com/sam-real.jpg">
@@ -24,7 +29,7 @@
 <meta name="twitter:title" content="The clicks nobody has to make | Samuel Ochoa">
 <meta name="twitter:description" content="An insurance agency runs AgencyZoom. We automated the whole new-business workflow by letting Claude operate AgencyZoom through the Chrome browser integration.">
 <meta name="twitter:image" content="https://samuelochoa.com/sam-real.jpg">
-<meta name="theme-color" content="#4a00e0">
+<meta name="theme-color" content="#f6f4ef">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The clicks nobody has to make | Samuel Ochoa","description":"An insurance agency runs AgencyZoom. We automated the whole new-business workflow by letting Claude operate AgencyZoom through the Chrome browser integration.","author":{"@type":"Person","name":"Samuel Ochoa","url":"https://samuelochoa.com/about.html"},"publisher":{"@type":"Person","name":"Samuel Ochoa","logo":{"@type":"ImageObject","url":"https://samuelochoa.com/logo.png"}},"mainEntityOfPage":"https://samuelochoa.com/case-studies/agencyzoom-automation.html","image":"https://samuelochoa.com/sam-real.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://samuelochoa.com/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://samuelochoa.com/case-studies/"},{"@type":"ListItem","position":3,"name":"The clicks nobody has to make","item":"https://samuelochoa.com/case-studies/agencyzoom-automation.html"}]}</script>
@@ -35,9 +40,10 @@
     y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 })(window, document, "clarity", "script", "x9tyuivf47");
 </script>
+<script defer src="/js/brand.js?v=20261211"></script>
 </head>
 <body><nav class="topbar"><div class="topbar-inner">
-<a href="../index.html" class="logo"><img class="brand-logo" src="../logo.png" alt="Samuel Ochoa"></a>
+<a href="../index.html" class="logo">Sam Ochoa</a>
 <button class="hamburger" type="button" aria-label="Toggle menu" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
 <div class="nav-links" id="site-nav-links">
 <a href="../index.html" class="nav-link">Home</a>
@@ -56,7 +62,7 @@
 <a href="../contact.html" class="nav-link">Contact</a>
 </div>
 </div></nav><div class="container"><div class="page">
-<p class="eyebrow" style="color:var(--primary-purple); font-weight:700; letter-spacing:0.15em; text-transform:uppercase; font-size:13px; margin-bottom:10px;"><a href="index.html" style="color:inherit;">Case studies</a> / The clicks nobody has to make</p>
+<p class="eyebrow"><a href="index.html" style="color:inherit;">Case studies</a> / The clicks nobody has to make</p>
 <h1 class="title">The clicks nobody has to make</h1>
 <p class="lede">A property and casualty agency runs on AgencyZoom. The native automations handle the drips and the triggers, but the day is still full of clicking. Reading the inbound, creating the deal, sending the right template, moving the stage, setting the next task. We put Claude in the browser through the Chrome integration and let it do the clicking, so the producers could stay on the phone instead of in the CRM.</p>
 
@@ -69,7 +75,7 @@
 
 <div class="sketch" data-viewbox="0 0 940 280" id="dg-az-loop">
   <svg></svg>
-  <div class="sketch-caption">~ claude operates agencyzoom through the browser ~</div>
+  <div class="sketch-caption">claude operates agencyzoom through the browser</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -82,7 +88,7 @@ document.addEventListener('sketch:ready', function() {
     titleY: 60, subY: 92, titleSize: 30, subSize: 16 });
   sketch.box(svg, rc, { x: 350, y: 90, w: 240, h: 120, title: 'Chrome', sub: 'the browser tab',
     titleY: 60, subY: 92, titleSize: 30, subSize: 16,
-    fillColor: '#fff7ed', strokeColor: '#d97706', textColor: '#b45309', subColor: '#b45309' });
+    fillColor: 'var(--surface)', strokeColor: 'var(--warning)', textColor: 'var(--warning)', subColor: 'var(--warning)' });
   sketch.box(svg, rc, { x: 660, y: 90, w: 240, h: 120, title: 'AgencyZoom', sub: 'CRM + automations',
     titleY: 60, subY: 92, titleSize: 28, subSize: 16 });
   sketch.arrow(svg, rc, { x1: 280, x2: 350, y: 150, label: 'sees + acts' });
@@ -96,7 +102,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 220" id="dg-az-steps">
   <svg></svg>
-  <div class="sketch-caption">~ the new-business workflow, every lead, every time ~</div>
+  <div class="sketch-caption">the new-business workflow, every lead, every time</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -125,7 +131,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 300" id="dg-az-compare">
   <svg></svg>
-  <div class="sketch-caption">~ agencyzoom automates a lot. this was the part it could not reach ~</div>
+  <div class="sketch-caption">agencyzoom automates a lot. this was the part it could not reach</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -165,7 +171,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 920 270" id="dg-az-bars">
   <svg></svg>
-  <div class="sketch-caption">~ a day of admin, all done by the agent ~</div>
+  <div class="sketch-caption">a day of admin, all done by the agent</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -197,7 +203,7 @@ document.addEventListener('sketch:ready', function() {
 
 <div class="sketch" data-viewbox="0 0 720 270" id="dg-az-stack">
   <svg></svg>
-  <div class="sketch-caption">~ nothing replaced. claude sits on top of what they already run ~</div>
+  <div class="sketch-caption">nothing replaced. claude sits on top of what they already run</div>
 </div>
 <script>
 document.addEventListener('sketch:ready', function() {
@@ -211,7 +217,7 @@ document.addEventListener('sketch:ready', function() {
     layers: [
       { label: 'Claude', sub: 'decides what needs doing' },
       { label: 'Chrome integration', sub: 'sees the page, clicks, types',
-        color: '#fff7ed', stroke: '#d97706', textColor: '#b45309' },
+        color: 'var(--surface)', stroke: 'var(--warning)', textColor: 'var(--warning)' },
       { label: 'AgencyZoom, unchanged', sub: 'the agency keeps working as before' }
     ]
   });
@@ -247,7 +253,7 @@ document.addEventListener('sketch:ready', function() {
     <p>Advisory and build engagements on systems like this one.</p>
   </a>
 </div>
-</div></div><footer><div class="container"><p>&copy; 2026 Samuel Ochoa &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="../framework/index.html">Framework</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer><script>
+</div></div><footer><div class="container"><p>&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="https://www.linkedin.com/in/samuelochoa" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/case-studies/">Case studies</a> &middot; <a href="../framework/index.html">Framework</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p></div></footer><script>
 (function(){
   const bar = document.querySelector('nav.topbar');
   if (!bar || bar.dataset.navInit) return;

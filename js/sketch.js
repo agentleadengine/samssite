@@ -19,42 +19,45 @@
  *   </script>
  *
  * The library auto-sets viewBox from the wrapper's data-viewbox attribute,
- * loads rough.js from CDN, and fires `sketch:ready` on document once both
- * are available. Every diagram on every page uses the same visual grammar.
+ * then fires `sketch:ready` on document and window. The drawing helpers
+ * use native SVG and share a single palette.
  */
 (function() {
-  // Inject sketch-wrapper CSS on load so diagrams look right even if the
-  // page's main stylesheet is cached, outdated, or fails to load.
-  (function injectCss() {
-    if (document.getElementById('sketch-css')) return;
-    const css = '' +
-      '.sketch{position:relative;margin:36px auto;max-width:940px;padding:28px 20px;' +
-        'border-radius:18px;background:#faf7f2;' +
-        'background-image:linear-gradient(rgba(74,0,224,0.08) 1px, transparent 1px),' +
-        'linear-gradient(90deg, rgba(74,0,224,0.08) 1px, transparent 1px);' +
-        'background-size:24px 24px;box-shadow:0 4px 20px rgba(0,0,0,0.04);' +
-        'box-sizing:border-box;}' +
-      '.sketch svg{display:block;width:100%;height:auto;max-width:960px;margin:0 auto;}' +
-      '.sketch svg text{fill:#1d1d23;}' +
-      '.sketch-caption{text-align:center;font-family:\'Caveat\',\'Kalam\',cursive;' +
-        'color:#8b5cf6;font-size:20px;font-weight:700;margin-top:8px;' +
-        'letter-spacing:0.02em;}';
-    const s = document.createElement('style');
-    s.id = 'sketch-css';
-    s.textContent = css;
-    (document.head || document.documentElement).appendChild(s);
-  })();
-
   const NS = 'http://www.w3.org/2000/svg';
   const COLORS = {
-    stroke:     '#4a00e0',
-    strokeSoft: '#8b5cf6',
-    fill:       '#f1ecff',
-    text:       '#4a00e0',
-    sub:        '#6b21a8',
-    dim:        '#8b5cf6',
-    page:       '#faf7f2'
+    stroke: 'var(--ink)',
+    strokeSoft: 'var(--accent)',
+    fill: 'var(--tint)',
+    text: 'var(--ink)',
+    sub: 'var(--muted)',
+    dim: 'var(--muted)',
+    page: 'var(--surface)'
   };
+  const labels = new WeakMap();
+
+  // Older pages can still pass their original drawing colors to the API.
+  function paint(value, fill = false) {
+    if (!value) return fill ? 'none' : COLORS.stroke;
+    if (/^(var\(|none$|transparent$|currentColor$)/i.test(value)) return value;
+    if (/^rgba?\(/i.test(value)) return fill ? 'var(--tint)' : 'var(--accent)';
+    const match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
+    if (!match) return fill ? COLORS.fill : COLORS.stroke;
+    const hex = match[1].length === 3 ? Array.from(match[1], c => c + c).join('') : match[1];
+    const [red, green, blue] = hex.match(/../g).map(channel => parseInt(channel, 16));
+    if (green > red * 1.18 && green > blue * 1.1) return fill ? 'var(--success-bg)' : 'var(--success)';
+    if (red > green * 1.3 && red > blue * 1.3) return fill ? 'var(--error-bg)' : 'var(--error)';
+    if (red > blue * 1.2 && green > blue * 1.15 && red > green) return fill ? 'var(--warning-bg)' : 'var(--warning)';
+    if (fill) return Math.min(red, green, blue) > 243 ? COLORS.page : COLORS.fill;
+    return 'var(--accent)';
+  }
+
+  function bounds(x, y, width, height, inset = 6) {
+    const verticalInset = Math.min(inset, Math.max(0, (height - 17) / 2));
+    return {
+      left: x + inset, right: x + width - inset,
+      top: y + verticalInset, bottom: y + height - verticalInset
+    };
+  }
 
   // ---- Low-level helpers -------------------------------------------------
   function el(tag, attrs) {
@@ -62,62 +65,53 @@
     for (const k in (attrs || {})) e.setAttribute(k, attrs[k]);
     return e;
   }
-  function text(svg, x, y, s, opts) {
-    opts = opts || {};
-    const t = el('text', {
+  function text(svg, x, y, value, options = {}) {
+    const node = el('text', {
       x, y,
-      'text-anchor': opts.anchor || 'middle',
-      fill: opts.color || COLORS.text,
-      'font-size': opts.size || 20,
-      'font-weight': opts.weight || 400,
-      'font-family': opts.font || "'Kalam', cursive"
+      'text-anchor': options.anchor || 'middle',
+      fill: paint(options.color || COLORS.text),
+      'font-size': options.size || 20,
+      'font-weight': options.weight || 400,
+      'font-family': options.font === 'Newsreader' ? 'Newsreader, Georgia, serif'
+        : options.font?.includes('JetBrains') ? 'JetBrains Mono, monospace' : 'Inter, sans-serif'
     });
-    if (opts.style) t.setAttribute('font-style', opts.style);
-    if (opts.transform) t.setAttribute('transform', opts.transform);
-    t.textContent = s;
-    svg.appendChild(t);
-    return t;
+    if (options.style) node.setAttribute('font-style', options.style);
+    if (options.transform) node.setAttribute('transform', options.transform);
+    node.textContent = value;
+    svg.appendChild(node);
+    if (!labels.has(svg)) labels.set(svg, []);
+    labels.get(svg).push({ node, x, y, value: String(value), options });
+    return node;
   }
 
-  // ---- Crosshair corner marks (blueprint touch) --------------------------
+  // Retained for pages that call the older helper.
   function crosshair(svg, x, y, color) {
-    svg.appendChild(el('circle', {
-      cx: x, cy: y, r: 4,
-      fill: COLORS.page,
-      stroke: color || COLORS.stroke,
-      'stroke-width': 1.5
-    }));
+    svg.appendChild(el('circle', { cx: x, cy: y, r: 2, fill: paint(color) }));
   }
 
-  // ---- The boxed node (hand-drawn + corner crosshairs + dim label) ------
   function box(svg, rc, b) {
-    // Hand-drawn rectangle with lavender fill
     svg.appendChild(rc.rectangle(b.x, b.y, b.w, b.h, {
-      roughness: 1.8,
-      stroke: b.strokeColor || COLORS.stroke,
-      strokeWidth: 2.5,
-      fill: b.fillColor || COLORS.fill,
-      fillStyle: 'solid'
+      stroke: b.strokeColor || COLORS.stroke, fill: b.fillColor || COLORS.fill
     }));
-    // Corner crosshairs
-    [[b.x, b.y], [b.x+b.w, b.y], [b.x, b.y+b.h], [b.x+b.w, b.y+b.h]].forEach(pt => {
-      crosshair(svg, pt[0], pt[1], b.strokeColor);
-    });
-    // Title + subtitle (handwritten)
+    const titleY = b.titleY ?? Math.min(68, b.h * (b.sub ? .43 : .5) + 7);
+    const subY = b.subY ?? Math.min(102, b.h * .72 + 6);
+    const split = b.sub ? Math.max(19, Math.min(b.h - 19, (titleY + subY) / 2 - 7)) : b.h;
     if (b.title) {
-      text(svg, b.x + b.w/2, b.y + (b.titleY || 68), b.title, {
-        size: b.titleSize || 30, weight: 700, color: b.textColor || COLORS.text
+      text(svg, b.x + b.w / 2, b.y + titleY, b.title, {
+        size: b.titleSize || 26, weight: 600, color: b.textColor || COLORS.text,
+        area: bounds(b.x, b.y, b.w, split, 3)
       });
     }
     if (b.sub) {
-      text(svg, b.x + b.w/2, b.y + (b.subY || 102), b.sub, {
-        size: b.subSize || 20, weight: 400, color: b.subColor || COLORS.sub
+      text(svg, b.x + b.w / 2, b.y + subY, b.sub, {
+        size: b.subSize || 18, color: b.subColor || COLORS.sub,
+        area: bounds(b.x, b.y + split, b.w, b.h - split, 3)
       });
     }
-    // Optional mono dimension label below
     if (b.dim) {
-      text(svg, b.x + b.w/2, b.y + b.h + 26, b.dim, {
-        size: 11, color: COLORS.dim, font: "'JetBrains Mono', monospace"
+      text(svg, b.x + b.w / 2, b.y + b.h + 26, b.dim, {
+        size: 12, color: COLORS.dim, font: 'JetBrains Mono',
+        area: bounds(b.x, b.y + b.h + 5, b.w, 34, 2)
       });
     }
   }
@@ -125,50 +119,43 @@
   // ---- Circle node (for cases where a box doesn't fit the idea) ---------
   function circle(svg, rc, c) {
     svg.appendChild(rc.circle(c.cx, c.cy, (c.r || 60) * 2, {
-      roughness: 1.8,
       stroke: c.strokeColor || COLORS.stroke,
       strokeWidth: 2.5,
-      fill: c.fillColor || COLORS.fill,
-      fillStyle: 'solid'
+      fill: c.fillColor || COLORS.fill
     }));
-    if (c.title) text(svg, c.cx, c.cy - 2, c.title, { size: 24, weight: 700, color: COLORS.text });
-    if (c.sub)   text(svg, c.cx, c.cy + 24, c.sub,   { size: 15, weight: 400, color: COLORS.sub });
+    const radius = c.r || 60;
+    const width = radius * 1.55;
+    if (c.title) text(svg, c.cx, c.cy - 2, c.title, { size: 22, weight: 600, width });
+    if (c.sub)   text(svg, c.cx, c.cy + 24, c.sub,   { size: 15, color: COLORS.sub, width });
   }
 
   // ---- Arrow between two points (horizontal by default) -----------------
-  function arrow(svg, rc, a) {
-    // Hand-drawn line
-    svg.appendChild(rc.line(a.x1, a.y1 != null ? a.y1 : a.y, a.x2, a.y2 != null ? a.y2 : a.y, {
-      roughness: 1.8, stroke: a.color || COLORS.stroke, strokeWidth: 2.5
-    }));
-    // Arrowhead on the destination side
-    const y2 = a.y2 != null ? a.y2 : a.y;
-    const y1 = a.y1 != null ? a.y1 : a.y;
-    // Simple right-pointing arrowhead
-    svg.appendChild(rc.polygon(
-      [[a.x2-14, y2-8], [a.x2, y2], [a.x2-14, y2+8]],
-      { roughness: 1.4, stroke: a.color || COLORS.stroke, strokeWidth: 2,
-        fill: a.color || COLORS.stroke, fillStyle: 'solid' }
-    ));
-    // Opposite arrowhead if bidirectional
-    if (a.bidirectional !== false) {
-      svg.appendChild(rc.polygon(
-        [[a.x1+14, y1-8], [a.x1, y1], [a.x1+14, y1+8]],
-        { roughness: 1.4, stroke: a.color || COLORS.stroke, strokeWidth: 2,
-          fill: a.color || COLORS.stroke, fillStyle: 'solid' }
-      ));
-    }
-    // Small handwritten label over the arrow
+  function arrowhead(svg, draw, x, y, dx, dy, color) {
+    const length = Math.hypot(dx, dy) || 1;
+    const ux = dx / length, uy = dy / length;
+    svg.appendChild(draw.polygon([
+      [x, y],
+      [x - 9 * ux - 4 * uy, y - 9 * uy + 4 * ux],
+      [x - 9 * ux + 4 * uy, y - 9 * uy - 4 * ux]
+    ], { fill: color, stroke: 'none' }));
+  }
+
+  function arrow(svg, draw, a) {
+    const y1 = a.y1 ?? a.y;
+    const y2 = a.y2 ?? a.y;
+    const color = a.color || COLORS.strokeSoft;
+    svg.appendChild(draw.line(a.x1, y1, a.x2, y2, { stroke: color }));
+    arrowhead(svg, draw, a.x2, y2, a.x2 - a.x1, y2 - y1, color);
+    if (a.bidirectional !== false) arrowhead(svg, draw, a.x1, y1, a.x1 - a.x2, y1 - y2, color);
     if (a.label) {
-      const mx = (a.x1 + a.x2) / 2;
-      const my = ((y1 + y2) / 2) - 14;
-      text(svg, mx, my, a.label, {
-        size: 16, color: COLORS.strokeSoft, weight: 700
+      text(svg, (a.x1 + a.x2) / 2, (y1 + y2) / 2 - 12, a.label, {
+        size: 15, weight: 600, color: COLORS.strokeSoft,
+        width: Math.max(34, Math.abs(a.x2 - a.x1) - 6)
       });
     }
   }
 
-  // ---- Freehand scribble label (annotation) -----------------------------
+  // ---- Annotation label -----------------------------
   function note(svg, x, y, s, opts) {
     opts = opts || {};
     return text(svg, x, y, s, Object.assign({
@@ -183,6 +170,21 @@
     const gap = 6;
     cfg.layers.forEach((layer, i) => {
       const by = cfg.y + i * (lh + gap);
+      if (lh <= 44 && layer.sub) {
+        const labelWidth = cfg.w * .45;
+        svg.appendChild(rc.rectangle(cfg.x, by, cfg.w, lh, {
+          stroke: layer.stroke || COLORS.stroke, fill: layer.color || COLORS.fill
+        }));
+        text(svg, cfg.x + 12, by + lh / 2 + 5, layer.label, {
+          anchor: 'start', size: 15, weight: 600, color: layer.textColor || COLORS.text,
+          area: bounds(cfg.x, by, labelWidth, lh, 4)
+        });
+        text(svg, cfg.x + labelWidth + 8, by + lh / 2 + 4, layer.sub, {
+          anchor: 'start', size: 13, color: COLORS.sub,
+          area: bounds(cfg.x + labelWidth, by, cfg.w - labelWidth, lh, 4)
+        });
+        return;
+      }
       box(svg, rc, {
         x: cfg.x, y: by, w: cfg.w, h: lh,
         title: layer.label,
@@ -212,28 +214,28 @@
         cx = cfg.x;
         cy = cfg.y + (radius * 2 + stepGap) * i;
       }
-      // Rough circle
+      // Step marker
       svg.appendChild(rc.circle(cx, cy, radius * 2, {
-        roughness: 1.8, stroke: COLORS.stroke, strokeWidth: 2.5,
-        fill: COLORS.fill, fillStyle: 'solid'
+        stroke: COLORS.stroke, strokeWidth: 2.5,
+        fill: COLORS.fill
       }));
       text(svg, cx, cy + 7, String(i + 1), {
-        size: 22, weight: 700, color: COLORS.text, font: "'Kalam', cursive"
+        size: 22, weight: 700, color: COLORS.text, font: 'Inter'
       });
       // Title below (or to the right for vertical)
       if (dir === 'h') {
         text(svg, cx, cy + radius + 22, it.title, {
-          size: 17, weight: 700, color: COLORS.text
+          size: 16, weight: 600, color: COLORS.text, width: (cfg.w || 800) / N - 10
         });
         if (it.sub) text(svg, cx, cy + radius + 44, it.sub, {
-          size: 13, weight: 400, color: COLORS.sub
+          size: 13, weight: 400, color: COLORS.sub, width: (cfg.w || 800) / N - 10
         });
       } else {
         text(svg, cx + radius + 14, cy - 2, it.title, {
           anchor: 'start', size: 18, weight: 700, color: COLORS.text
         });
         if (it.sub) text(svg, cx + radius + 14, cy + 20, it.sub, {
-          anchor: 'start', size: 13, weight: 400, color: COLORS.sub
+          anchor: 'start', size: 13, weight: 400, color: COLORS.sub, width: (cfg.w || 800) / N - 10
         });
       }
       // Arrow to next item
@@ -241,15 +243,15 @@
         if (dir === 'h') {
           const nextCx = cfg.x + radius + ((cfg.w || 800) - radius * 2) / Math.max(N-1, 1) * (i + 1);
           svg.appendChild(rc.line(cx + radius + 2, cy, nextCx - radius - 2, cy, {
-            roughness: 1.8, stroke: COLORS.strokeSoft, strokeWidth: 2
+            stroke: COLORS.strokeSoft, strokeWidth: 2
           }));
           svg.appendChild(rc.polygon(
             [[nextCx - radius - 8, cy - 6], [nextCx - radius - 2, cy], [nextCx - radius - 8, cy + 6]],
-            { roughness: 1.4, stroke: COLORS.strokeSoft, strokeWidth: 1.5, fill: COLORS.strokeSoft, fillStyle: 'solid' }
+            { stroke: COLORS.strokeSoft, strokeWidth: 1.5, fill: COLORS.strokeSoft }
           ));
         } else {
           svg.appendChild(rc.line(cx, cy + radius + 2, cx, cy + radius * 2 + stepGap - 2, {
-            roughness: 1.8, stroke: COLORS.strokeSoft, strokeWidth: 2
+            stroke: COLORS.strokeSoft, strokeWidth: 2
           }));
         }
       }
@@ -263,18 +265,22 @@
     const gap = cfg.gap || 14;
     const labelW = cfg.labelW || 140;
     const chartW = cfg.w - labelW - 60;
+    const view = svg.viewBox.baseVal;
+    const plotBottom = cfg.y + cfg.items.length * (barH + gap) - gap + 10;
+    if (plotBottom > view.y + view.height) view.height = plotBottom - view.y;
     const maxVal = cfg.max || Math.max(...cfg.items.map(it => it.value));
     cfg.items.forEach((it, i) => {
       const by = cfg.y + i * (barH + gap);
       // Label to the left
       text(svg, cfg.x + labelW - 10, by + barH / 2 + 6, it.label, {
-        anchor: 'end', size: 15, weight: 600, color: COLORS.text
+        anchor: 'end', size: 15, weight: 600, color: COLORS.text,
+        area: bounds(cfg.x, by, labelW, barH, 2)
       });
       // Bar
-      const bw = Math.max(4, chartW * (it.value / maxVal));
+      const bw = Math.max(4, chartW * (it.value / (maxVal || 1)));
       svg.appendChild(rc.rectangle(cfg.x + labelW, by, bw, barH, {
-        roughness: 1.6, stroke: COLORS.stroke, strokeWidth: 2,
-        fill: it.color || COLORS.fill, fillStyle: 'solid'
+        stroke: COLORS.stroke, strokeWidth: 2,
+        fill: it.color || COLORS.fill
       }));
       // Value note at end of bar
       const noteText = it.note != null ? it.note : String(it.value);
@@ -294,18 +300,20 @@
       const cx = cfg.x + (i === 0 ? 0 : halfW + 30);
       // Column box
       svg.appendChild(rc.rectangle(cx, cfg.y, halfW, cfg.h, {
-        roughness: 1.8, stroke: COLORS.stroke, strokeWidth: 2.5,
-        fill: i === 0 ? '#fef3f2' : COLORS.fill, fillStyle: 'solid'
+        stroke: COLORS.stroke, strokeWidth: 2.5,
+        fill: i === 0 ? 'var(--error-bg)' : COLORS.fill
       }));
       // Title header
       text(svg, cx + halfW / 2, cfg.y + 32, col.title, {
-        size: 22, weight: 800, color: i === 0 ? '#dc2626' : COLORS.text
+        size: 21, weight: 600, color: i === 0 ? 'var(--error)' : COLORS.text,
+        area: bounds(cx, cfg.y, halfW, 42)
       });
       // Items
       (col.items || []).forEach((item, j) => {
         text(svg, cx + 16, cfg.y + 62 + j * 26, '• ' + item, {
           anchor: 'start', size: 14, weight: 500,
-          color: i === 0 ? '#7f1d1d' : COLORS.sub
+          color: i === 0 ? 'var(--error)' : COLORS.sub,
+          area: bounds(cx, cfg.y + 44 + j * 26, halfW, 26, 3)
         });
       });
     });
@@ -331,10 +339,10 @@
       [hx - 4*uy, hy + 4*ux],
       [cfg.toX, cfg.toY],
       [hx + 4*uy, hy - 4*ux]
-    ], { roughness: 1.3, stroke: COLORS.strokeSoft, fill: COLORS.strokeSoft, fillStyle: 'solid' }));
+    ], { stroke: COLORS.strokeSoft, fill: COLORS.strokeSoft }));
     // Label at from side
     text(svg, cfg.fromX, cfg.fromY - 8, cfg.text, {
-      size: 17, weight: 700, color: COLORS.strokeSoft, font: "'Kalam', cursive"
+      size: 17, weight: 700, color: COLORS.strokeSoft, font: 'Inter'
     });
   }
 
@@ -347,9 +355,8 @@
     cfg.sets.forEach((s, i) => {
       const cx = cfg.x + i * overlap;
       svg.appendChild(rc.circle(cx, cfg.y, R * 2, {
-        roughness: 1.8, stroke: COLORS.stroke, strokeWidth: 2.5,
-        fill: s.fill || (i === 0 ? 'rgba(139,92,246,0.15)' : 'rgba(236,72,153,0.15)'),
-        fillStyle: 'solid'
+        stroke: COLORS.stroke, strokeWidth: 2.5,
+        fill: s.fill || (i === 0 ? 'var(--tint)' : 'var(--success-bg)')
       }));
       // Label positioned away from overlap
       const lx = i === 0 ? cx - R * 0.6 : cx + R * 0.6;
@@ -359,8 +366,12 @@
     });
   }
 
-  // ---- Hand-drawn table (rows + columns) --------------------------------
+  // ---- Table rows and columns --------------------------------
   // cfg: { x, y, cols: [{title, w}], rows: [[cell, cell, ...]] }
+  function isNumeric(value) {
+    return value !== undefined && /^[+−-]?[\d,.]+(?:%|×)?$/.test(String(value).trim());
+  }
+
   function table(svg, rc, cfg) {
     const rowH = cfg.rowH || 36;
     const headerH = cfg.headerH || 42;
@@ -369,25 +380,27 @@
     const totalH = headerH + cfg.rows.length * rowH;
     // Outer rect
     svg.appendChild(rc.rectangle(cfg.x, cfg.y, totalW, totalH, {
-      roughness: 1.4, stroke: COLORS.stroke, strokeWidth: 2.5,
-      fill: COLORS.fill, fillStyle: 'solid'
+      stroke: COLORS.stroke, strokeWidth: 2.5,
+      fill: COLORS.page
     }));
     // Header row background darker
     svg.appendChild(rc.rectangle(cfg.x, cfg.y, totalW, headerH, {
-      roughness: 1.2, stroke: COLORS.stroke, strokeWidth: 1.5,
-      fill: '#e9d5ff', fillStyle: 'solid'
+      stroke: COLORS.stroke, strokeWidth: 1.5,
+      fill: 'var(--tint)'
     }));
     // Column dividers
     let curX = cfg.x;
     cfg.cols.forEach((c, i) => {
       if (i > 0) {
         svg.appendChild(rc.line(curX, cfg.y, curX, cfg.y + totalH, {
-          roughness: 1.4, stroke: COLORS.stroke, strokeWidth: 1
+          stroke: 'var(--line)', strokeWidth: 1
         }));
       }
       // Header text
-      text(svg, curX + c.w / 2, cfg.y + headerH / 2 + 7, c.title, {
-        size: 15, weight: 800, color: COLORS.text
+      const numeric = cfg.rows.every(row => isNumeric(row[i]));
+      text(svg, numeric ? curX + c.w - 8 : curX + 8, cfg.y + headerH / 2 + 5, c.title, {
+        anchor: numeric ? 'end' : 'start', size: 15, weight: 600, color: COLORS.text,
+        area: bounds(curX, cfg.y, c.w, headerH, 4)
       });
       curX += c.w;
     });
@@ -396,88 +409,182 @@
       const ry = cfg.y + headerH + ri * rowH;
       if (ri > 0) {
         svg.appendChild(rc.line(cfg.x, ry, cfg.x + totalW, ry, {
-          roughness: 1.2, stroke: COLORS.stroke, strokeWidth: 0.75
+          stroke: COLORS.stroke, strokeWidth: 0.75
         }));
       }
       let colX = cfg.x;
       cfg.cols.forEach((c, ci) => {
-        const cell = row[ci] || '';
-        text(svg, colX + c.w / 2, ry + rowH / 2 + 5, cell, {
-          size: 13, weight: 500, color: COLORS.sub
+        const cell = row[ci] ?? '';
+        const numeric = cfg.rows.every(item => isNumeric(item[ci]));
+        text(svg, numeric ? colX + c.w - 8 : colX + 8, ry + rowH / 2 + 4, cell, {
+          anchor: numeric ? 'end' : 'start', size: 14, weight: 400, color: COLORS.text,
+          area: bounds(colX, ry, c.w, rowH, 4)
         });
         colX += c.w;
       });
     });
   }
 
-  // ---- rough.js convenience ---------------------------------------------
-  function rc(svg) {
-    if (!window.rough) throw new Error('rough.js not loaded yet');
-    return rough.svg(svg);
+  // The drawing API uses native SVG elements with the original coordinates.
+  function rc() {
+    function shape(tag, geometry, options = {}, strokeWidth = 1.25) {
+      return el(tag, {
+        ...geometry,
+        fill: paint(options.fill, true),
+        stroke: paint(options.stroke),
+        'stroke-width': options.strokeWidth <= 1 ? options.strokeWidth : strokeWidth,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      });
+    }
+    return {
+      rectangle: (x, y, width, height, options) => shape('rect', { x, y, width, height, rx: 3 }, options),
+      circle: (cx, cy, diameter, options) => shape('circle', { cx, cy, r: diameter / 2 }, options),
+      line: (x1, y1, x2, y2, options) => shape('line', { x1, y1, x2, y2 }, options, 1.5),
+      polygon: (points, options) => shape('polygon', { points: points.map(point => point.join(',')).join(' ') }, options),
+      path: (d, options) => shape('path', { d }, options),
+      ellipse: (cx, cy, width, height, options) => shape('ellipse', { cx, cy, rx: width / 2, ry: height / 2 }, options),
+      linearPath: (points, options) => shape('polyline', { points: points.map(point => point.join(',')).join(' ') }, options)
+    };
   }
 
-  // ---- createSvg: ensure/resize an SVG inside a wrapper -----------------
-  // If the wrapper already has a data-viewbox, that takes precedence - it lets
-  // authors resize a diagram by changing only the wrapper attribute without
-  // hunting down the createSvg() call in the inline script.
   function createSvg(wrapper, w, h) {
+    let scroll = wrapper.querySelector('.diagram-scroll');
     let svg = wrapper.querySelector('svg');
-    if (!svg) {
-      svg = el('svg');
-      wrapper.appendChild(svg);
+    if (!scroll) {
+      scroll = document.createElement('div');
+      scroll.className = 'diagram-scroll';
+      scroll.tabIndex = 0;
+      scroll.setAttribute('role', 'group');
+      scroll.setAttribute('aria-label', 'Diagram');
+      wrapper.insertBefore(scroll, wrapper.firstChild);
     }
-    const existingVb = wrapper.dataset.viewbox;
-    const vb = existingVb || ('0 0 ' + w + ' ' + h);
-    svg.setAttribute('viewBox', vb);
+    if (!svg) svg = el('svg');
+    scroll.appendChild(svg);
+    const viewBox = wrapper.dataset.viewbox || `0 0 ${w} ${h}`;
+    wrapper.dataset.viewbox = viewBox;
+    svg.setAttribute('viewBox', viewBox);
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
     svg.setAttribute('class', 'sketch-svg');
-    if (!existingVb) wrapper.dataset.viewbox = vb;
+    svg.style.setProperty('--diagram-width', `${Math.min(960, svg.viewBox.baseVal.width)}px`);
     return svg;
   }
 
-  // ---- title: a big headline at top of a diagram ------------------------
-  function title(svg, x, y, s, opts) {
-    opts = opts || {};
-    return text(svg, x, y, s, Object.assign({
-      size: 24, weight: 700, color: COLORS.text
-    }, opts));
-  }
-
-  // ---- Auto-setup on DOM load -------------------------------------------
-  function setupWrappers() {
-    document.querySelectorAll('.sketch').forEach(wrap => {
-      let svg = wrap.querySelector('svg');
-      if (!svg) {
-        svg = el('svg');
-        wrap.appendChild(svg);
-      }
-      const vb = wrap.dataset.viewbox || '0 0 920 340';
-      svg.setAttribute('viewBox', vb);
-      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-      svg.setAttribute('class', 'sketch-svg');
+  function title(svg, x, y, value, options = {}) {
+    return text(svg, x, y, value, {
+      size: 25, color: COLORS.text, ...options, weight: 500, font: 'Newsreader'
     });
   }
 
-  function loadRough(cb) {
-    if (window.rough) return cb();
-    const s = document.createElement('script');
-    s.src = 'https://unpkg.com/roughjs@4.6.6/bundled/rough.js';
-    s.onload = cb;
-    document.head.appendChild(s);
+  function lineBreak(value) {
+    const words = value.trim().split(/\s+/);
+    const lines = [[], []];
+    if (words.length < 2) return [value];
+    for (const word of words) {
+      const current = lines[0].join(' ');
+      lines[current.length < value.length / 2 ? 0 : 1].push(word);
+    }
+    return lines[1].length ? lines.map(line => line.join(' ')) : [value];
+  }
+
+  function fitLabel(label, canvas, placed) {
+    const { node, x, y, value, options } = label;
+    if (!value.trim()) return;
+    const anchor = node.getAttribute('text-anchor');
+    const area = options.area || canvas;
+    const top = Math.max(canvas.top, area.top);
+    const bottom = Math.min(canvas.bottom, area.bottom);
+    const left = Math.max(canvas.left, area.left);
+    const right = Math.min(canvas.right, area.right);
+    // Reserve one unit for browser rounding and glyph overhang.
+    const inset = 1.25;
+    const center = Math.min(right - inset, Math.max(left + inset, x));
+    const availableWidth = anchor === 'start' ? right - center
+      : anchor === 'end' ? center - left : 2 * Math.min(center - left, right - center);
+    const maxWidth = Math.max(4, Math.min(options.width || Infinity, availableWidth - inset));
+    const maxHeight = bottom - top - inset * 2;
+    if (options.area) node.dataset.labelBounds = [left, top, right, bottom].join(' ');
+    let fontSize = Math.max(11, Number(options.size || 20));
+    node.setAttribute('x', center);
+    node.setAttribute('y', y);
+    node.setAttribute('font-size', fontSize);
+    const height = node.getBBox().height;
+    if (height > maxHeight) {
+      fontSize = Math.max(11, fontSize * maxHeight / height);
+      node.setAttribute('font-size', fontSize);
+    }
+    const width = node.getComputedTextLength();
+    const singleSize = Math.max(11, Math.min(fontSize, fontSize * maxWidth / (width || 1)));
+    const lines = singleSize === 11 && bottom - top >= 28 ? lineBreak(value) : [value];
+    if (lines.length > 1) {
+      node.setAttribute('font-size', '11');
+      node.replaceChildren(...lines.map((line, index) => {
+        const part = el('tspan', { x: center, dy: index === 0 ? 0 : 12 });
+        part.textContent = index === 0 ? line + ' ' : line;
+        return part;
+      }));
+      for (const part of node.children) {
+        if (part.getComputedTextLength() > maxWidth) {
+          part.setAttribute('textLength', maxWidth);
+          part.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        }
+      }
+    } else {
+      node.setAttribute('font-size', singleSize);
+      if (node.getComputedTextLength() > maxWidth + .1) {
+        node.setAttribute('textLength', maxWidth);
+        node.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+      }
+    }
+
+    const initial = node.getBBox();
+    const wanted = y - (lines.length > 1 ? 6 : 0);
+    const minY = y + top + inset - initial.y;
+    const maxY = y + bottom - inset - initial.y - initial.height;
+    const baseline = minY <= maxY ? Math.max(minY, Math.min(maxY, wanted)) : (minY + maxY) / 2;
+    const collides = box => placed.some(other => box.x < other.x + other.width + 1
+      && box.x + box.width + 1 > other.x && box.y < other.y + other.height + 1
+      && box.y + box.height + 1 > other.y);
+    node.setAttribute('y', baseline);
+    for (let distance = 0; distance <= bottom - top; distance += 2) {
+      const above = baseline - distance, below = baseline + distance;
+      const candidates = distance ? [above, below] : [baseline];
+      const available = candidates.find(candidate => {
+        if (candidate < minY || candidate > maxY) return false;
+        return !collides({ x: initial.x, y: initial.y + candidate - y, width: initial.width, height: initial.height });
+      });
+      if (available !== undefined) {
+        node.setAttribute('y', available);
+        break;
+      }
+    }
+    placed.push(node.getBBox());
   }
 
   function ready() {
-    setupWrappers();
-    loadRough(() => {
-      document.dispatchEvent(new Event('sketch:ready'));
-      window.dispatchEvent(new Event('sketch:ready'));
+    document.querySelectorAll('.sketch').forEach(wrapper => {
+      if (!wrapper.dataset.viewbox) {
+        wrapper.dataset.viewbox = wrapper.querySelector('svg')?.getAttribute('viewBox') || '0 0 920 340';
+      }
+      createSvg(wrapper, 920, 340);
     });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', ready);
-  } else {
-    ready();
+    document.dispatchEvent(new Event('sketch:ready'));
+    window.dispatchEvent(new Event('sketch:ready'));
+    Promise.all([
+      document.fonts.load('400 14px Inter'),
+      document.fonts.load('500 25px Newsreader'),
+      document.fonts.load('400 14px "JetBrains Mono"')
+    ]).then(() => {
+      for (const svg of document.querySelectorAll('.sketch-svg')) {
+        const view = svg.viewBox.baseVal;
+        const canvas = bounds(view.x, view.y, view.width, view.height, 3);
+        const placed = [];
+        const entries = labels.get(svg) || [];
+        for (const label of entries.filter(entry => entry.options.area)) fitLabel(label, canvas, placed);
+        for (const label of entries.filter(entry => !entry.options.area)) fitLabel(label, canvas, placed);
+        svg.dataset.labelsFitted = 'true';
+      }
+    });
   }
 
   // Expose API
@@ -486,6 +593,13 @@
     stack, numberedSteps, bars, compare, annotate, venn, table,
     createSvg, title
   };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', ready);
+  } else {
+    ready();
+  }
+
 })();
 
 // Framework sidebar mobile collapse toggle.
