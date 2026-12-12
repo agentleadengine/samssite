@@ -54,11 +54,17 @@ test('QUEVA for Real Estate samples calculate exact cents, require review, reset
       assert.equal(output(), 'Your sample preview will appear here.');
     }
   }
-  for (const page of ['index.html']) {
-    const html = await readFile(new URL('../' + page, import.meta.url), 'utf8');
-    assert.match(html, /type="module" src="\/assets\/real-estate-demo.js"/);
-    assert.match(html, /Interactive sample \/ fictional data/);
-    assert.match(html, /data-sd-output aria-live="polite"/);
-    assert.match(html, /href="\/contact(?:\?lang=es)?"/);
+});
+
+test('both teaching homepages give feedback, a reusable instruction and a local contact link', async () => {
+  for (const dir of ['', 'es/']) {
+    const html = await readFile(new URL('../' + dir + 'index.html', import.meta.url), 'utf8');
+    const lesson = html.match(/<section id="what-i-do"[\s\S]*?<\/section>/)[0];
+    assert.equal((lesson.match(/<button type="button" aria-pressed="false" data-reply="[^"]+"/g) || []).length, 2);
+    assert.match(lesson, /role="status" aria-live="polite"/);
+    assert.match(lesson, /details class="lesson"[\s\S]*?class="prompt"/);
+    assert.ok(lesson.includes('href="/' + dir + 'contact"'));
+    assert.doesNotMatch(lesson, /<form|<input|<textarea/);
+    assert.doesNotMatch(html, /src="\/assets\/real-estate-demo.js"/);
   }
 });
