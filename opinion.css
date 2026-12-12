@@ -1,0 +1,15 @@
+/* Short first-person essays in English and Spanish. */
+.essay.opinion { width:min(100%, 790px); max-width:none; padding:clamp(28px,6vw,72px) clamp(20px,5vw,44px); }
+.opinion .byline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 12px; font-size:15px; color:var(--muted); margin:0 0 24px; }
+.opinion h1 { font-size:clamp(42px,6vw,72px); letter-spacing:-.03em; line-height:1.04; text-wrap:balance; margin-bottom:34px; }
+.opinion h2 { font-size:clamp(30px,4vw,40px); line-height:1.15; text-wrap:pretty; }
+.opinion p { line-height:1.68; text-wrap:pretty; }
+.opinion blockquote { margin:32px 0; border-left:3px solid var(--accent); padding:0 0 0 22px; color:var(--accent); font:italic 450 clamp(26px,4vw,36px)/1.24 var(--display); }
+.next-lesson { border-top:1px solid var(--line); margin-top:44px; }
+.next-lesson .btn { margin-top:8px; }
+.update-note { padding:18px 22px; border-left:3px solid var(--accent); margin:26px 0; background:var(--surface); }
+.update-note p { font-size:17px; margin:6px 0; line-height:1.55; }
+.essay a, footer a { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:4px; }
+.topbar .nav-link:not(.nav-mobile-label), footer a { min-width:44px; }
+.further-reading a, .page p a { display:inline-flex; min-height:44px; align-items:center; max-width:100%; vertical-align:middle; }
+.opinion blockquote { padding-block:14px; padding-right:16px; }

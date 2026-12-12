@@ -19,3 +19,5 @@ a.skip:focus, .offer-main p a:not(.offer-btn), .offer-footer a, .t-site,
 }
 section.block .current-work h2 { margin:28px 0 12px; }
 section.block .current-work p { line-height:1.6; }
+
+.teaching-opinion { display:inline-flex; gap:8px; align-items:center; min-height:44px; margin-top:12px; color:var(--accent); text-underline-offset:4px; }
