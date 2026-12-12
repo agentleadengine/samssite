@@ -44,13 +44,16 @@ class OfferTests(unittest.TestCase):
 
     def test_home_calls_to_action_and_work_note(self):
         for name, label in (
-            ('index.html', 'See what I build'), ('es/index.html', 'Mira lo que construyo'),
+            ('index.html', 'Try a sample lesson'), ('es/index.html', 'Prueba una lección'),
         ):
             with self.subTest(page=name):
                 soup = read(name)
                 self.assertIsNone(soup.select_one('#pricing'))
                 primary, secondary = soup.select('.hero-actions a')
-                self.assertEqual(primary['href'], '/contact')
+                self.assertEqual(primary['href'], '/es/contact' if name.startswith('es/') else '/contact')
+                self.assertIsNotNone(soup.select_one('#what-i-do details.lesson summary'))
+                self.assertEqual(primary['href'], soup.select_one('details.lesson a')['href'])
+                self.assertIsNotNone(read(primary['href'][1:] + '.html').select_one('a.offer-btn[href^="mailto:"][href*="body="]'))
                 self.assertEqual(secondary['href'], '#what-i-do')
                 self.assertEqual(secondary.get_text(), label)
                 self.assertIsNotNone(soup.select_one('#what-i-do'))

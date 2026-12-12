@@ -174,7 +174,7 @@ BANNED = re.compile(
 # Old offer prices are only banned where Sam's own offer is described; library pages quote
 # third-party tool prices (for example Moz at $99/mo) that must stay as written.
 OFFER_PAGES = {
-    'index.html', 'es/index.html', 'about.html', 'contact.html', 'ai-consulting.html',
+    'index.html', 'es/index.html', 'es/contact.html', 'about.html', 'contact.html', 'ai-consulting.html',
     'terms.html', 'privacy.html', 'links.html', 'now.html', 'testimonials.html', 'work.html',
     'case-studies/index.html', 'case-studies/agencyzoom-automation.html',
     'case-studies/free-lead-engine.html', 'case-studies/voice-intake.html',
@@ -190,7 +190,7 @@ PUBLIC_OFFER_BANNED = re.compile(
     r'#pricing\b|\bid\s*=\s*["\']pricing["\']', re.I,
 )
 CONSULTING_PRICE_PAGES = {
-    'index.html', 'es/index.html', 'ai-consulting.html', 'contact.html',
+    'index.html', 'es/index.html', 'es/contact.html', 'ai-consulting.html', 'contact.html',
     'now.html', 'terms.html', 'testimonials.html',
 }
 CONSULTING_PRICE_BANNED = re.compile(

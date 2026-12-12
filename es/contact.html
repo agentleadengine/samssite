@@ -1,0 +1,170 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capacitación en IA | Contacta a Sam Ochoa</title><meta name="description" content="Pide una llamada de 15 minutos para elegir una tarea para tu clase de IA sin costo si diriges un negocio o un equipo."><link rel="canonical" href="https://samuelochoa.com/es/contact"><meta property="og:type" content="website"><meta property="og:title" content="Capacitación en IA | Contacta a Sam Ochoa"><meta property="og:description" content="Pide una llamada de 15 minutos para elegir una tarea para tu clase de IA sin costo si diriges un negocio o un equipo."><meta property="og:url" content="https://samuelochoa.com/es/contact"><meta property="og:image" content="https://samuelochoa.com/sam-real.jpg"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<link rel="stylesheet" href="/styles.css?v=20261211"><link rel="stylesheet" href="/offer-pages.css?v=20261211"><script defer src="/js/translate.js?v=20261211"></script><script defer src="/js/brand.js?v=20261211"></script>
+<link rel="alternate" hreflang="en" href="https://samuelochoa.com/contact"><link rel="alternate" hreflang="es" href="https://samuelochoa.com/es/contact">
+<link rel="stylesheet" href="/teaching.css">
+</head><body><nav class="topbar"><div class="topbar-inner">
+<a href="/es/" class="logo">Sam Ochoa</a>
+<button class="hamburger" type="button" aria-label="Menú" aria-controls="site-nav-links" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="nav-links" id="site-nav-links">
+<a href="/es/" class="nav-link">Inicio</a>
+<a href="../about.html" class="nav-link">Sobre mí</a>
+<a href="../expertise/index.html" class="nav-link">Experiencia</a>
+<div class="nav-group nav-resources">
+<a href="../framework/index.html" class="nav-link nav-has-submenu">Recursos</a>
+<span class="nav-link nav-mobile-label">Recursos</span>
+<div class="nav-submenu">
+<a href="/case-studies/">Casos de estudio</a>
+<a href="/es/#papers">Artículos técnicos</a>
+<a href="../framework/index.html">Marco de trabajo</a>
+<a href="../playbooks/index.html">Guías</a>
+<a href="../writing.html">Artículos</a>
+</div></div>
+<a href="/es/contact" class="nav-link">Contacto</a>
+</div>
+</div></nav>
+<main class="offer-main" id="main">
+<p class="eyebrow">Capacitación en IA en español e inglés</p>
+<h1>Pide una llamada de 15 minutos</h1>
+<p class="intro">Cuéntame qué tarea repite tu equipo y qué herramienta usas. Si diriges un negocio o un equipo, te ayudo a elegir un ejemplo y a programar una clase de una hora sin costo para otro día.</p>
+<div class="offer-actions"><a class="offer-btn" href="mailto:sam@samuelochoa.com?subject=Llamada%20de%2015%20minutos%20sobre%20capacitaci%C3%B3n%20en%20IA&amp;body=Hola%20Sam%2C%0D%0A%0D%0AMe%20gustar%C3%ADa%20programar%20una%20llamada%20de%2015%20minutos.%0D%0ALa%20tarea%20que%20quiero%20aprender%20es%20%0D%0ALa%20herramienta%20que%20usa%20mi%20equipo%20es%20%0D%0ATengo%20disponibilidad%20en%20estos%20dos%20horarios%20%0D%0AMi%20zona%20horaria%20es%20">Envíame dos horarios por correo</a></div>
+<p>Te respondo para confirmar la hora. Omite los nombres de clientes y los datos privados.</p>
+<p><a href="mailto:sam@samuelochoa.com">sam@samuelochoa.com</a> · <a href="tel:+15167801385">(516) 780-1385</a> · <a href="https://www.linkedin.com/in/samuelochoa">Escríbeme por LinkedIn</a></p>
+<section class="offer-section"><h2>Un ejemplo de mensaje</h2><p>“Después de cada visita, convierto las notas del técnico en un correo en Outlook. Quiero aprender a redactarlo más rápido sin prometer algo que el técnico nunca dijo.”</p></section>
+</main><footer class="offer-footer">&copy; 2026 <span class="footer-name">Samuel Ochoa</span> &middot; <a href="/privacy">Privacidad</a> &middot; <a href="/terms">Términos</a> &middot; <a href="/case-studies/">Casos de estudio</a> &middot; <a href="/contact" lang="en" hreflang="en">English</a>
+</footer><script>
+(function(){
+  const bar = document.querySelector('nav.topbar');
+  if (!bar || bar.dataset.navInit) return;
+  bar.dataset.navInit = '1';
+
+  const OPEN_DELAY = 120;   // ms - hover intent
+  const CLOSE_DELAY = 450;  // ms - forgiving close
+  const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
+
+  const hamb = bar.querySelector('.hamburger');
+  const links = bar.querySelector('.nav-links');
+  const groups = Array.from(bar.querySelectorAll('.nav-group'));
+
+  // --- Mobile hamburger ---------------------------------------------------
+  if (hamb && links) {
+    hamb.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const open = bar.classList.toggle('nav-open');
+      hamb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  // --- Per-group hover-intent open/close ---------------------------------
+  groups.forEach(function(group) {
+    let openTimer = null;
+    let closeTimer = null;
+
+    const open = () => {
+      clearTimeout(closeTimer); closeTimer = null;
+      if (openTimer) return;
+      openTimer = setTimeout(() => {
+        groups.forEach(g => { if (g !== group) g.classList.remove('is-open'); });
+        group.classList.add('is-open');
+        openTimer = null;
+      }, OPEN_DELAY);
+    };
+    const close = () => {
+      clearTimeout(openTimer); openTimer = null;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        group.classList.remove('is-open');
+        closeTimer = null;
+      }, CLOSE_DELAY);
+    };
+    const cancelClose = () => { clearTimeout(closeTimer); closeTimer = null; };
+
+    // Keyboard focus opens the same desktop menu without requiring hover.
+    group.addEventListener('focusin', () => {
+      if (isMobile()) return;
+      clearTimeout(closeTimer);
+      groups.forEach(g => { if (g !== group) g.classList.remove('is-open'); });
+      group.classList.add('is-open');
+    });
+    group.addEventListener('focusout', (e) => {
+      if (!isMobile() && !group.contains(e.relatedTarget)) {
+        clearTimeout(openTimer); openTimer = null;
+        group.classList.remove('is-open');
+      }
+    });
+
+    // Desktop: hover opens, mouseleave closes after delay
+    group.addEventListener('mouseenter', () => { if (!isMobile()) open(); });
+    group.addEventListener('mouseleave', () => { if (!isMobile()) close(); });
+    // If cursor re-enters while closing, cancel the close
+    group.addEventListener('pointerenter', () => { if (!isMobile()) cancelClose(); });
+
+    // Click trigger: mobile toggles accordion; desktop follows the link
+    const trigger = group.querySelector('.nav-has-submenu');
+    if (trigger) {
+      trigger.addEventListener('click', function(e) {
+        if (isMobile()) {
+          e.preventDefault();
+          const wasOpen = group.classList.contains('is-open');
+          groups.forEach(g => g.classList.remove('is-open'));
+          if (!wasOpen) group.classList.add('is-open');
+        }
+      });
+    }
+  });
+
+  // --- Mega menu (legacy): swap right-panel content on category hover -----
+  // No-op now that Resources is a simple dropdown, but harmless if any
+  // mega markup lingers on a not-yet-rebuilt page.
+  const megaCats = bar.querySelectorAll('.nav-mega-cats .nav-cat');
+  const megaPanels = bar.querySelectorAll('.nav-mega-content .nav-cat-panel');
+  let catTimer = null;
+  megaCats.forEach(function(cat) {
+    cat.addEventListener('mouseenter', function() {
+      clearTimeout(catTimer);
+      const id = cat.dataset.cat;
+      catTimer = setTimeout(() => {
+        megaCats.forEach(c => c.classList.toggle('is-active', c.dataset.cat === id));
+        megaPanels.forEach(p => p.classList.toggle('is-active', p.dataset.cat === id));
+      }, 80); // snappier than top-level hover intent
+    });
+  });
+
+  // --- Close menu when a leaf link is clicked ----------------------------
+  if (links) {
+    links.querySelectorAll('a').forEach(function(a) {
+      if (a.classList.contains('nav-has-submenu')) return;
+      if (a.classList.contains('nav-cat')) return; // cat label also navigates, but don't auto-close
+      a.addEventListener('click', function() {
+        bar.classList.remove('nav-open');
+        if (hamb) hamb.setAttribute('aria-expanded', 'false');
+        groups.forEach(g => g.classList.remove('is-open'));
+      });
+    });
+  }
+
+  // --- Close on outside click ---------------------------------------------
+  document.addEventListener('click', function(e) {
+    if (!bar.contains(e.target)) {
+      bar.classList.remove('nav-open');
+      if (hamb) hamb.setAttribute('aria-expanded', 'false');
+      groups.forEach(g => g.classList.remove('is-open'));
+    }
+  });
+
+  // --- Escape key closes everything ---------------------------------------
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      const focusedGroup = groups.find(g => g.contains(document.activeElement));
+      if (isMobile() && hamb && bar.classList.contains('nav-open')) hamb.focus();
+      else if (focusedGroup) focusedGroup.querySelector('.nav-has-submenu').focus();
+      bar.classList.remove('nav-open');
+      if (hamb) hamb.setAttribute('aria-expanded', 'false');
+      groups.forEach(g => g.classList.remove('is-open'));
+    }
+  });
+})();
+</script></body></html>

@@ -1,0 +1,21 @@
+/* Keep short words and contact actions easy to reach on touch screens. */
+.duration { white-space:nowrap; }
+.topbar .nav-link:not(.nav-mobile-label), footer a, .hero-proof a { min-width:44px; }
+a.skip:focus, .offer-main p a:not(.offer-btn), .offer-footer a, .t-site,
+.foot a, footer p a, .faq-item a, .about-copy a, .k-lib a, .k-contact a {
+    display:inline-flex;
+    min-height:44px;
+    align-items:center;
+}
+.offer-main p a, .offer-footer a, .k-lib a { min-width:44px; }
+.offer-main p a { max-width:100%; overflow-wrap:anywhere; }
+.k-all a, .wp-st a, .k-paper-row h3 a, .about-built p a, section.block p a:not(.btn) {
+    display:inline-flex;
+    min-height:44px;
+    min-width:44px;
+    max-width:100%;
+    align-items:center;
+    vertical-align:middle;
+}
+section.block .current-work h2 { margin:28px 0 12px; }
+section.block .current-work p { line-height:1.6; }
