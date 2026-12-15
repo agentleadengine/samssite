@@ -27,16 +27,17 @@ nav.wrap { min-height: 68px; }
     gap: clamp(32px, 7vw, 104px);
 }
 .intro { padding-block: clamp(42px, 5vw, 70px) clamp(36px, 4vw, 58px); align-items: center; }
-.opening { padding-bottom: 36px; }
+.opening { padding-bottom: 18px; }
 .label { color: var(--accent); display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 580; }
 .label::before { content: ''; height: 1px; width: 36px; background: currentColor; }
-h1 { margin: 26px 0 20px; font-size: clamp(52px, 5.7vw, 76px); line-height: 1.01; max-width: 16ch; }
-.lead { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.55; color: var(--muted); max-width: 44ch; }
-.lead strong { font-weight: 620; color: var(--ink); }
-.availability { margin-top: 20px; font-size: 16px; color: var(--accent); }
-.availability strong { font-weight: 620; }
+h1 { margin: 21px 0 18px; font-size: clamp(48px, 5.15vw, 68px); line-height: 1.01; max-width: 17ch; }
+.lead, .outcome { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; max-width: 48ch; }
+.lead { color: var(--muted); }
+.outcome { margin-top: 12px; }
+.availability { margin-top: 18px; font-size: 16px; color: var(--accent); }
+.availability strong { font-weight: 650; }
 .actions { margin-top: 20px; gap: 12px 24px; flex-wrap: wrap; justify-content: flex-start; }
-.btn { min-height: 48px; }
+.btn { min-height: 48px; background: var(--accent); border-color: var(--accent); }
 .personal { position: relative; }
 .photo { position: relative; }
 .photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 26%; border-radius: var(--radius-lg); }
@@ -65,26 +66,30 @@ audio { display: block; width: 100%; }
 .wave::before {
     content: ''; position: absolute; inset: 3px 0 0;
     background: linear-gradient(90deg, var(--accent) var(--progress,0%), #928e82 var(--progress,0%));
-    -webkit-mask: url('/pilot-wave.svg?v=3') center/100% 100% no-repeat;
-    mask: url('/pilot-wave.svg?v=3') center/100% 100% no-repeat;
+    -webkit-mask: url('/pilot-wave.svg?v=4') center/100% 100% no-repeat;
+    mask: url('/pilot-wave.svg?v=4') center/100% 100% no-repeat;
 }
 .wave input { position: absolute; cursor: pointer; inset: -5px 0 auto; opacity: 0; width: 100%; height: 44px; }
 .wave:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
 .error { color: var(--error); font-size: 14px; }
 .transcript summary { color: var(--muted); cursor: pointer; width: fit-content; margin: 0 auto; font-size: 14px; min-height: 44px; line-height: 44px; }
 .transcript p { font-size: 16px; line-height: 1.6; margin-top: 4px; }
-#pilot { background: var(--accent); color: var(--band-ink); padding-block: var(--section-space); }
-.pilot-grid { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); }
+#pilot { padding-block: var(--section-space); background: var(--surface); border-block: 1px solid var(--line); }
+.pilot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 6vw, 92px); }
 h2 { font-size: clamp(36px, 3.75vw, 52px); line-height: 1.1; }
-.reason p { font-size: 18px; margin-top: 18px; color: #edf1f5; }
-.outline { padding-left: clamp(30px, 4vw, 56px); border-left: 1px solid #728699; }
-.outline li:first-child { margin-top: 0; }
+.pilot-grid h2 { font-size: clamp(31px, 2.85vw, 41px); color: var(--accent); margin-bottom: 24px; }
+.comparison { padding: 21px 24px 23px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.comparison h3 { font: 635 15px/1.35 var(--body); letter-spacing: 0; margin-bottom: 8px; color: var(--muted); }
+.comparison p, .outline li { font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+.after { background: #eaf0f4; border-color: #d3dfe7; margin-top: 14px; }
+.after h3 { color: var(--accent); }
 .outline ol { list-style: none; counter-reset: step; }
-.outline li { position: relative; padding-left: 36px; counter-increment: step; margin-top: 20px; line-height: 1.57; }
+.outline li { position: relative; padding-left: 40px; counter-increment: step; }
+.outline li + li { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--line); }
+.outline strong { display: block; font: 490 clamp(23px, 2vw, 28px)/1.2 var(--display); letter-spacing: -.01em; margin-bottom: 6px; }
 .outline li::before {
     content: counter(step,decimal-leading-zero);
-    position: absolute; top: 3px; left: 0; font: 480 19px/1.3 var(--display);
-    color: #cbd9e5;
+    position: absolute; left: 0; font: 450 20px/1.48 var(--display); color: var(--accent);
 }
 .purpose { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); padding-block: var(--section-space); border-bottom: 1px solid var(--line); }
 .purpose p { font-size: 18px; }
@@ -117,7 +122,8 @@ blockquote p + p { margin-top: 14px; }
 .written { grid-column: span 3; }
 .invitation { background: var(--tint); padding-block: var(--section-space); text-align: center; }
 .invitation p { font-size: 18px; margin: 16px auto 0; max-width: 53ch; text-wrap: balance; }
-.invitation p + p { margin: 12px auto 24px; }
+.invitation p + p { margin-top: 12px; }
+.invitation p:last-of-type { margin-bottom: 24px; }
 .invitation .text-link { margin-left: 22px; }
 footer.wrap { gap: 8px 18px; flex-wrap: wrap; padding-block: 20px; }
 footer span { margin-right: auto; }
@@ -143,17 +149,18 @@ footer a { font-size: 14px; }
     .intro, .pilot-grid, .purpose { grid-template-columns: minmax(0, 1fr); }
     .intro { padding-block: 35px 20px; gap: 22px; }
     .opening { padding-bottom: 0; }
-    h1 { font-size: clamp(41px, 11.25vw, 56px); margin-block: 18px 14px; max-width: 17ch; }
-    .lead { font-size: 17px; line-height: 1.55; }
+    h1 { font-size: clamp(37px, 10.3vw, 56px); margin-block: 18px 14px; max-width: 17ch; }
+    .lead, .outcome { font-size: 17px; line-height: 1.48; }
     .availability { font-size: 15px; margin-top: 14px; }
     .actions { margin-top: 16px; }
     .actions a { font-size: 14px; gap: 6px; }
     .actions .btn { padding-inline: 12px; }
     .photo img { aspect-ratio: 1.19; max-height: 445px; object-position: center 18%; }
     .play { width: 46px; height: 46px; }
-    .outline { border: 0; border-top: 1px solid #728699; padding: 30px 0 0; }
-    .reason p, .invitation p { font-size: 17px; }
-    .outline li { padding-left: 30px; }
+    .comparison { padding: 18px; }
+    .comparison p, .outline li { font-size: 16px; }
+    .invitation p { font-size: 17px; }
+    .outline li { padding-left: 33px; }
     .section-head { margin-bottom: 24px; }
     .purpose { gap: 18px; }
     .purpose p { font-size: 17px; }
