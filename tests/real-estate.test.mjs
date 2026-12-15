@@ -56,15 +56,16 @@ test('QUEVA for Real Estate samples calculate exact cents, require review, reset
   }
 });
 
-test('both teaching homepages give feedback, a reusable instruction and a local contact link', async () => {
+test('workshop examples lead to local contact pages without a quiz', async () => {
   for (const dir of ['', 'es/']) {
     const html = await readFile(new URL('../' + dir + 'index.html', import.meta.url), 'utf8');
-    const lesson = html.match(/<section id="what-i-do"[\s\S]*?<\/section>/)[0];
-    assert.equal((lesson.match(/<button type="button" aria-pressed="false" data-reply="[^"]+"/g) || []).length, 2);
-    assert.match(lesson, /role="status" aria-live="polite"/);
-    assert.match(lesson, /details class="lesson"[\s\S]*?class="prompt"/);
-    assert.ok(lesson.includes('href="/' + dir + 'contact"'));
-    assert.doesNotMatch(lesson, /<form|<input|<textarea/);
-    assert.doesNotMatch(html, /src="\/assets\/real-estate-demo.js"/);
+    const workshop = html.match(/<section id="what-i-do"[\s\S]*?<\/section>/)[0];
+    assert.match(workshop, dir ? /taller/i : /workshop/i);
+    assert.ok(workshop.includes('href="/' + dir + 'contact"'));
+    assert.doesNotMatch(workshop, /<form|<input|<textarea|<button/);
+    assert.doesNotMatch(html, /data-reply|one-minute lesson|lección de un minuto|src="\/assets\/real-estate-demo.js"/i);
   }
+  const offer = await readFile(new URL('../ai-consulting.html', import.meta.url), 'utf8');
+  assert.match(offer, /AI workshop for your team/);
+  assert.doesNotMatch(offer, /sample lesson/i);
 });

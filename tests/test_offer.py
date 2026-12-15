@@ -44,20 +44,31 @@ class OfferTests(unittest.TestCase):
 
     def test_home_calls_to_action_and_work_note(self):
         for name, label in (
-            ('index.html', 'Try a sample lesson'), ('es/index.html', 'Prueba una lección'),
+            ('index.html', 'See a workshop example'), ('es/index.html', 'Cómo es el taller'),
         ):
             with self.subTest(page=name):
                 soup = read(name)
                 self.assertIsNone(soup.select_one('#pricing'))
                 primary, secondary = soup.select('.hero-actions a')
                 self.assertEqual(primary['href'], '/es/contact' if name.startswith('es/') else '/contact')
-                self.assertIsNotNone(soup.select_one('#what-i-do details.lesson summary'))
-                self.assertEqual(primary['href'], soup.select_one('details.lesson a')['href'])
+                self.assertIsNotNone(soup.select_one('#what-i-do h2#workshop-title'))
+                self.assertEqual(primary['href'], soup.select_one('#what-i-do a')['href'])
                 self.assertIsNotNone(read(primary['href'][1:] + '.html').select_one('a.offer-btn[href^="mailto:"][href*="body="]'))
                 self.assertEqual(secondary['href'], '#what-i-do')
                 self.assertEqual(secondary.get_text(), label)
-                self.assertIsNotNone(soup.select_one('#what-i-do'))
+                self.assertIsNone(soup.select_one('.practice, .lesson, [data-reply]'))
                 self.assertIsNotNone(soup.select_one('#how-it-works .steps + .steps-note'))
+
+    def test_retired_essays(self):
+        rules = redirect_rules()
+        for slug, target in (('/writing/who-gets-the-hour', '/writing/'),
+                             ('/es/quien-gana-esa-hora', '/es/')):
+            self.assertFalse((ROOT / (slug[1:] + '.html')).exists())
+            for suffix in ('', '/', '.html'):
+                self.assertIn([slug + suffix, target, '301!'], rules)
+            for name in ('index.html', 'es/index.html', 'writing.html', 'writing/index.html',
+                         'writing/ai-isnt-going-to-replace-you.html', 'sitemap.xml'):
+                self.assertNotIn(slug, (ROOT / name).read_text(), name)
 
     def test_spanish_section_parity_and_original_quotes(self):
         english, spanish = read('index.html'), read('es/index.html')

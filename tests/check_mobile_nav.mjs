@@ -77,7 +77,7 @@ await withSite({ dir: '.', pages: pages.join(','), browser: selectedBrowser }, a
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto(localURL('es/'), { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => document.fonts.ready);
-  const workLink = page.locator('.hero-actions').getByRole('link', { name: 'Mira lo que construyo' });
+  const workLink = page.locator('.hero-actions').getByRole('link', { name: 'Cómo es el taller' });
   const labelLines = await workLink.evaluate(button => {
     const range = document.createRange();
     range.selectNodeContents(button);
