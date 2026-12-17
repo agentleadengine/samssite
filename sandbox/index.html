@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilingual AI Verification &amp; Scam-Check Sandbox | Sam Ochoa</title>
+<style>
+:root {
+  --navy:#162d4c; --risk:#b45309; --line:#d6d1c7;
+  --mist:#eaf0f6; --cream:#fff3e1; --paper:#f8f6f1;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--paper); color:#272520; font:18px/1.42 system-ui,sans-serif}
+#app {max-width:760px; padding:0 20px; margin:auto}
+header,.row,.meter {display:flex; align-items:center; justify-content:space-between; gap:12px}
+header {padding:12px 0; border-bottom:1px solid var(--line); color:var(--navy)}
+.brand {font:bold 25px Georgia,serif; letter-spacing:-.7px}
+button,summary,[role=button] {cursor:pointer; touch-action:manipulation}
+button {background:white; color:var(--navy); font:inherit; border:1px solid var(--line); border-radius:5px; padding:9px 13px; min-height:46px}
+button:disabled,button[aria-disabled] {opacity:1; cursor:default}
+:focus {outline:3px solid var(--navy); outline-offset:2px}
+h2:focus {outline:none}
+:focus:not(:focus-visible) {outline:none}
+a {color:var(--navy); overflow-wrap:anywhere; text-underline-offset:3px}
+footer a,details a {display:inline-flex; align-items:center; min-height:44px; max-width:100%}
+#languages {display:flex; gap:12px}
+#languages button {font:bold 16px Arial,sans-serif; padding:0; width:46px; min-height:44px}
+nav,.compare,.habits {display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr))}
+nav {grid-template-columns:repeat(3,minmax(0,1fr)); margin:24px 0}
+nav button {font:600 17px Arial,sans-serif; white-space:nowrap; padding:0; min-height:50px}
+[aria-pressed=true],.primary,.call {background:var(--navy); color:white; border-color:var(--navy)}
+h1,h2,h3,p,blockquote {margin:0}
+h1,h2,h3 {font-family:Georgia,serif; line-height:1.13; color:var(--navy); text-wrap:balance}
+h1 {font-size:44px; margin:26px 0 12px; letter-spacing:-1px}
+h2 {font-size:32px; margin-bottom:8px}
+h3 {font-size:23px}
+p {max-width:64ch}
+p+p,h3+p,.space {margin-top:10px}
+.label,.gloss,footer,.habits,.reset {font-size:16px}
+.label {font-weight:700; color:var(--navy)}
+.gloss,footer {color:#56534c}
+.gloss {display:block; margin-top:6px; font-weight:400}
+.card,.answer,.call {padding:16px; border-radius:5px; margin-top:14px}
+.card,.answer {background:white; border:1px solid var(--line)}
+.compare {margin-top:12px}
+.compare .card {margin:0}
+.note {font:italic 21px/30px Georgia,serif; margin-top:6px}
+.ruleline {display:block; border-bottom:1px solid var(--line); height:30px}
+.ruled {position:relative}
+@supports (-webkit-touch-callout:none) {
+  #languages {display:grid; grid-template-columns:repeat(2,46px)}
+  .choice svg,.primary svg {margin-left:6px}
+  .habit .box {margin-right:5px}
+}
+.lines {position:absolute; top:0; right:0; bottom:0; left:0; overflow:hidden; pointer-events:none}
+.choice,.primary {display:flex; gap:10px; align-items:center; width:100%; margin-top:10px; line-height:1.35}
+.primary {margin-top:14px}
+.choice {text-align:left; justify-content:space-between; background:var(--paper); color:var(--navy)}
+.choice span {min-width:0}
+svg {width:20px; height:20px; flex:none; vertical-align:middle}
+nav svg {width:16px; margin-right:4px}
+.primary {justify-content:center; font-weight:650; padding:12px}
+@media (hover:hover) {button:enabled:not([aria-disabled]):hover {border-color:var(--navy); text-decoration:underline}}
+.answer,.safe {border-left:4px solid var(--navy)}
+.good,.answer {color:var(--navy); background:var(--mist)}
+.risk {color:var(--risk); background:var(--cream); border-color:var(--risk)}
+.risk h3 {color:inherit}
+.answer.risk p {color:#272520}
+.lie {text-decoration:underline; text-underline-offset:3px}
+.reset {display:block; margin:12px auto; text-decoration:underline; background:none; border:none}
+.message {line-height:50px; margin-top:6px}
+.chunk {font-weight:600; padding:11px 4px; border:1px solid var(--line); border-radius:4px; background:var(--paper); color:var(--navy);
+  text-decoration:underline; text-underline-offset:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.chunk[aria-pressed=true] {color:white; background:var(--navy); border-color:var(--navy); text-decoration:none}
+.chunk.kept {color:inherit; background:none; border-color:transparent; font-weight:400; text-decoration:none}
+.score {border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px; color:var(--navy)}
+.meter b {font-size:34px; line-height:1}
+.track {background:var(--paper); height:10px; margin:10px 0; border:1px solid var(--line)}
+.track div {height:100%; background:var(--navy)}
+.warning {color:var(--risk); font-weight:600}
+.habits {color:var(--navy); margin:16px 0; line-height:1.3}
+.habit {display:flex; align-items:flex-start; gap:8px}
+.box {border:1px solid var(--navy); border-radius:4px; width:21px; height:21px; flex:none}
+.box svg {display:block; background:var(--navy); color:white}
+.call {margin:10px 0 18px; padding:20px}
+.call h3 {color:white; margin:4px 0 14px}
+blockquote {margin-top:14px; padding-top:14px; border-top:1px solid white; font:21px/1.36 Georgia,serif}
+summary {padding:12px 0; color:var(--navy); font-weight:650; min-height:48px}
+details {margin:12px 0; border-block:1px solid var(--line)}
+footer {border-top:1px solid var(--line); margin:30px 0; padding:18px 0; text-align:center}
+footer span {display:block; margin-bottom:5px}
+footer i,#print {display:none}
+footer {font-size:15px}
+@media(max-width:759px) { footer a {display:flex; justify-content:center} }
+@media(min-width:760px) {
+  footer span {display:inline}
+  footer i {display:inline; font-style:normal}
+  footer i:nth-of-type(2) {display:block; height:0; overflow:hidden}
+}
+@media(max-width:599px) {
+  #app {padding:0 14px}
+  header {padding:8px 0}
+  h1 {font-size:31px; margin:16px 0 8px; letter-spacing:-.6px}
+  h2 {font-size:26px}
+  nav {margin:16px 0}
+  nav button {font:15px Arial,sans-serif; min-height:46px}
+  nav svg {width:13px; margin-right:2px}
+  .compare {grid-template-columns:1fr; gap:8px}
+  #plan button {font:600 15px/1.35 Arial,sans-serif; padding:8px 3px; width:100%; text-wrap:balance}
+}
+@media(max-width:399px) {
+  .card,.answer,.call {padding:12px}
+  .choice {padding:9px; margin-top:8px}
+  .note {font-size:20px}
+  .compare .card {padding:10px}
+  .compare .choice {padding:7px 9px; line-height:1.28}
+  .habits,.gloss,footer {font-size:15px}
+}
+@media(max-width:359px) {
+  #app {padding:0 9px}
+  nav {gap:12px}
+  nav button {letter-spacing:-.45px}
+  .habits {gap:8px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .chunk {transition:background-color .15s}
+  .answer {animation:appear .16s ease-out}
+  @keyframes appear {from {transform:translateY(3px); opacity:.75}}
+}
+@page {margin:.5in}
+@media print {
+  #app,noscript {display:none}
+  #print {display:block}
+  body,#print * {background:white; color:black; font:inherit}
+  body {font:10.5pt/1.18 Arial,sans-serif}
+  #print .pair {display:grid; grid-template-columns:1fr 1fr; gap:.22in}
+  #print h2 {font:bold 16pt/1.08 Georgia,serif; margin:0 0 6pt}
+  #print h3 {font:bold 13pt Georgia,serif; margin:6pt 0 3pt}
+  #print strong,#print th {font-weight:bold}
+  #print p {margin:4pt 0; max-width:none}
+  #print ol {padding-left:16pt; margin:6pt 0}
+  #print li {margin-bottom:4pt}
+  #print table {border-collapse:collapse; width:100%; margin:4pt 0 7pt; table-layout:fixed}
+  #print th,#print td {text-align:left; padding:3pt 6pt; border:1pt solid black}
+  #print td {height:.43in}
+  #print .check:before {content:""; display:inline-block; width:10pt; height:10pt; border:1pt solid; margin-right:5pt; vertical-align:middle}
+  #print .end {border-top:1pt solid; padding-top:5pt; margin-top:6pt}
+}
+</style>
+</head>
+<body>
+<noscript>Turn on JavaScript to practice. <span lang="es">Activa JavaScript para practicar.</span></noscript>
+<div id="app">
+<header><div class="brand"></div><div id="languages"><button lang="en">EN</button><button lang="es">ES</button></div></header>
+<h1></h1>
+<p id="lede"></p>
+<nav></nav>
+<main>
+<h2 tabindex="-1"></h2>
+<p id="sub"></p>
+<div id="exercise"></div>
+<div id="feedback" aria-live="polite"></div>
+<div id="actions"></div>
+<div id="plan"></div>
+</main>
+<footer></footer>
+</div>
+<div id="print"></div>
+<script type="application/json" id="copy">
+{
+  "title": "Bilingual AI Verification & Scam-Check Sandbox | Sam Ochoa",
+  "en": {
+    "brand": "Sam Ochoa",
+    "h1": "Practice catching AI mistakes and scam calls",
+    "lede": "Three short drills. Every name and message here is made up. Nothing you tap is saved or sent.",
+    "tabs": ["AI lies", "Private data", "Fake voice"],
+    "restart": "Start over",
+    "d1": {
+      "h2": "Spot the AI Lie",
+      "sub": "AI can add a promise you never made. Compare the draft with your note.",
+      "noteLabel": "Your note",
+      "draftLabel": "What the AI wrote",
+      "prompt": "Tap the sentence the AI made up.",
+      "foundTitle": "You found it.",
+      "whyTitle": "Why it is dangerous",
+      "safeTitle": "A safe reply",
+      "ruleTitle": "Remember",
+      "rule": "Before you send, check every date, price and promise against your own note.",
+      "ex1": {
+        "label": "Example 1 of 2: the gate repair",
+        "note": "Part for broken gate might arrive Thursday, call customer once it arrives",
+        "draft": [
+          "Hi, thanks for your patience with the gate.",
+          "Your gate will be completely repaired and ready this Thursday!",
+          "Thank you for choosing us."
+        ],
+        "inventedIndex": 1,
+        "wrong": {
+          "0": "Not this one. Saying thanks adds no new fact or promise.",
+          "2": "Not this one. It is polite, and it promises nothing."
+        },
+        "why": "Your note says the part might arrive Thursday. The AI turned that into a finished repair. If the part is late, the customer waits at home for nothing and blames you for a promise you never made.",
+        "safe": "Hi, thanks for your patience with the gate. The part might arrive Thursday, but it is not confirmed yet. I will call you once it arrives.",
+        "next": "Try example 2"
+      },
+      "ex2": {
+        "label": "Example 2 of 2: the fence estimate",
+        "context": "Your note is in Spanish. You asked the AI to write to the customer in English.",
+        "note": "Cambiar dos paneles de la cerca y pintarlos. Falta confirmar el precio de la madera. Mandar el total el lunes.",
+        "noteLang": "es",
+        "noteGloss": "In English: Replace two fence panels and paint them. Still need to confirm the price of the wood. Send the total Monday.",
+        "draft": [
+          "Hi, we will replace two fence panels and paint them.",
+          "You will get 10% off if you book this week.",
+          "I will send you the total on Monday."
+        ],
+        "draftLang": "en",
+        "inventedIndex": 1,
+        "wrong": {
+          "0": "Not this one. The note lists both jobs: replace two panels and paint them.",
+          "2": "Not this one. The note says to send the total Monday."
+        },
+        "why": "Your note has no discount. The AI added one while translating. The customer now has it in writing and can expect you to honor it. Check a translation the same way you check a draft.",
+        "safe": "Hi, we will replace two fence panels and paint them. I still need to confirm the price of the wood. I will send you the total on Monday.",
+        "next": "Go to drill 2"
+      }
+    },
+    "d2": {
+      "h2": "Scrub the Private Data",
+      "sub": "You want AI to help you answer this message. Tap each private detail to hide it first.",
+      "messageLabel": "Customer message",
+      "scoreLabel": "Safety score",
+      "message": [
+        "Hi, this is ",
+        { "id": "name", "text": "Maria Delgado", "placeholder": "[CLIENT NAME]", "hidden": "Hidden. The AI can write the reply without knowing who it is for." },
+        ". The kitchen faucet at ",
+        { "id": "address", "text": "48 Larkfield Lane, Anytown, NY", "placeholder": "[ADDRESS]", "hidden": "Hidden. A home address shows where someone lives." },
+        " is ",
+        { "id": "leak", "text": "leaking again", "keep": "That can stay. The AI needs to know the problem." },
+        " and the floor is wet. Please send my deposit refund to my bank, routing number ",
+        { "id": "account", "text": "012345678", "placeholder": "[ACCOUNT]", "hidden": "Hidden. Bank details never belong in an AI chat." },
+        ". You can call me at ",
+        { "id": "phone", "text": "(516) 555-0142", "placeholder": "[PHONE]", "hidden": "Hidden. A phone number can be used to target someone." },
+        " ",
+        { "id": "time", "text": "after 5 pm", "keep": "That can stay. A time of day does not identify anyone." },
+        "."
+      ],
+      "restored": "That detail is showing again. Tap it to hide it.",
+      "status": {
+        "0": "Not safe to paste. 4 private details are showing.",
+        "1": "Not safe yet. 3 private details are showing.",
+        "2": "Not safe yet. 2 private details are showing.",
+        "3": "Almost there. 1 private detail is showing.",
+        "4": "All 4 private details are hidden."
+      },
+      "doneTitle": "Safer to paste",
+      "done": "The AI still has what it needs: the leak, the wet floor and the refund request. After you copy the reply, put the real details back by hand.",
+      "neverTitle": "Never paste",
+      "never": "Passwords or door codes, bank or card numbers, Social Security or ID numbers, immigration papers, or patient information.",
+      "next": "Go to drill 3"
+    },
+    "d3": {
+      "h2": "Is That Really Their Voice?",
+      "sub": "AI can copy a voice. Practice what to do before a real call comes.",
+      "habits": ["Pause", "Hang up", "Call a saved number", "Ask for the code word"],
+      "callLabel": "Incoming call",
+      "caller": "Unknown number",
+      "stepLabel": ["Step 1 of 3", "Step 2 of 3", "Step 3 of 3"],
+      "continue": "Continue",
+      "steps": [
+        {
+          "scene": "It sounds exactly like your nephew Daniel. He is crying.",
+          "quote": "It’s me, Daniel. I crashed the car and I’m in trouble. Send money by Zelle right now, or buy gift cards and read me the numbers. Please don’t tell Mom!",
+          "question": "What do you do first?",
+          "options": [
+            { "text": "Send the money fast. He sounds scared.", "feedback": "Stop there. Money sent by Zelle or gift card is very hard to get back. The rush is part of the trick." },
+            { "text": "Keep listening to make sure it is his voice.", "feedback": "The voice can’t prove it. AI can copy someone’s voice from a short clip posted online." },
+            { "text": "Pause. Take a breath and send nothing.", "correct": true, "habits": [0], "feedback": "Right. A scammer needs you to act before you think. Asking for gift cards and asking you to keep a secret are both warning signs." }
+          ]
+        },
+        {
+          "scene": "You stay calm. The caller gets louder.",
+          "quote": "Don’t hang up! There’s no time. If you hang up, they’ll take me to jail!",
+          "question": "What do you do now?",
+          "options": [
+            { "text": "Hang up and call Daniel on the number saved in my phone.", "correct": true, "habits": [1, 2], "feedback": "Right. You chose the number, so you know who you are calling. If he doesn’t answer, call someone else in the family, even if the caller told you to keep it secret." },
+            { "text": "Stay on the line so he isn’t alone.", "feedback": "Staying on the line gives the caller more time to pressure you. If it really is Daniel, you can reach him on his own number." },
+            { "text": "Hang up and call back the number that just called.", "feedback": "Hanging up is good, but that number can take you right back to the stranger. Use a number you already had saved." }
+          ]
+        },
+        {
+          "scene": "Daniel’s saved number goes to voicemail. The unknown number calls again.",
+          "quote": "My phone broke. That’s why I’m calling from this one. Please, just send it!",
+          "question": "How do you check who this is?",
+          "options": [
+            { "text": "Ask when his birthday is.", "feedback": "Birthdays, pets and schools are easy to find online. Ask for something only your family knows." },
+            { "text": "Ask for our family code word.", "correct": true, "habits": [3], "feedback": "Right. The caller can’t say it and hangs up. Then you reach Daniel’s mom on her saved number. Daniel is at work, and he is fine." },
+            { "text": "Believe him. A broken phone explains it.", "feedback": "A broken phone explains the strange number. It doesn’t prove who is calling." }
+          ]
+        }
+      ],
+      "doneTitle": "You used all four habits.",
+      "done": "Pick a code word with your family tonight. Say it in person. Don’t post it or text it.",
+      "danger": "If someone may be in real danger, call 911.",
+      "planTitle": "Keep the plan on your fridge",
+      "planText": "One page, in English and Spanish, with space for your family’s phone numbers.",
+      "print": "Print 1-Page Family Safety Plan (EN/ES)",
+      "printHint": "If nothing opens, use your browser’s Share or menu button and choose Print.",
+      "paidTitle": "Already sent money?",
+      "paid": "Call your bank or the payment app right away and ask them to reverse the payment. For a gift card, call the number on the back, keep the card and the receipt, and ask for your money back. Then report it at",
+      "paidUrl": "https://reportfraud.ftc.gov"
+    },
+    "footer": [
+      "Free community resource by Samuel Ochoa",
+      "John J. Byrne Community Center, Uniondale, NY",
+      "https://luma.com/6qpxe5le",
+      "https://samuelochoa.com/testimonials"
+    ]
+  },
+  "es": {
+    "brand": "Sam Ochoa",
+    "h1": "Practica cómo detectar errores de la IA y llamadas falsas",
+    "lede": "Tres ejercicios cortos. Todos los nombres y mensajes son inventados. Nada de lo que toques se guarda ni se envía.",
+    "tabs": ["Mentiras", "Datos", "Voz falsa"],
+    "restart": "Empezar de nuevo",
+    "d1": {
+      "h2": "Encuentra la mentira de la IA",
+      "sub": "La IA puede agregar una promesa que tú nunca hiciste. Compara el borrador con tu nota.",
+      "noteLabel": "Tu nota",
+      "draftLabel": "Lo que escribió la IA",
+      "prompt": "Toca la frase que la IA inventó.",
+      "foundTitle": "La encontraste.",
+      "whyTitle": "Por qué es peligroso",
+      "safeTitle": "Una respuesta segura",
+      "ruleTitle": "Recuerda",
+      "rule": "Antes de mandar el mensaje, compara cada fecha, precio y promesa con tu propia nota.",
+      "ex1": {
+        "label": "Ejemplo 1 de 2: el portón",
+        "note": "La pieza del portón roto tal vez llegue el jueves, llamar al cliente cuando llegue",
+        "draft": [
+          "Hola, gracias por su paciencia con el portón.",
+          "¡Su portón quedará completamente reparado y listo este jueves!",
+          "Gracias por elegirnos."
+        ],
+        "inventedIndex": 1,
+        "wrong": {
+          "0": "Esta no. Dar las gracias no agrega ningún dato ni promesa.",
+          "2": "Esta no. Es una frase amable y no promete nada."
+        },
+        "why": "Tu nota dice que la pieza tal vez llegue el jueves. La IA lo convirtió en una reparación terminada. Si la pieza se atrasa, el cliente espera en casa para nada y te reclama una promesa que nunca hiciste.",
+        "safe": "Hola, gracias por su paciencia con el portón. La pieza tal vez llegue el jueves, pero todavía no está confirmado. Le llamo en cuanto llegue.",
+        "next": "Ver el ejemplo 2"
+      },
+      "ex2": {
+        "label": "Ejemplo 2 de 2: el estimado de la cerca",
+        "context": "Tu nota está en español. Le pediste a la IA que le escribiera al cliente en inglés.",
+        "note": "Cambiar dos paneles de la cerca y pintarlos. Falta confirmar el precio de la madera. Mandar el total el lunes.",
+        "noteLang": "es",
+        "draft": [
+          "Hi, we will replace two fence panels and paint them.",
+          "You will get 10% off if you book this week.",
+          "I will send you the total on Monday."
+        ],
+        "draftLang": "en",
+        "draftGloss": [
+          "Hola, vamos a cambiar dos paneles de la cerca y a pintarlos.",
+          "Tendrá un 10% de descuento si reserva esta semana.",
+          "Le mando el total el lunes."
+        ],
+        "inventedIndex": 1,
+        "wrong": {
+          "0": "Esta no. La nota menciona los dos trabajos: cambiar dos paneles y pintarlos.",
+          "2": "Esta no. La nota dice que hay que mandar el total el lunes."
+        },
+        "why": "Tu nota no menciona ningún descuento. La IA lo agregó al traducir. Ahora el cliente lo tiene por escrito y puede esperar que lo cumplas. Revisa una traducción igual que revisas un borrador.",
+        "safe": "Hi, we will replace two fence panels and paint them. I still need to confirm the price of the wood. I will send you the total on Monday.",
+        "safeGloss": "En español: Hola, vamos a cambiar dos paneles de la cerca y a pintarlos. Todavía tengo que confirmar el precio de la madera. Le mando el total el lunes.",
+        "next": "Ir al ejercicio 2"
+      }
+    },
+    "d2": {
+      "h2": "Oculta los datos privados",
+      "sub": "Quieres que la IA te ayude a contestar este mensaje. Primero toca cada dato privado para ocultarlo.",
+      "messageLabel": "Mensaje del cliente",
+      "scoreLabel": "Nivel de seguridad",
+      "message": [
+        "Hola, soy ",
+        { "id": "name", "text": "María Delgado", "placeholder": "[NOMBRE DEL CLIENTE]", "hidden": "Oculto. La IA puede escribir la respuesta sin saber para quién es." },
+        ". La llave de la cocina en ",
+        { "id": "address", "text": "48 Larkfield Lane, Anytown, NY", "placeholder": "[DIRECCIÓN]", "hidden": "Oculto. Una dirección muestra dónde vive alguien." },
+        " está ",
+        { "id": "leak", "text": "goteando otra vez", "keep": "Eso se puede quedar. La IA necesita saber cuál es el problema." },
+        " y el piso está mojado. Por favor mande el reembolso de mi depósito a mi banco, número de ruta ",
+        { "id": "account", "text": "012345678", "placeholder": "[CUENTA]", "hidden": "Oculto. Los datos del banco nunca van en un chat de IA." },
+        ". Me puede llamar al ",
+        { "id": "phone", "text": "(516) 555-0142", "placeholder": "[TELÉFONO]", "hidden": "Oculto. Alguien puede usar un teléfono para molestar o engañar a esa persona." },
+        " ",
+        { "id": "time", "text": "después de las 5 de la tarde", "keep": "Eso se puede quedar. Una hora del día no identifica a nadie." },
+        "."
+      ],
+      "restored": "Ese dato se ve otra vez. Tócalo para ocultarlo.",
+      "status": {
+        "0": "No es seguro pegarlo. Se ven 4 datos privados.",
+        "1": "Todavía no es seguro. Se ven 3 datos privados.",
+        "2": "Todavía no es seguro. Se ven 2 datos privados.",
+        "3": "Ya casi. Se ve 1 dato privado.",
+        "4": "Los 4 datos privados están ocultos."
+      },
+      "doneTitle": "Más seguro para pegar",
+      "done": "La IA todavía tiene lo que necesita: la fuga, el piso mojado y la solicitud del reembolso. Después de copiar la respuesta, vuelve a poner los datos reales a mano.",
+      "neverTitle": "Nunca pegues",
+      "never": "Contraseñas ni códigos de entrada, números de banco o tarjeta, Seguro Social u otra identificación, papeles de inmigración, ni datos de pacientes.",
+      "next": "Ir al ejercicio 3"
+    },
+    "d3": {
+      "h2": "¿De verdad es su voz?",
+      "sub": "La IA puede copiar una voz. Practica qué hacer antes de que te llegue una llamada real.",
+      "habits": ["Haz una pausa", "Cuelga", "Llama a un número guardado", "Pide la palabra clave"],
+      "callLabel": "Llamada entrante",
+      "caller": "Número desconocido",
+      "stepLabel": ["Paso 1 de 3", "Paso 2 de 3", "Paso 3 de 3"],
+      "continue": "Continuar",
+      "steps": [
+        {
+          "scene": "Suena igualito a tu sobrino Daniel. Está llorando.",
+          "quote": "Soy yo, Daniel. Choqué el carro y estoy en problemas. Mándame dinero por Zelle ahora mismo, o compra tarjetas de regalo y léeme los números. ¡Por favor, no le digas a mi mamá!",
+          "question": "¿Qué haces primero?",
+          "options": [
+            { "text": "Mandar el dinero rápido. Se oye asustado.", "feedback": "Alto ahí. El dinero que mandas por Zelle o con tarjetas de regalo es muy difícil de recuperar. La prisa es parte del engaño." },
+            { "text": "Seguir escuchando para confirmar que es su voz.", "feedback": "La voz no lo prueba. La IA puede copiar la voz de alguien con un clip corto publicado en internet." },
+            { "text": "Hacer una pausa. Respirar y no mandar nada.", "correct": true, "habits": [0], "feedback": "Correcto. El estafador necesita que actúes antes de pensar. Pedir tarjetas de regalo y pedirte que guardes un secreto son señales de alerta." }
+          ]
+        },
+        {
+          "scene": "Mantienes la calma. La persona empieza a gritar.",
+          "quote": "¡No cuelgues! No hay tiempo. ¡Si cuelgas, me van a llevar a la cárcel!",
+          "question": "¿Qué haces ahora?",
+          "options": [
+            { "text": "Colgar y llamar a Daniel al número que tengo guardado.", "correct": true, "habits": [1, 2], "feedback": "Correcto. Tú elegiste el número, así que sabes a quién llamas. Si no contesta, llama a otro familiar, aunque la persona te haya pedido guardar el secreto." },
+            { "text": "Quedarme en la línea para no dejarlo solo.", "feedback": "Si te quedas en la línea, esa persona tiene más tiempo para presionarte. Si de verdad es Daniel, puedes llamarlo a su propio número." },
+            { "text": "Colgar y llamar al número que me acaba de marcar.", "feedback": "Colgar está bien, pero ese número te puede llevar otra vez con el desconocido. Usa un número que ya tenías guardado." }
+          ]
+        },
+        {
+          "scene": "El número guardado de Daniel manda al buzón de voz. El número desconocido vuelve a llamar.",
+          "quote": "Se me rompió el teléfono. Por eso te llamo de este número. ¡Por favor, mándalo ya!",
+          "question": "¿Cómo confirmas quién es?",
+          "options": [
+            { "text": "Preguntarle cuándo es su cumpleaños.", "feedback": "Los cumpleaños, las mascotas y las escuelas son fáciles de encontrar en internet. Pregunta algo que solo tu familia sepa." },
+            { "text": "Pedirle nuestra palabra clave.", "correct": true, "habits": [3], "feedback": "Correcto. La persona no la sabe y cuelga. Luego llamas a la mamá de Daniel a su número guardado. Daniel está en el trabajo y está bien." },
+            { "text": "Creerle. Un teléfono roto lo explica todo.", "feedback": "Un teléfono roto explica el número raro. No prueba quién está llamando." }
+          ]
+        }
+      ],
+      "doneTitle": "Usaste los cuatro hábitos.",
+      "done": "Elige una palabra clave con tu familia esta noche. Díganla en persona. No la publiquen ni la manden por mensaje.",
+      "danger": "Si alguien puede estar en peligro de verdad, llama al 911.",
+      "planTitle": "Pon el plan en tu refrigerador",
+      "planText": "Una página, en inglés y español, con espacio para los teléfonos de tu familia.",
+      "print": "Imprimir plan familiar, 1 página (EN/ES)",
+      "printHint": "Si no se abre nada, usa el botón Compartir o el menú de tu navegador y elige Imprimir.",
+      "paidTitle": "¿Ya mandaste dinero?",
+      "paid": "Llama de inmediato a tu banco o a la aplicación de pago y pide que cancelen el pago. Si fue una tarjeta de regalo, llama al número que está al reverso, guarda la tarjeta y el recibo, y pide que te devuelvan el dinero. Después repórtalo en",
+      "paidUrl": "https://reportefraude.ftc.gov"
+    },
+    "footer": [
+      "Recurso comunitario gratuito de Samuel Ochoa",
+      "John J. Byrne Community Center, Uniondale, NY",
+      "https://luma.com/6qpxe5le",
+      "https://samuelochoa.com/testimonials"
+    ]
+  },
+  "plan": {
+    "en": {
+      "title": "Family Safety Plan for Scam Calls",
+      "intro": "AI can copy a voice. If someone calls and asks for money, do these four things.",
+      "steps": [
+        ["Pause.", "Send nothing. A rush, a secret, Zelle and gift cards are warning signs."],
+        ["Hang up.", "It isn’t rude. A real relative will understand."],
+        ["Call a saved number.", "Use the list on this page. If nobody answers, call another relative."],
+        ["Ask for the code word.", "If the caller can’t say it, don’t pay."]
+      ],
+      "codeTitle": "Our code word",
+      "code": "Agree on it in person. Don’t write it on this page.",
+      "codeCheck": "Everyone in the family knows it.",
+      "paidTitle": "If you already paid",
+      "paid": "Call your bank or the payment app right away and ask them to reverse the payment. For a gift card, call the number on the back, keep the card and the receipt, and ask for your money back. Then report it at https://reportfraud.ftc.gov",
+      "danger": "If someone may be in real danger, call 911."
+    },
+    "es": {
+      "title": "Plan familiar contra llamadas falsas",
+      "intro": "La IA puede copiar una voz. Si alguien llama y pide dinero, haz estas cuatro cosas.",
+      "steps": [
+        ["Haz una pausa.", "No mandes nada. La prisa, el secreto, Zelle y las tarjetas de regalo son señales de alerta."],
+        ["Cuelga.", "No es mala educación. Un familiar de verdad lo va a entender."],
+        ["Llama a un número guardado.", "Usa la lista de esta hoja. Si nadie contesta, llama a otro familiar."],
+        ["Pide la palabra clave.", "Si la persona no la sabe, no pagues."]
+      ],
+      "codeTitle": "Nuestra palabra clave",
+      "code": "Pónganse de acuerdo en persona. No la escriban en esta hoja.",
+      "codeCheck": "Toda la familia la sabe.",
+      "paidTitle": "Si ya pagaste",
+      "paid": "Llama de inmediato a tu banco o a la aplicación de pago y pide que cancelen el pago. Si fue una tarjeta de regalo, llama al número que está al reverso, guarda la tarjeta y el recibo, y pide que te devuelvan el dinero. Después repórtalo en https://reportefraude.ftc.gov",
+      "danger": "Si alguien puede estar en peligro de verdad, llama al 911."
+    },
+    "phones": {
+      "title": "Saved numbers / Números guardados",
+      "cols": ["Name / Nombre", "Phone / Teléfono"],
+      "blankRows": 5,
+      "bankRow": "Our bank / Nuestro banco"
+    },
+    "source": "Based on FTC and FBI advice, checked December 16, 2026. / Basado en consejos de la FTC y el FBI, revisados el 16 de diciembre de 2026.",
+    "footer": "Free community resource by Samuel Ochoa | John J. Byrne Community Center, Uniondale, NY | https://luma.com/6qpxe5le | https://samuelochoa.com/testimonials"
+  }
+}
+</script>
+<script>
+'use strict';
+const get = selector => document.querySelector(selector);
+const copy = JSON.parse(get('#copy').textContent);
+const exercise = get('#exercise'), feedback = get('#feedback'), actions = get('#actions');
+let lang, drill, words, data;
+let example = 1, guess = null, hidden = new Set(), kept = new Set(), detail = '', step = 0, choice = null;
+
+function add(parent, tag, text, cls, language) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (cls) node.className = cls;
+  if (language) node.lang = language;
+  parent.append(node);
+  return node;
+}
+function icon(parent, name) {
+  const paths = {
+    check:'M4 12l5 5L20 6', next:'M9 5l7 7-7 7', wrong:'M6 6l12 12M6 18L18 6',
+    alert:'M12 3L2 21H22ZM12 10v4m0 3v.2'
+  };
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  const path = document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',paths[name]);
+  path.setAttribute('fill','none');
+  path.setAttribute('stroke','currentColor');
+  path.setAttribute('stroke-width','2.3');
+  path.setAttribute('stroke-linecap','round');
+  path.setAttribute('stroke-linejoin','round');
+  svg.append(path);
+  parent.append(svg);
+}
+function button(parent, text, cls, fn) {
+  const b = add(parent,'button',text,cls);
+  b.onclick = fn;
+  return b;
+}
+function link(parent, url) {
+  const a = add(parent,'a',url);
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener';
+}
+function show(node) {
+  const rect = node.getBoundingClientRect();
+  if (rect.top < 0 || rect.bottom > innerHeight)
+    node.scrollIntoView({block:rect.height > innerHeight ? 'start' : 'nearest'});
+}
+function readHash() {
+  const match = /^#(en|es)(?:-([123]))?$/.exec(location.hash);
+  lang = match ? match[1] : navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
+  drill = Number(match && match[2]) || 1;
+  render();
+}
+function go(n) {
+  drill = n;
+  render();
+  const heading = get('h2');
+  heading.focus({preventScroll:true});
+  if (heading.getBoundingClientRect().top < 0) get('nav').scrollIntoView();
+}
+function navigation() {
+  const done = [example === 2 && guess === words.d1.ex2.inventedIndex,
+    hidden.size === 4, step === 2 && words.d3.steps[step].options[choice]?.correct];
+  const nav = get('nav');
+  nav.textContent = '';
+  words.tabs.forEach((name,i) => {
+    const b = button(nav,'','',() => go(i+1));
+    b.setAttribute('aria-pressed',drill === i+1);
+    if (done[i]) {
+      icon(b,'check');
+      b.setAttribute('aria-label',(i+1)+' '+name+' ✓');
+    }
+    b.append(done[i] ? name : (i+1)+' '+name);
+  });
+}
+function render() {
+  words = copy[lang];
+  data = words['d'+drill];
+  document.documentElement.lang = lang;
+  try { history.replaceState(null,'','#'+lang+(drill === 1 ? '' : '-'+drill)); } catch {}
+  get('.brand').textContent = words.brand;
+  get('h1').textContent = words.h1;
+  get('#lede').textContent = words.lede;
+  get('h2').textContent = data.h2;
+  get('#sub').textContent = data.sub;
+  document.querySelectorAll('#languages button').forEach(b => {
+    b.setAttribute('aria-pressed',b.lang === lang);
+    b.onclick = () => { lang = b.lang; render(); };
+  });
+  const foot = get('footer');
+  foot.textContent = '';
+  words.footer.forEach((item,i) => {
+    if (i) add(foot,'i',' | ');
+    if (i < 2) add(foot,'span',item);
+    else link(foot,item);
+  });
+  navigation();
+  const expanded = get('details')?.open;
+  for (const part of [exercise,feedback,actions,get('#plan')]) part.textContent = '';
+  if (drill === 1) compare();
+  if (drill === 2) message();
+  if (drill === 3) { call(); plan(expanded); }
+}
+function reset() {
+  if (get('.reset')) return;
+  button(actions,words.restart,'reset',() => {
+    if (drill === 1) { example = 1; guess = null; }
+    if (drill === 2) { hidden.clear(); kept.clear(); detail = ''; }
+    if (drill === 3) { step = 0; choice = null; }
+    go(drill);
+  });
+}
+function next(text,fn) {
+  icon(button(actions,text,'primary',fn),'next');
+}
+function card(title,text,cls='answer',language) {
+  const box = add(feedback,'div','',cls);
+  if (title) add(box,'h3',title);
+  add(box,'p',text,'',language);
+  return box;
+}
+function select(index) {
+  if (drill === 1) guess = index;
+  else choice = index;
+  render();
+  document.querySelectorAll('.choice')[index].focus({preventScroll:true});
+  show(feedback.firstElementChild);
+}
+function option(i,text,selected,solved,language,gloss) {
+  const b = button(get('.options'),'','choice',() => { if (!solved) select(i); });
+  const body = add(b,'span');
+  add(body,'span',text,selected && solved && drill === 1 ? 'lie' : '',language);
+  if (gloss) add(body,'span',gloss,'gloss',lang);
+  if (solved) {
+    b.setAttribute('aria-disabled','true');
+    b.tabIndex = -1;
+  }
+  if (selected) {
+    const safe = drill === 3 && solved;
+    b.classList.add(safe ? 'good' : 'risk');
+    icon(b,safe ? 'check' : solved ? 'alert' : 'wrong');
+  } else if (!solved) icon(b,'next');
+}
+function compare() {
+  const ex = data['ex'+example], solved = guess === ex.inventedIndex;
+  add(exercise,'p',ex.label,'label space');
+  if (ex.context) add(exercise,'p',ex.context);
+  add(exercise,'p',data.prompt).style.fontWeight = 'bold';
+  const columns = add(exercise,'div','','compare');
+  const note = add(columns,'div','','card');
+  add(note,'div',data.noteLabel,'label');
+  const ruled = add(note,'div','','ruled');
+  add(ruled,'p',ex.note,'note',ex.noteLang);
+  const lines = add(ruled,'div','','lines');
+  for (let n=0;n<12;n++) add(lines,'span','','ruleline');
+  if (ex.noteGloss) add(note,'p',ex.noteGloss,'gloss','en');
+  const draft = add(columns,'div','','card options');
+  add(draft,'div',data.draftLabel,'label');
+  ex.draft.forEach((s,i) => option(i,s,guess === i,solved,ex.draftLang,ex.draftGloss?.[i]));
+  if (solved) {
+    card('',data.foundTitle);
+    card(data.whyTitle,ex.why,'card');
+    const safe = card(data.safeTitle,ex.safe,'card safe',ex.draftLang);
+    if (ex.safeGloss) add(safe,'p',ex.safeGloss,'gloss','es');
+    if (example === 2) card(data.ruleTitle,data.rule);
+    next(ex.next,() => {
+      if (example === 2) return go(2);
+      example = 2;
+      guess = null;
+      go(1);
+    });
+  } else if (guess !== null) card('',ex.wrong[guess],'answer risk');
+  if (example === 2 || guess !== null) reset();
+}
+function message() {
+  const box = add(exercise,'div','','card');
+  add(box,'div','','score').setAttribute('aria-live','polite');
+  add(box,'div',data.messageLabel,'label');
+  const p = add(box,'p','','message');
+  for (const item of data.message) {
+    if (typeof item === 'string') { p.append(item); continue; }
+    const chunk = add(p,'span','','chunk');
+    chunk.id = item.id;
+    chunk.tabIndex = 0;
+    chunk.setAttribute('role','button');
+    chunk.onkeydown = event => {
+      if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        if (!event.repeat) chunk.click();
+      }
+    };
+    chunk.onclick = () => {
+      detail = item.id;
+      if (item.keep) kept.add(detail);
+      else if (!hidden.delete(detail)) hidden.add(detail);
+      updateMessage();
+      navigation();
+      show(feedback.firstElementChild);
+    };
+  }
+  updateMessage();
+}
+function updateMessage() {
+  let response;
+  for (const item of data.message) {
+    if (!item.id) continue;
+    const chunk = document.getElementById(item.id), masked = hidden.has(item.id);
+    chunk.textContent = masked ? item.placeholder : item.text;
+    if (item.keep) chunk.classList.toggle('kept',kept.has(item.id) || hidden.size === 4);
+    else chunk.setAttribute('aria-pressed',masked);
+    if (detail === item.id) response = item.keep || (masked ? item.hidden : data.restored);
+  }
+  const score = get('.score'), count = hidden.size;
+  score.textContent = feedback.textContent = actions.textContent = '';
+  const row = add(score,'div','','meter');
+  add(row,'span',data.scoreLabel,'label');
+  const total = add(row,'span');
+  add(total,'b',String(count*25));
+  total.append('/100');
+  add(add(score,'div','','track'),'div').style.width = count*25+'%';
+  add(score,'p',data.status[count],count < 4 ? 'warning' : '');
+  if (response) card('',response,response === data.restored ? 'answer risk' : 'answer');
+  if (count === 4) {
+    card(data.doneTitle,data.done,'card safe');
+    card(data.neverTitle,data.never,'answer risk');
+    next(data.next,() => go(3));
+  }
+  if (detail) reset();
+}
+function call() {
+  const current = data.steps[step], selected = current.options[choice];
+  const used = new Set();
+  data.steps.forEach((s,i) => {
+    if (i < step || (i === step && selected?.correct))
+      s.options.find(o => o.correct).habits.forEach(h => used.add(h));
+  });
+  const list = add(exercise,'div','','habits');
+  data.habits.forEach((text,i) => {
+    const habit = add(list,'div','','habit');
+    const box = add(habit,'span','','box');
+    if (used.has(i)) { icon(box,'check'); habit.classList.add('checked'); }
+    habit.setAttribute('role','checkbox');
+    habit.setAttribute('aria-readonly','true');
+    habit.setAttribute('aria-checked',used.has(i));
+    habit.append(text);
+  });
+  add(exercise,'div',data.stepLabel[step],'label');
+  const panel = add(exercise,'div','','call');
+  add(panel,'div',data.callLabel);
+  add(panel,'h3',data.caller);
+  add(panel,'p',current.scene);
+  add(panel,'blockquote',lang === 'es' ? '«'+current.quote+'»' : '“'+current.quote+'”');
+  add(exercise,'h3',current.question);
+  add(exercise,'div','','options');
+  current.options.forEach((o,i) => option(i,o.text,choice === i,selected?.correct));
+  if (selected) card('',selected.feedback,selected.correct ? 'answer' : 'answer risk');
+  if (selected?.correct) {
+    if (step === 2) card(data.doneTitle,data.done,'card safe');
+    else next(data.continue,() => { step++; choice = null; go(3); });
+  }
+  if (step || selected) reset();
+}
+function plan(expanded) {
+  const box = add(get('#plan'),'div','','card');
+  add(box,'h3',data.planTitle);
+  add(box,'p',data.planText);
+  const finished = step === 2 && data.steps[2].options[choice]?.correct;
+  button(box,data.print,finished ? 'space primary' : 'space',() => window.print());
+  add(box,'p',data.printHint,'gloss');
+  const details = add(box,'details');
+  details.open = Boolean(expanded);
+  add(details,'summary',data.paidTitle);
+  add(details,'p',data.paid);
+  link(details,data.paidUrl);
+  add(box,'p',data.danger,'warning');
+}
+function printPlan() {
+  const sheet = get('#print'), plan = copy.plan, phones = plan.phones;
+  function pair(fill) {
+    const row = add(sheet,'div','','pair');
+    for (const l of ['en','es']) fill(add(row,'div','','',l),plan[l]);
+  }
+  pair((col,t) => {
+    add(col,'h2',t.title);
+    add(col,'p',t.intro);
+    const list = add(col,'ol');
+    for (const [heading,text] of t.steps) {
+      const item = add(list,'li');
+      add(item,'strong',heading);
+      item.append(' '+text);
+    }
+  });
+  add(sheet,'h3',phones.title);
+  const table = add(sheet,'table'), row = add(table,'tr');
+  phones.cols.forEach(s => add(row,'th',s));
+  for (let i=0;i<=phones.blankRows;i++) {
+    const r = add(table,'tr');
+    add(r,'td',i === phones.blankRows ? phones.bankRow : '');
+    add(r,'td');
+  }
+  pair((col,t) => {
+    add(col,'h3',t.codeTitle);
+    add(col,'p',t.code);
+    add(col,'p',t.codeCheck,'check');
+    add(col,'h3',t.paidTitle);
+    add(col,'p',t.paid);
+    add(add(col,'p'),'strong',t.danger);
+  });
+  add(sheet,'p',plan.source,'end');
+  add(sheet,'p',plan.footer);
+}
+printPlan();
+readHash();
+window.addEventListener('hashchange',readHash);
+</script>
+</body>
+</html>
