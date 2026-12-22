@@ -1,0 +1,97 @@
+WEBVTT
+1
+00:00:00.000 --> 00:00:05.600
+ and then we're gonna go to projects so before we go into projects i think it's important that we
+
+2
+00:00:05.600 --> 00:00:11.840
+ actually cover how ai agents actually make decisions and how we prevent them from hallucinating
+
+3
+00:00:13.200 --> 00:00:22.160
+ um an ai agent is no different than something uh i hate to compare it to this because it
+
+4
+00:00:22.160 --> 00:00:28.720
+ you know ai is so much more sophisticated but uh like a like a personal assistant um
+
+5
+00:00:30.000 --> 00:00:41.840
+ uh everybody wants to do their job correctly like no matter who it is um uh you know most people want
+
+6
+00:00:41.840 --> 00:00:49.280
+ to be competent uh and the question becomes how do we make an assistant competent um let's say i hire
+
+7
+00:00:49.280 --> 00:00:56.480
+ somebody and the first day i'm like hey mike uh i want you to go call john smith and to tell him
+
+8
+00:00:56.480 --> 00:01:05.360
+ about the policy uh but a policy change um for a new assistant that will not make any sense
+
+9
+00:01:06.160 --> 00:01:11.440
+ because they have no context they have no information on my business they know nothing they know nothing
+
+10
+00:01:11.440 --> 00:01:18.000
+ about john smith say what do you mean it really is a policy it's his first day on the job um that is the
+
+11
+00:01:18.000 --> 00:01:23.680
+ way that most people communicate with ai agents uh they don't actually they treat the ai agent like an
+
+12
+00:01:23.680 --> 00:01:32.880
+ assistant who is expected to know everything but they don't give it the information um that's where projects
+
+13
+00:01:32.880 --> 00:01:42.400
+ come in uh that information the prerequisite information to performing a task correctly in ai it's called
+
+14
+00:01:42.400 --> 00:01:50.160
+ context context is what actually drives all the decision making in ai you'll hear a lot of things like
+
+15
+00:01:50.160 --> 00:01:57.440
+ context windows which we'll cover in a later and more advanced class um but context is what will
+
+16
+00:01:57.440 --> 00:02:03.680
+ determine whether or not your ai gets something right or if it guesses ai's will always try to guess
+
+17
+00:02:03.680 --> 00:02:11.520
+ because their job is to do your task so if you tell to do if you tell to build a website it you just say
+
+18
+00:02:11.520 --> 00:02:16.400
+ build a website you don't give it in details you say build a website but santa would show up it'll make up
+
+19
+00:02:16.400 --> 00:02:25.120
+ details about sandal or it'll make the most basic website just to meet the demand that i gave it it's
+
+20
+00:02:25.120 --> 00:02:36.960
+ my job as an ai engineer to tell it hey make a website that says that i am an ai teacher and that i focus on
+
+21
+00:02:36.960 --> 00:02:43.040
+ education uh and i focus on safety education safety um et cetera et cetera et cetera and then i'm going to tell it
+
+22
+00:02:43.040 --> 00:02:48.080
+ that don't do this do that yada yada yada um those are the instructions that are given to the ai agents
+
+23
+00:02:48.080 --> 00:02:53.360
+ so they can actually confirm that all right cool beat it that horse context most important thing
+
+24
+00:02:54.160 --> 00:02:56.880
+ outside of open-ended questions which we'll cover a little bit later
+
