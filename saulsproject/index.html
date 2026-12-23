@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saul's Project | Sam Ochoa</title>
+<meta name="description" content="A few quick questions about how quoting works in your shops.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/brand.css?v=20261211">
+<style>
+[hidden] { display: none !important; }
+body { min-height: 100dvh; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: var(--gutter); }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
+.top a { color: var(--ink); font: 500 22px/1 var(--display); text-decoration: none; padding-block: 12px; }
+.top span { color: var(--muted); font-size: 15px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: start; padding-block: 48px 80px; }
+.layout.solo { grid-template-columns: minmax(0, 720px); }
+.intro h1 { max-width: 15ch; margin-bottom: 20px; }
+.intro p { max-width: 54ch; margin-bottom: 16px; font-size: 18px; }
+.intro .btn { margin-top: 12px; }
+.soft { color: var(--muted); }
+
+.progress { margin-bottom: 32px; }
+.progress p { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+.track { height: 4px; border-radius: 2px; background: var(--tint); overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+fieldset { border: 0; min-width: 0; }
+legend { font: 450 clamp(28px, 3.4vw, 40px)/1.12 var(--display); letter-spacing: -.018em; text-wrap: balance; padding: 0; margin-bottom: 8px; }
+legend:focus { outline: none; }
+.help { color: var(--muted); margin-bottom: 24px; max-width: 56ch; }
+.choices { display: grid; gap: 10px; margin-top: 20px; }
+.choices.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choice { position: relative; display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 13px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); cursor: pointer; line-height: 1.35; transition: background-color .15s, border-color .15s; }
+.choice:hover { border-color: var(--ink); }
+.choice input { appearance: none; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--line-strong); border-radius: 50%; background: var(--surface); display: grid; place-content: center; cursor: pointer; }
+.choice input[type=checkbox] { border-radius: 4px; }
+.choice input:checked { background: var(--accent); border-color: var(--accent); }
+.choice input:checked::after { content: ""; width: 6px; height: 11px; margin-top: -2px; border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.choice:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.choice input:focus-visible { outline: none; }
+.choice:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.choice small { display: block; color: var(--muted); font-size: 15px; }
+
+.dial { margin-top: 28px; }
+.dial output { display: block; font: 450 clamp(64px, 12vw, 104px)/1 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+.dial .unit { color: var(--muted); margin: 6px 0 24px; }
+.dial-row { display: flex; align-items: center; gap: 14px; }
+.dial-row button { flex: none; width: 48px; height: 48px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-size: 24px; line-height: 1; cursor: pointer; }
+.dial-row button:hover { border-color: var(--ink); }
+input[type=range] { flex: 1; min-width: 0; height: 48px; accent-color: var(--accent); cursor: pointer; }
+.math { margin-top: 24px; padding: 16px 18px; border-radius: var(--radius); background: var(--tint); }
+.field { display: grid; gap: 8px; margin-top: 24px; }
+.field label { font-weight: 600; }
+.field :is(input, textarea) { width: 100%; font-size: 17px; min-height: 48px; }
+textarea { resize: vertical; }
+
+.err { color: var(--error); font-weight: 500; margin-top: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.actions .btn { min-height: 50px; padding-inline: 26px; font-size: 16px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.step { animation: in .28s cubic-bezier(.22, 1, .36, 1); }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+.ticket { position: sticky; top: 24px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; padding: 24px 22px 30px; --z: 12px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--z) 100%; }
+.ticket h2 { font-size: 24px; padding-bottom: 14px; border-bottom: 1px dashed var(--line-strong); }
+.ticket dl > div { padding: 11px 0; border-bottom: 1px dashed var(--line); }
+.ticket dl > div:last-child { border: 0; }
+.ticket dt { color: var(--muted); font-size: 14px; line-height: 1.4; }
+.ticket dd { font-size: 15px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
+.ticket .empty { color: var(--muted); font-size: 15px; padding-top: 14px; }
+
+.result h1 { font-size: clamp(34px, 4.4vw, 52px); margin-bottom: 16px; }
+.result h2 { font-size: 28px; margin: 44px 0 14px; }
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-block: 1px solid var(--line-strong); margin-top: 28px; }
+.figures > div { padding: 20px 16px 20px 0; }
+.figures > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.figures b { display: block; font: 450 clamp(38px, 6vw, 56px)/1.05 var(--display); font-variant-numeric: lining-nums; }
+.figures span { color: var(--muted); font-size: 15px; line-height: 1.4; display: block; }
+.ideas { list-style: none; }
+.ideas li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.ideas strong { display: block; }
+.review { border-top: 1px solid var(--line); }
+.review > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.review dt { color: var(--muted); font-size: 15px; }
+.review dd { grid-column: 1; overflow-wrap: anywhere; }
+.review button { grid-column: 2; grid-row: 1 / span 2; align-self: center; min-width: 48px; min-height: 44px; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+
+.sendbar { position: sticky; bottom: 0; margin-top: 24px; padding-block: 14px calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); padding-block: 32px 64px; }
+  .ticket { display: none; }
+}
+@media (max-width: 560px) {
+  .choices.two { grid-template-columns: minmax(0, 1fr); }
+  .actions .btn-primary { flex: 1; }
+  .figures > div + div { padding-left: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step { animation: none; }
+  .track i { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="/">Sam Ochoa</a><span>Saul's Project</span></div></header>
+
+<main class="wrap">
+  <div class="layout solo" id="layout">
+    <div id="stage">
+      <section class="intro" id="intro">
+        <h1>Saul, let's find what slows your quotes down.</h1>
+        <p>You told me you want to automate quoting. Before I build anything, I want to know how it really works in your shops today.</p>
+        <p class="soft">It's 13 quick questions, mostly taps, about 4 minutes. You can stop and come back on this same phone or computer. Your answers only go to me when you press send.</p>
+        <button class="btn btn-primary" id="start" type="button" hidden>Start</button>
+        <noscript><p>This page needs JavaScript. You can also just call or text me at <a href="tel:+15167801385">(516) 780-1385</a>.</p></noscript>
+      </section>
+      <form id="quiz" hidden novalidate>
+        <div class="progress"><p id="count"></p><div class="track"><i id="bar"></i></div></div>
+        <div id="step"></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="actions"><button class="btn" id="back" type="button">Back</button><button class="btn btn-primary" id="next" type="submit">Next</button></div>
+      </form>
+      <section class="result" id="result" hidden tabindex="-1"></section>
+    </div>
+    <aside class="ticket" id="ticket" aria-label="Your answers so far" hidden><h2>Work order</h2><dl id="lines"></dl><p class="empty" id="empty">Your answers fill in here as you go.</p></aside>
+  </div>
+</main>
+
+<!-- Netlify reads this static copy at deploy time to register the form fields. -->
+<form name="sauls-project" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="sauls-project">
+  <input name="bot-field">
+  <input name="shop"><input name="jobs"><input name="channels"><input name="quotes-per-week"><input name="minutes-per-quote">
+  <input name="who"><input name="slowdowns"><input name="pricing"><input name="pricing-tool"><input name="follow-up"><input name="win-rate">
+  <input name="job-value"><input name="approval"><input name="other-work"><textarea name="wish"></textarea><input name="best-time">
+  <input name="hours-per-week">
+</form>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const KEY = 'sauls-project-v1';
+  const isViper = a => a.shop !== 'Crisp Graphix';
+  const isCrisp = a => a.shop !== 'Viper Collision';
+
+  // type: one | many | number | text. `max` caps a many. `opts` may depend on earlier answers.
+  const Q = [
+    { id: 'shop', label: 'Shop', type: 'one', q: 'Which shop should we fix quoting for first?',
+      opts: () => ['Viper Collision', 'Crisp Graphix', 'Both, they hurt about the same'] },
+    { id: 'jobs', label: 'Jobs quoted most', type: 'many', two: true, q: 'What do you quote most often?', help: 'Pick all that fit.',
+      opts: a => [
+        ...(isViper(a) ? ['Insurance collision repair', 'Collision repair, customer pays', 'Dents and small repairs', 'Paint jobs', 'Lifts, wheels, lights or audio'] : []),
+        'Full vehicle wraps', 'Window tint', 'Paint protection film',
+        ...(isCrisp(a) ? ['Business lettering and fleet graphics', 'Signs, banners and large prints', 'Wall and interior graphics', 'Design work'] : []),
+        'Something else'] },
+    { id: 'channels', label: 'Requests come in by', type: 'many', two: true, q: 'How do people ask you for a price?', help: 'Pick all that fit.',
+      opts: a => ['Phone call', 'Text message', 'Walk in', 'Email', 'Website form', 'Instagram or Facebook', ...(isViper(a) ? ['Insurance company or tow'] : []), 'Referral from another business'] },
+    { id: 'quotes', label: 'Quotes a week', type: 'number', q: 'About how many quotes do you do in a normal week?', help: 'A good guess is fine.', min: 1, max: 60, step: 1, start: 10, unit: n => n === 1 ? 'quote a week' : 'quotes a week' },
+    { id: 'minutes', label: 'Time per quote', type: 'number', q: 'How long does one quote take you, start to finish?', help: 'Count the calls, looking at the job, working out the price and writing it up. Leave out time spent waiting on other people.', min: 5, max: 180, step: 5, start: 30, unit: () => 'minutes for one quote', show: n => n + ' minutes',
+      math: a => `At ${a.quotes} a week, that is about <strong>${hours(a)}</strong> every week on quotes.` },
+    { id: 'who', label: 'Who quotes', type: 'one', q: 'Who puts the quotes together?',
+      opts: () => ['Just me', 'Me and one other person', 'Someone else, and I check it', 'Whoever is free'] },
+    { id: 'slow', label: 'Slows it down', type: 'many', max: 3, q: 'What slows a quote down the most?', help: 'Pick up to 3.',
+      opts: a => ['Customer sends bad photos or none', 'Missing vehicle info, sizes or artwork', 'Too much back and forth', 'Looking up parts or material prices', 'Working out the labor hours', 'Typing it up and sending it', a.shop === 'Crisp Graphix' ? 'Waiting on a supplier' : 'Waiting on a supplier or insurance', 'I am the only one who knows the prices', 'I am on the floor and can\'t get to it'] },
+    { id: 'pricing', label: 'Prices come from', type: 'many', q: 'How do you come up with the price?', help: 'Pick all that fit.',
+      opts: () => ['From experience, in my head', 'A price list or spreadsheet', 'By the square foot or by the hour', 'Estimating software', 'I look at past jobs'],
+      extra: { id: 'tool', label: 'Do you use any software for quotes or invoices? Which one?', ph: 'Leave blank if none' } },
+    { id: 'follow', label: 'Follow up', type: 'one', q: 'After you send a quote and hear nothing back, what happens?',
+      opts: () => ['We always follow up', 'We follow up when we remember', 'We almost never follow up', 'We wait for them to call'] },
+    { id: 'win', label: 'Say yes', type: 'one', q: 'Out of every 10 quotes, how many turn into a job?',
+      opts: () => ['1 or 2', '3 or 4', '5 or 6', '7 or more', 'Not sure'] },
+    { id: 'value', label: 'Typical job', type: 'one', two: true, q: 'What is a typical job worth?', help: 'This tells me what one lost quote costs you.',
+      opts: () => ['Under $500', '$500 to $1,500', '$1,500 to $4,000', '$4,000 to $10,000', 'Over $10,000', 'I\'d rather not say'] },
+    { id: 'approve', label: 'You must check', type: 'many', q: 'Which quotes should never go out without you seeing them?', help: 'Pick all that fit. This sets the rules for anything I build.',
+      opts: a => ['All of them, I always look first', 'Anything over a certain price', ...(isViper(a) ? ['Insurance jobs'] : []), 'Custom or unusual jobs', 'Simple ones could go out on their own'] },
+    { id: 'other', label: 'Also on your plate', type: 'many', two: true, q: 'Last one. Besides quoting, what else eats your week?', help: 'Pick all that fit, or skip it.', optional: true,
+      opts: a => ['Answering the phone', 'Telling customers where their job is at', 'Booking and scheduling', 'Chasing payments', ...(isViper(a) ? ['Insurance paperwork'] : []), 'Ordering parts or material', 'Social media posts', 'Keeping the website up to date', 'Asking for reviews'],
+      extra: { id: 'wish', area: true, label: 'If quoting worked exactly how you want, what would happen?', ph: 'On your phone, tap the microphone on the keyboard and just talk.' },
+      extra2: { id: 'time', label: 'Best day and time to talk about it?', ph: 'For example, Friday after 12' } }
+  ];
+
+  const IDEAS = [
+    [/bad photos/, 'A link that asks for the right photos', 'You text it to the customer. It shows them which photos to take before you spend time on the quote.'],
+    [/Missing vehicle/, 'A short form that gets the details first', 'Vehicle, sizes and artwork come in together, so you are not chasing them.'],
+    [/back and forth/, 'One message that asks everything', 'The customer answers once and you get it all in one place.'],
+    [/parts or material/, 'Your prices in one place', 'Common parts and materials are saved, so nobody looks up the same thing twice.'],
+    [/labor hours/, 'Starting hours from your past jobs', 'You get a suggested number for a similar job and change it if it looks wrong.'],
+    [/Typing it up/, 'A draft from your voice', 'You say what the job needs. The quote gets written up for you to check.'],
+    [/Waiting on/, 'Reminders that do the chasing', 'They keep asking for the missing answer, so you don\'t have to remember.'],
+    [/only one who knows/, 'Your pricing rules written down', 'Someone else can start the quote your way. You still have the final say.'],
+    [/on the floor/, 'One list with drafts waiting', 'Requests get collected while you work, ready to check when you come off the floor.']
+  ];
+
+  let a = {}, i = 0;
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.a) { a = s.a; i = Math.min(Math.max(0, s.i | 0), Q.length); } } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ a, i })); } catch {} };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const hoursNum = x => Math.round(x.quotes * x.minutes / 30) / 2;
+  function hours(x) { const h = hoursNum(x); return h < 1 ? `${x.quotes * x.minutes} minutes` : `${h} ${h === 1 ? 'hour' : 'hours'}`; }
+
+  const text = q => {
+    const v = a[q.id], parts = [];
+    if (Array.isArray(v) ? v.length : v) parts.push(Array.isArray(v) ? v.join('; ') : q.show ? q.show(v) : String(v));
+    for (const e of [q.extra, q.extra2]) if (e && a[e.id]) parts.push(a[e.id]);
+    return parts.join('. ');
+  };
+
+  function ticket() {
+    const rows = Q.filter(q => text(q));
+    $('lines').innerHTML = rows.map(q => `<div><dt>${q.label}</dt><dd>${esc(text(q))}</dd></div>`).join('');
+    $('empty').hidden = rows.length > 0;
+  }
+
+  function show(which) {
+    for (const id of ['intro', 'quiz', 'result']) $(id).hidden = id !== which;
+    $('ticket').hidden = which !== 'quiz';
+    $('layout').classList.toggle('solo', which !== 'quiz');
+  }
+
+  const extraHTML = e => !e ? '' : `<div class="field"><label for="x-${e.id}">${esc(e.label)}</label>${e.area
+    ? `<textarea id="x-${e.id}" data-x="${e.id}" rows="4" maxlength="3000" placeholder="${esc(e.ph)}">${esc(a[e.id] || '')}</textarea>`
+    : `<input type="text" id="x-${e.id}" data-x="${e.id}" maxlength="200" placeholder="${esc(e.ph)}" value="${esc(a[e.id] || '')}">`}</div>`;
+
+  function render(focus = true) {
+    if (i >= Q.length) return summary();
+    const q = Q[i];
+    show('quiz');
+    let body;
+    if (q.type === 'number') {
+      if (a[q.id] == null) a[q.id] = q.start;
+      body = `<div class="dial"><output id="num" for="range">${a[q.id]}</output><p class="unit" id="unit">${q.unit(a[q.id])}</p>
+        <div class="dial-row"><button type="button" data-d="-1" aria-label="Less">&minus;</button><input type="range" id="range" min="${q.min}" max="${q.max}" step="${q.step}" value="${a[q.id]}" aria-label="${esc(q.q)}"><button type="button" data-d="1" aria-label="More">+</button></div>
+        ${q.math ? `<p class="math" id="math">${q.math(a)}</p>` : ''}</div>`;
+    } else {
+      const opts = q.opts(a), type = q.type === 'one' ? 'radio' : 'checkbox';
+      // Drop answers that no longer apply after the shop changed.
+      if (q.type === 'many') a[q.id] = (a[q.id] || []).filter(v => opts.includes(v));
+      body = `<div class="choices${q.two ? ' two' : ''}">${opts.map(o => `<label class="choice"><input type="${type}" name="${q.id}" value="${esc(o)}"${(q.type === 'one' ? a[q.id] === o : a[q.id].includes(o)) ? ' checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div>`;
+    }
+    $('step').innerHTML = `<fieldset class="step"><legend tabindex="-1">${esc(q.q)}</legend>${q.help ? `<p class="help">${esc(q.help)}</p>` : ''}${body}${extraHTML(q.extra)}${extraHTML(q.extra2)}</fieldset>`;
+    $('count').textContent = `Question ${i + 1} of ${Q.length}`;
+    $('bar').style.transform = `scaleX(${(i + 1) / Q.length})`;
+    $('next').textContent = i === Q.length - 1 ? 'See my answers' : 'Next';
+    $('err').textContent = '';
+    cap(q); ticket(); save();
+    if (focus) { scrollTo({ top: 0, behavior: 'instant' }); $('step').querySelector('legend').focus({ preventScroll: true }); }
+  }
+
+  function cap(q) {
+    if (!q.max || q.type !== 'many') return;
+    const full = a[q.id].length >= q.max;
+    for (const el of $('step').querySelectorAll('input[type=checkbox]')) el.disabled = full && !el.checked;
+  }
+
+  $('step').addEventListener('input', e => {
+    const q = Q[i], t = e.target;
+    if (t.dataset.x) a[t.dataset.x] = t.value.trim();
+    else if (t.id === 'range') {
+      a[q.id] = +t.value;
+      $('num').textContent = a[q.id]; $('unit').textContent = q.unit(a[q.id]);
+      if (q.math) $('math').innerHTML = q.math(a);
+    } else if (q.type === 'one') a[q.id] = t.value;
+    else { a[q.id] = [...$('step').querySelectorAll('input[type=checkbox]:checked')].map(x => x.value); cap(q); }
+    $('err').textContent = '';
+    ticket(); save();
+  });
+  $('step').addEventListener('click', e => {
+    const d = e.target.closest('[data-d]'); if (!d) return;
+    const r = $('range'); r.value = +r.value + d.dataset.d * r.step;
+    r.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  $('step').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('input[type=radio], input[type=checkbox]')) { e.preventDefault(); $('quiz').requestSubmit(); }
+  });
+
+  const missing = q => !q.optional && (Array.isArray(a[q.id]) ? !a[q.id].length : !a[q.id]);
+  $('quiz').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = Q[i];
+    if (missing(q)) { $('err').textContent = q.type === 'one' ? 'Pick one to keep going.' : 'Pick at least one to keep going.'; return; }
+    i++;
+    // Coming back from an edit: jump past questions already answered.
+    if (editing) { while (i < Q.length && !stale(Q[i])) i++; if (i >= Q.length) editing = false; }
+    save(); render();
+  });
+  let editing = false;
+  const stale = q => {
+    if (q.type === 'many' && Array.isArray(a[q.id])) { const o = q.opts(a); a[q.id] = a[q.id].filter(v => o.includes(v)); }
+    return missing(q);
+  };
+  $('back').addEventListener('click', () => { if (i === 0) { show('intro'); return; } i--; save(); render(); });
+  $('start').addEventListener('click', () => render());
+
+  function ideas() {
+    const out = IDEAS.filter(([re]) => (a.slow || []).some(s => re.test(s)));
+    if (a.follow && !/always/.test(a.follow)) out.push([0, 'A friendly follow up on every quote', 'A few days after a quote goes out, the customer gets a short check in.']);
+    return out;
+  }
+
+  function summary() {
+    // A shop change can leave gaps in later answers.
+    const gap = Q.findIndex(stale);
+    if (gap >= 0) { i = gap; return render(); }
+    show('result');
+    $('result').innerHTML = `<h1>Quoting takes you about ${hours(a)} a week.</h1>
+      <p class="soft">That is ${a.quotes} ${a.quotes === 1 ? 'quote' : 'quotes'} at about ${a.minutes} minutes each, from your own numbers. Check it over, then send it to me.</p>
+      <div class="figures"><div><b>${esc(Math.round(hoursNum(a) * 50))}</b><span>hours a year on quotes, counting 50 working weeks</span></div><div><b>${a.win === 'Not sure' ? '?' : esc(a.win)}</b><span>${a.win === 'Not sure' ? 'out of 10 turn into a job. Worth finding out.' : 'out of 10 turn into a job'}</span></div></div>
+      <h2>Ideas to talk through</h2><p class="soft">These come from what you said slows you down. We pick one to start with, together.</p>
+      <ul class="ideas">${ideas().map(x => `<li><strong>${esc(x[1])}</strong>${esc(x[2])}</li>`).join('')}</ul>
+      <h2>Your answers</h2><dl class="review">${Q.map((q, n) => `<div><dt>${q.label}</dt><dd>${esc(text(q)) || 'Skipped'}</dd><button type="button" data-edit="${n}" aria-label="Edit ${q.label}">Edit</button></div>`).join('')}</dl>
+      <p class="err" id="senderr" role="alert"></p>
+      <div class="actions sendbar"><button class="btn btn-primary" type="button" id="send">Send to Sam</button></div>`;
+    save(); scrollTo({ top: 0, behavior: 'instant' }); $('result').focus({ preventScroll: true });
+  }
+
+  $('result').addEventListener('click', async e => {
+    const ed = e.target.closest('[data-edit]');
+    if (ed) { editing = true; i = +ed.dataset.edit; return render(); }
+    if (e.target.id !== 'send') return;
+    const btn = e.target; btn.disabled = true; btn.textContent = 'Sending'; $('senderr').textContent = '';
+    const j = v => (v || []).join('; ');
+    const data = { 'form-name': 'sauls-project', 'bot-field': '', shop: a.shop, jobs: j(a.jobs), channels: j(a.channels), 'quotes-per-week': a.quotes, 'minutes-per-quote': a.minutes, who: a.who, slowdowns: j(a.slow), pricing: j(a.pricing), 'pricing-tool': a.tool || '', 'follow-up': a.follow, 'win-rate': a.win, 'job-value': a.value, approval: j(a.approve), 'other-work': j(a.other), wish: a.wish || '', 'best-time': a.time || '', 'hours-per-week': hoursNum(a) };
+    try {
+      const r = await fetch('/saulsproject/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
+      if (!r.ok) throw new Error(r.status);
+      try { localStorage.removeItem(KEY); } catch {}
+      $('result').innerHTML = `<h1>Got it, Saul. Thank you.</h1><p>I'll read through your answers and come back with one place to start.</p><p style="margin-top:16px">Think of something else? Call or text me at <a href="tel:+15167801385">(516) 780-1385</a>.</p>`;
+      scrollTo({ top: 0, behavior: 'instant' }); $('result').focus({ preventScroll: true });
+    } catch {
+      btn.disabled = false; btn.textContent = 'Try again';
+      $('senderr').innerHTML = 'That did not send. Your answers are still saved here. Try again, or text me at <a href="sms:+15167801385">(516) 780-1385</a>.';
+    }
+  });
+
+  $('start').hidden = false;
+  if (a.shop) { $('start').textContent = 'Pick up where you left off'; }
+})();
+</script>
+</body>
+</html>

@@ -10,3 +10,6 @@
 
 /playbook/archivo.woff2
   Cache-Control: public, max-age=31536000, immutable
+
+/saulsproject/*
+  X-Robots-Tag: noindex, nofollow, noarchive
