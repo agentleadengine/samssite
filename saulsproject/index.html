@@ -326,6 +326,7 @@ textarea { resize: vertical; }
     const ed = e.target.closest('[data-edit]');
     if (ed) { editing = true; i = +ed.dataset.edit; return render(); }
     if (e.target.id !== 'send') return;
+    const copy = "Saul's Project\n" + Q.filter(text).map(q => `${q.label}: ${text(q)}`).join('\n');
     const btn = e.target; btn.disabled = true; btn.textContent = 'Sending'; $('senderr').textContent = '';
     const j = v => (v || []).join('; ');
     const data = { 'form-name': 'sauls-project', 'bot-field': '', shop: a.shop, jobs: j(a.jobs), channels: j(a.channels), 'quotes-per-week': a.quotes, 'minutes-per-quote': a.minutes, who: a.who, slowdowns: j(a.slow), pricing: j(a.pricing), 'pricing-tool': a.tool || '', 'follow-up': a.follow, 'win-rate': a.win, 'job-value': a.value, approval: j(a.approve), 'other-work': j(a.other), wish: a.wish || '', 'best-time': a.time || '', 'hours-per-week': hoursNum(a) };
@@ -333,7 +334,7 @@ textarea { resize: vertical; }
       const r = await fetch('/saulsproject/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() });
       if (!r.ok) throw new Error(r.status);
       try { localStorage.removeItem(KEY); } catch {}
-      $('result').innerHTML = `<h1>Got it, Saul. Thank you.</h1><p>I'll read through your answers and come back with one place to start.</p><p style="margin-top:16px">Think of something else? Call or text me at <a href="tel:+15167801385">(516) 780-1385</a>.</p>`;
+      $('result').innerHTML = `<h1>Got it, Saul. Thank you.</h1><p>I'll read through your answers and come back with one place to start.</p><p style="margin-top:16px">To be safe, text me a copy too. It opens a message with your answers already filled in.</p><div class="actions"><a class="btn btn-primary" id="copy" href="sms:+15167801385?&body=${encodeURIComponent(copy)}">Text me a copy</a></div><p style="margin-top:32px">Think of something else? Call or text me at <a href="tel:+15167801385">(516) 780-1385</a>.</p>`;
       scrollTo({ top: 0, behavior: 'instant' }); $('result').focus({ preventScroll: true });
     } catch {
       btn.disabled = false; btn.textContent = 'Try again';
