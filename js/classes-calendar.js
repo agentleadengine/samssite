@@ -1,5 +1,6 @@
 /* Renders upcoming classes from js/classes-data.js into #classes-list.
-   Past classes hide themselves once their end time has passed. */
+   Past classes hide themselves once their end time has passed.
+   Also adds schema.org Event data so search engines can read the dates. */
 (function () {
   'use strict';
 
@@ -21,7 +22,8 @@
     details: 'Detalles e inscripción',
     detailsAria: 'Detalles e inscripción: ',
     ics: 'Agregar al calendario (.ics)',
-    icsAria: 'Agregar al calendario: '
+    icsAria: 'Agregar al calendario: ',
+    none: 'Pronto habrá nuevas fechas. Mira el calendario del centro'
   } : {
     months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
     weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -33,7 +35,8 @@
     details: 'Details and RSVP',
     detailsAria: 'Details and RSVP: ',
     ics: 'Add to calendar (.ics)',
-    icsAria: 'Add to calendar: '
+    icsAria: 'Add to calendar: ',
+    none: 'New dates are coming. See the center’s calendar'
   };
 
   function parts(iso) {
@@ -129,7 +132,14 @@
   });
 
   if (!upcoming.length) {
-    section.hidden = true;
+    // The menu links here, so keep the section and point to the center's calendar.
+    var lead = section.querySelector('.lead');
+    var note = el('p', 'lead');
+    var calendar = el('a', 'class-link', text.none);
+    calendar.href = 'https://byrncenter.org/events/';
+    note.appendChild(calendar);
+    if (lead) lead.replaceWith(note); else section.appendChild(note);
+    list.remove();
     return;
   }
 
@@ -183,4 +193,49 @@
     item.appendChild(body);
     list.appendChild(item);
   });
+
+  var schema = document.createElement('script');
+  schema.type = 'application/ld+json';
+  schema.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': upcoming.map(function (ev) {
+      var copy = (ev[lang] && ev[lang].title) ? ev[lang] : ev.en;
+      var address = /^(.*), ([^,]+), ([A-Z]{2}) (\d{5})$/.exec(ev.address) || [];
+      return {
+        '@type': 'EducationEvent',
+        name: copy.title,
+        description: copy.blurb,
+        startDate: ev.start,
+        endDate: ev.end,
+        url: ev.url,
+        image: 'https://samuelochoa.com/sam-real.jpg',
+        inLanguage: ['en', 'es'],
+        isAccessibleForFree: true,
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        location: {
+          '@type': 'Place',
+          name: ev.venue,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: address[1] || ev.address,
+            addressLocality: address[2],
+            addressRegion: address[3],
+            postalCode: address[4],
+            addressCountry: 'US'
+          }
+        },
+        offers: {
+          '@type': 'Offer',
+          price: 0,
+          priceCurrency: 'USD',
+          availability: 'https://schema.org/InStock',
+          url: ev.url
+        },
+        performer: { '@type': 'Person', name: 'Samuel Ochoa', url: 'https://samuelochoa.com/' },
+        organizer: { '@type': 'Organization', name: ev.venue, url: 'https://byrncenter.org/' }
+      };
+    })
+  });
+  document.head.appendChild(schema);
 })();

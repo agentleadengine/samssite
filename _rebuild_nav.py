@@ -5,7 +5,7 @@ Replaces whatever <nav class="topbar">...</nav> block currently exists and the
 nav-init <script> block that was previously injected.
 
 Nav layout (consulting-first, one consistent menu on every page):
-    Home   About   Expertise   Resources v   Contact
+    Home   About   Expertise   Classes   Resources v   Contact
 where Resources folds the whole knowledge base into one dropdown.
 """
 import re
@@ -33,7 +33,7 @@ def rel_prefix(html_path: Path) -> str:
 
 
 SPANISH = {
-    "Home": "Inicio", "About": "Sobre mí", "Expertise": "Experiencia",
+    "Home": "Inicio", "About": "Sobre mí", "Expertise": "Experiencia", "Classes": "Clases",
     "Resources": "Recursos", "Contact": "Contacto", "Toggle menu": "Menú",
     "Case studies": "Casos de estudio", "White papers": "Artículos técnicos",
     "Framework": "Marco de trabajo", "Playbooks": "Guías", "Writing": "Artículos",
@@ -54,6 +54,7 @@ def build_nav(R: str, spanish: bool = False) -> str:
         f'<a href="{home}" class="nav-link">{label("Home")}</a>',
         f'<a href="{R}about.html" class="nav-link">{label("About")}</a>',
         f'<a href="{R}expertise/index.html" class="nav-link">{label("Expertise")}</a>',
+        f'<a href="{"/es/" if spanish else "/"}#classes" class="nav-link">{label("Classes")}</a>',
         # Resources dropdown - knowledge base folded into one menu
         '<div class="nav-group nav-resources">',
         f'<a href="{R}framework/index.html" class="nav-link nav-has-submenu">{label("Resources")}</a>',

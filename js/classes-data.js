@@ -21,8 +21,8 @@ window.SAM_CLASSES = [
       blurb: "Turn messy notes into a clear message, set up a free AI tool safely, and catch AI mistakes before you send."
     },
     es: {
-      title: "Ahorre 5 horas a la semana con IA gratis",
-      blurb: "Convierta notas sueltas en un mensaje claro, configure una herramienta gratis de IA con seguridad y detecte errores de la IA antes de enviar."
+      title: "Ahorra 5 horas a la semana con IA gratis",
+      blurb: "Convierte notas sueltas en un mensaje claro, configura una herramienta gratis de IA con seguridad y detecta errores de la IA antes de enviar."
     }
   },
   {
@@ -36,8 +36,8 @@ window.SAM_CLASSES = [
       blurb: "Check spreadsheets, summarize messages, and draft replies around your schedule while keeping control of your privacy."
     },
     es: {
-      title: "Cómo Usar la IA con su Correo, Archivos y Calendario",
-      blurb: "Aprenda a revisar hojas de pedidos, resumir mensajes y redactar respuestas con herramientas gratuitas, manteniendo el control de su privacidad."
+      title: "Cómo Usar la IA con tu Correo, Archivos y Calendario",
+      blurb: "Aprende a revisar hojas de pedidos, resumir mensajes y redactar respuestas con herramientas gratuitas, manteniendo el control de tu privacidad."
     }
   },
   {
@@ -52,7 +52,7 @@ window.SAM_CLASSES = [
     },
     es: {
       title: "Cómo Automatizar una Tarea Diaria sin Programar",
-      blurb: "Convierta una lista de llamadas pendientes y recordatorios en un checklist claro y confiable para usted o su equipo."
+      blurb: "Convierte una lista de llamadas pendientes y recordatorios en un checklist claro y confiable para ti o tu equipo."
     }
   },
   {
@@ -67,7 +67,7 @@ window.SAM_CLASSES = [
     },
     es: {
       title: "IA para Presupuestos, Seguimiento y Reseñas de Clientes",
-      blurb: "Convierta notas rápidas o notas de voz en descripciones de trabajo, seguimientos y respuestas a reseñas, sin que la IA invente precios ni fechas."
+      blurb: "Convierte notas rápidas o notas de voz en descripciones de trabajo, seguimientos y respuestas a reseñas, sin que la IA invente precios ni fechas."
     }
   },
   {
@@ -81,8 +81,8 @@ window.SAM_CLASSES = [
       blurb: "Write clear house rules on a single page so your family, church office, or small team knows which tools are okay and what never gets pasted in."
     },
     es: {
-      title: "Cree su Guía de Seguridad y Uso de IA en Una Página",
-      blurb: "Ponga reglas claras en una sola hoja para que su familia, oficina o pequeño negocio sepa qué herramientas usar, qué datos nunca pegar y quién revisa antes de enviar."
+      title: "Crea tu Guía de Seguridad y Uso de IA en Una Página",
+      blurb: "Pon reglas claras en una sola hoja para que tu familia, oficina o pequeño negocio sepa qué herramientas usar, qué datos nunca pegar y quién revisa antes de enviar."
     }
   },
   {
@@ -97,7 +97,7 @@ window.SAM_CLASSES = [
     },
     es: {
       title: "Cómo Detectar Estafas con Voces de IA y Mensajes Falsos",
-      blurb: "Protéjase y proteja a su familia de llamadas falsas de emergencia con voces clonadas y mensajes fraudulentos de bancos o entregas."
+      blurb: "Protégete y protege a tu familia de llamadas falsas de emergencia con voces clonadas y mensajes fraudulentos de bancos o entregas."
     }
   }
 ];
