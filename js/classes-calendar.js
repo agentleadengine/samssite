@@ -39,6 +39,12 @@
     none: 'New dates are coming. See the center’s calendar'
   };
 
+  function sessionName(ev) {
+    if (!ev.session) return text.bilingual;
+    if (ev.session === 'es') return lang === 'es' ? 'Español' : 'Spanish';
+    return lang === 'es' ? 'Inglés' : 'English';
+  }
+
   function parts(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
     if (!m) return null;
@@ -112,9 +118,9 @@
       'DTSTAMP:' + icsDate(new Date().toISOString()),
       'DTSTART:' + icsDate(ev.start),
       'DTEND:' + icsDate(ev.end || ev.start),
-      'SUMMARY:' + icsEscape(copy.title),
+      'SUMMARY:' + icsEscape(copy.title + ' (' + sessionName(ev) + ')'),
       'LOCATION:' + icsEscape(ev.venue + ', ' + ev.address),
-      'DESCRIPTION:' + icsEscape(copy.blurb + ' ' + text.free + ', ' + text.bilingual + '. ' + ev.url),
+      'DESCRIPTION:' + icsEscape(copy.blurb + ' ' + text.free + ', ' + sessionName(ev) + '. ' + ev.url),
       'URL:' + ev.url,
       'END:VEVENT',
       'END:VCALENDAR'
@@ -160,7 +166,7 @@
 
     var body = el('div', 'class-body');
     body.appendChild(el('h3', 'class-title', copy.title));
-    body.appendChild(el('p', 'class-meta', [range, text.free, ev.venue + ', ' + ev.address].join(' · ')));
+    body.appendChild(el('p', 'class-meta', [sessionName(ev), range, text.free, ev.venue + ', ' + ev.address].join(' · ')));
     body.appendChild(el('p', 'class-blurb', copy.blurb));
 
     var actions = el('p', 'class-actions');
@@ -177,7 +183,7 @@
 
     var ics = el('a', 'class-ics', text.ics);
     ics.setAttribute('aria-label', text.icsAria + copy.title);
-    ics.setAttribute('download', ev.start.slice(0, 10) + '-class.ics');
+    ics.setAttribute('download', ev.start.slice(0, 10) + '-' + (ev.session || 'class') + '.ics');
     try {
       var blob = new Blob([buildIcs(ev, copy)], { type: 'text/calendar;charset=utf-8' });
       ics.href = URL.createObjectURL(blob);
@@ -203,13 +209,13 @@
       var address = /^(.*), ([^,]+), ([A-Z]{2}) (\d{5})$/.exec(ev.address) || [];
       return {
         '@type': 'EducationEvent',
-        name: copy.title,
+        name: copy.title + ' (' + sessionName(ev) + ')',
         description: copy.blurb,
         startDate: ev.start,
         endDate: ev.end,
         url: ev.url,
         image: 'https://samuelochoa.com/sam-real.jpg',
-        inLanguage: ['en', 'es'],
+        inLanguage: ev.session || ['en', 'es'],
         isAccessibleForFree: true,
         eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',

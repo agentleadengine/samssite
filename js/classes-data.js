@@ -101,3 +101,12 @@ window.SAM_CLASSES = [
     }
   }
 ];
+
+// The Center approved two separate 90-minute sessions on each winter date.
+window.SAM_CLASSES = window.SAM_CLASSES.flatMap(function (event) {
+  if (!['2027-01-10','2027-01-17','2027-01-24','2027-01-31','2027-02-07'].includes(event.start.slice(0,10)) ||
+      !event.url.startsWith('https://byrncenter.org/event/')) return [event];
+  const day=event.start.slice(0,10);
+  const common={...event,url:'https://community.byrncenter.org/event-registration'};
+  return [{...common,session:'en'},{...common,session:'es',start:day+'T16:00:00-05:00',end:day+'T17:30:00-05:00'}];
+});
