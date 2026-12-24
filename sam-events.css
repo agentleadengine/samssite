@@ -8,3 +8,20 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-family:News,Georgia,serif;font-weight:530;lett
 
 .jump{display:inline-block;font-size:16px;margin-top:12px;font-weight:600;text-decoration-thickness:1px}.intro h1{word-spacing:.03em}
 .registration-note{font-size:15px;border-left:3px solid #9a562f;padding-left:12px}.registration-note a{color:#172e43;font-weight:600}
+.watch{margin-left:20px}
+.lesson,.proof{border-top:1px solid #c9c8bb;padding:44px 0;scroll-margin-top:12px}
+.lesson,.voices{display:grid;grid-template-columns:1.32fr 1fr;gap:30px 7%}
+.lesson p,.proof>p{margin-top:12px;color:#364f62}
+.lesson video{display:block;width:100%;height:auto;margin-top:20px;background:#162f46}
+.try{padding:30px;background:#edece1;align-self:center}
+.try h3{margin:0}
+.try blockquote{font:500 23px/1.35 News,Georgia,serif;margin:18px 0;padding:0 0 0 18px;border-left:3px solid #945022}
+.voices{grid-template-columns:1fr 1fr;margin-top:26px}
+.voices figure,.voices blockquote{margin:0}
+.voices figure{border-top:2px solid #945022;padding:22px 0 5px}
+.voices blockquote p{font:420 22px/1.42 News,Georgia,serif;margin-bottom:14px}
+.voices strong{font-weight:600}
+.voices figcaption{font-size:15px;color:#455762}
+.voices figcaption b{color:#162f46}
+.proof summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:16px 0;margin-top:10px;font-weight:600}
+@media(max-width:800px){.lesson,.voices{grid-template-columns:1fr}.lesson,.proof{padding:30px 0}.lesson h2,.proof h2{font-size:31px}.try{padding:20px}.voices blockquote p{font-size:20px}.jump{font-size:14px}.watch{margin-left:0;display:block;width:fit-content}}
