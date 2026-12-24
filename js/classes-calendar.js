@@ -120,8 +120,8 @@
       'DTEND:' + icsDate(ev.end || ev.start),
       'SUMMARY:' + icsEscape(copy.title + ' (' + sessionName(ev) + ')'),
       'LOCATION:' + icsEscape(ev.venue + ', ' + ev.address),
-      'DESCRIPTION:' + icsEscape(copy.blurb + ' ' + text.free + ', ' + sessionName(ev) + '. ' + ev.url),
-      'URL:' + ev.url,
+      'DESCRIPTION:' + icsEscape(copy.blurb + ' ' + text.free + ', ' + sessionName(ev) + '. ' + (ev.registrationPending ? 'https://samuelochoa.com/es/newsletter' : ev.url)),
+      'URL:' + (ev.registrationPending ? 'https://samuelochoa.com/es/newsletter' : ev.url),
       'END:VEVENT',
       'END:VCALENDAR'
     ];
@@ -172,11 +172,16 @@
     var actions = el('p', 'class-actions');
 
     var details = el('a', 'class-link');
-    details.href = ev.url;
+    details.href = ev.registrationPending
+      ? 'mailto:sam@samuelochoa.com?subject=' + encodeURIComponent('Taller en español · ' + ev.start.slice(0,10))
+      : ev.url;
+    var detailsLabel = ev.registrationPending
+      ? (lang === 'es' ? 'Pregúntame por la inscripción en español' : 'Ask about Spanish registration')
+      : text.details;
     details.target = '_blank';
     details.rel = 'noopener';
-    details.setAttribute('aria-label', text.detailsAria + copy.title);
-    details.appendChild(document.createTextNode(text.details + ' '));
+    details.setAttribute('aria-label', detailsLabel + ': ' + copy.title);
+    details.appendChild(document.createTextNode(detailsLabel + ' '));
     var arrow = el('span', null, '→');
     arrow.setAttribute('aria-hidden', 'true');
     details.appendChild(arrow);
@@ -213,7 +218,7 @@
         description: copy.blurb,
         startDate: ev.start,
         endDate: ev.end,
-        url: ev.url,
+        url: ev.registrationPending ? 'https://samuelochoa.com/es/newsletter' : ev.url,
         image: 'https://samuelochoa.com/sam-real.jpg',
         inLanguage: ev.session || ['en', 'es'],
         isAccessibleForFree: true,

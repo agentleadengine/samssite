@@ -22,7 +22,7 @@
     const escape = s=>s.replace(/([,;\\])/g,'\\$1').replace(/\r?\n/g,'\\n');
     const content=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AI with Sam//Classes//EN','BEGIN:VEVENT',
       'UID:'+utc(ev.start)+'@samuelochoa.com','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(ev.start),'DTEND:'+utc(ev.end),
-      'SUMMARY:'+escape(title+' ('+(ev.session||'EN/ES').toUpperCase()+')'),'LOCATION:'+escape(ev.venue+', '+ev.address),'URL:'+ev.url,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+      'SUMMARY:'+escape(title+' ('+(ev.session||'EN/ES').toUpperCase()+')'),'LOCATION:'+escape(ev.venue+', '+ev.address),'URL:'+(ev.registrationPending?'https://samuelochoa.com/es/newsletter':ev.url),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
     link.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(content);
     link.download='AI-with-Sam-'+ev.start.slice(0,10)+'-'+(ev.session||'both')+'.ics';
     return link;
@@ -40,9 +40,21 @@
     }
     const act=node('div','','actions'),register=node('a',text('Register for free','Inscríbete gratis'),'cta');
     register.href=ev.url;
-    act.append(register);
+    const pending=events.find(item=>item.registrationPending);
+    if (pending) {
+      const note = node('p',text(
+        'The center’s form lists the English class only. For the Spanish class, email me before registering.',
+        'El formulario del centro solo muestra la clase en inglés. Para la clase en español, escríbeme antes de inscribirte.'
+      ),'registration-note');
+      const ask=node('a',text('Ask about the Spanish class','Pregúntame por la clase en español'));
+      ask.href='mailto:sam@samuelochoa.com?subject='+encodeURIComponent('Taller en español · '+pending.start.slice(0,10));
+      note.append(' ',ask);
+      register.textContent=text('Register for the English class','Inscríbete en la clase en inglés');
+      detail.append(times,note);
+    } else detail.append(times);
+    if (events.some(item=>!item.registrationPending)) act.append(register);
     for(const item of events) act.append(calendar(item,copy.title));
-    detail.append(times,act);
+    detail.append(act);
   }
   for(const events of groups.values()){
     const date=new Date(events[0].start),btn=node('button',format({month:'short'}).format(date));

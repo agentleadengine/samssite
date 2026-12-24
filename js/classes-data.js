@@ -108,5 +108,5 @@ window.SAM_CLASSES = window.SAM_CLASSES.flatMap(function (event) {
       !event.url.startsWith('https://byrncenter.org/event/')) return [event];
   const day=event.start.slice(0,10);
   const common={...event,url:'https://community.byrncenter.org/event-registration'};
-  return [{...common,session:'en'},{...common,session:'es',start:day+'T16:00:00-05:00',end:day+'T17:30:00-05:00'}];
+  return [{...common,session:'en'},{...common,session:'es',registrationPending:true,start:day+'T16:00:00-05:00',end:day+'T17:30:00-05:00'}];
 });
