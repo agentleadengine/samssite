@@ -6,11 +6,11 @@
 <title>Uniondale Local Business Directory | John J. Byrne Community Center</title>
 <meta name="description" content="Search local businesses in Uniondale and Nassau County in the Byrne Center Business Network directory. Free listings for local business owners.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1330">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-page="directory">
@@ -23,7 +23,7 @@
   <!-- 1. Page hero -->
   <section class="page-hero" aria-labelledby="ph-title">
     <div class="container">
-      <p class="eyebrow">Business Network</p>
+      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Business Network</span>
       <h1 id="ph-title">Search local businesses</h1>
       <p>Browse businesses based in Uniondale and across Nassau County, listed in the Byrne Center Business Network.</p>
       <div class="tags">
@@ -55,7 +55,7 @@
           <option value="Hicksville">Hicksville</option>
           <option value="Valley Stream">Valley Stream</option>
         </select>
-        <button class="btn btn-navy" type="submit">Search</button>
+        <button class="btn btn-dark" type="submit">Search</button>
       </form>
     </div>
   </section>
@@ -63,9 +63,9 @@
   <!-- 3. Results -->
   <section class="section" style="padding-top:var(--s-5)" aria-labelledby="results-title">
     <div class="container">
-      <div class="section-head-row">
-        <div class="section-head">
-          <p class="eyebrow">Directory</p>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Directory</p>
           <h2 id="results-title">Local listings</h2>
         </div>
         <p class="muted small" id="biz-count" aria-live="polite">5 businesses</p>
@@ -156,12 +156,12 @@
     </div>
   </section>
 
-  <!-- 4. For business owners -->
-  <section class="section band-navy" aria-labelledby="bcbn-title">
+  <!-- 4. For business owners: stone band with cobalt action -->
+  <section class="section band-warm" aria-labelledby="bcbn-title">
     <div class="container">
       <div class="split split-even" style="align-items:center">
         <div class="stack">
-          <p class="eyebrow">Business Network</p>
+          <p class="kicker">Business Network</p>
           <h2 id="bcbn-title">The Byrne Center Business Network is a free listing</h2>
           <p>List your business in the Uniondale Local Business Directory, reach neighbors and show support for the Center's work.</p>
           <p class="small">Already a member? Sign in to manage your listing.</p>
@@ -177,10 +177,12 @@
   <!-- 5. Single listing variant -->
   <section class="section" aria-labelledby="single-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Single listing variant</p>
-        <h2 id="single-title">Each listing gets its own page</h2>
-        <p>A single listing page uses this template with the business name and category in the hero, contact details, a map, and a link to report a change.</p>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Single listing variant</p>
+          <h2 id="single-title">Each listing gets its own page</h2>
+          <p>A single listing page uses this template with the business name and category in the hero, contact details, a map, and a link to report a change.</p>
+        </div>
       </div>
       <div class="split split-even">
         <div class="card">

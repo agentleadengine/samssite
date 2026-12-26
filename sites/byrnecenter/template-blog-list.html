@@ -6,11 +6,11 @@
 <title>News and Stories | John J. Byrne Community Center</title>
 <meta name="description" content="News, announcements and stories from the John J. Byrne Community Center in Uniondale, NY, plus the newsletter archive.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1330">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-page="news">
@@ -23,7 +23,7 @@
   <!-- 1. Page hero -->
   <section class="page-hero" aria-labelledby="ph-title">
     <div class="container">
-      <p class="eyebrow">News and stories</p>
+      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>News and stories</span>
       <h1 id="ph-title">News and Stories</h1>
       <p>Updates, announcements, and stories from the John J. Byrne Community Center in Uniondale, plus our newsletter archive.</p>
       <div class="tags">
@@ -81,7 +81,7 @@
           <a class="news-card" href="https://byrncenter.org/heroes-in-the-community-starlight-gala-2026/" data-tpl="template-blog-post.html">
             <span class="nc-media nc-placeholder"><span>Heroes in the Community<br><em>The Starlight Gala</em></span></span>
             <span class="nc-body">
-              <span class="nc-meta"><span class="tag tag-gold">Gala</span><span>September 1, 2026</span></span>
+              <span class="nc-meta"><span class="tag tag-amber">Gala</span><span>September 1, 2026</span></span>
               <h3>Heroes in the Community: celebrating the people who make a difference</h3>
               <p>Honoring the people who lead, serve, advocate, educate, protect and create opportunities for others.</p>
             </span>
@@ -101,7 +101,7 @@
           <a class="news-card" href="https://byrncenter.org/newsletter-archive/" data-tpl="template-blog-list.html">
             <span class="nc-media nc-placeholder"><span>Newsletter<br><em>Archive</em></span></span>
             <span class="nc-body">
-              <span class="nc-meta"><span class="tag tag-gold">Newsletter</span><span>Archive</span></span>
+              <span class="nc-meta"><span class="tag tag-amber">Newsletter</span><span>Archive</span></span>
               <h3>Catch up on past newsletters</h3>
               <p>Community Center Matters, Uniondale Matters and Karley's Corner, collected in the newsletter archive.</p>
             </span>
@@ -143,18 +143,74 @@
     </div>
   </section>
 
+  <!-- 4b. From YouTube: click-to-play facade cards -->
+  <section class="section band-warm" aria-labelledby="yt-title">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Video</p>
+          <h2 id="yt-title">From @byrncenter516 on YouTube</h2>
+          <p>Recent videos from the Center's YouTube channel.</p>
+        </div>
+        <a class="btn btn-outline" href="https://www.youtube.com/@byrncenter516" rel="noopener" target="_blank">Visit the channel <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="video-grid video-grid-4">
+        <button class="video-card" type="button" data-video="uOtRNZoIXv4" data-title="Build the Fields: John J. Byrne Community Center, Uniondale" aria-label="Play video: Build the Fields: John J. Byrne Community Center, Uniondale">
+          <span class="vc-media">
+            <img src="https://i.ytimg.com/vi/uOtRNZoIXv4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </span>
+          <span class="vc-body">
+            <span class="vc-title">Build the Fields: John J. Byrne Community Center, Uniondale</span>
+            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
+          </span>
+        </button>
+        <button class="video-card" type="button" data-video="Lpegh8j3e6w" data-title="Heroes in the Community 2026 | Starlight Gala" aria-label="Play video: Heroes in the Community 2026, Starlight Gala">
+          <span class="vc-media">
+            <img src="https://i.ytimg.com/vi/Lpegh8j3e6w/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </span>
+          <span class="vc-body">
+            <span class="vc-title">Heroes in the Community 2026 | Starlight Gala</span>
+            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
+          </span>
+        </button>
+        <button class="video-card" type="button" data-video="F-fLwCYRr6I" data-title="Breakfast With Santa" aria-label="Play video: Breakfast With Santa">
+          <span class="vc-media">
+            <img src="https://i.ytimg.com/vi/F-fLwCYRr6I/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </span>
+          <span class="vc-body">
+            <span class="vc-title">Breakfast With Santa</span>
+            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
+          </span>
+        </button>
+        <button class="video-card" type="button" data-video="v4SQuuXKxXQ" data-title="Uniondale Community Festival" aria-label="Play video: Uniondale Community Festival">
+          <span class="vc-media">
+            <img src="https://i.ytimg.com/vi/v4SQuuXKxXQ/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </span>
+          <span class="vc-body">
+            <span class="vc-title">Uniondale Community Festival</span>
+            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. Newsletter and archive -->
-  <section class="section band-warm" aria-labelledby="nl-title">
+  <section class="section" aria-labelledby="nl-title">
     <div class="container">
       <div class="split split-aside">
         <div class="newsletter">
-          <p class="eyebrow">Newsletter</p>
+          <p class="kicker">Newsletter</p>
           <h2 id="nl-title">Stay in the loop</h2>
           <p class="lede">Events, workshops and news from the Center, in your inbox. Subscribe to keep informed.</p>
           <form action="#" onsubmit="return false">
             <label class="sr-only" for="nl-email">Email address</label>
             <input class="input" id="nl-email" type="email" placeholder="Your email address" autocomplete="email">
-            <button class="btn btn-navy" type="submit">Subscribe</button>
+            <button class="btn btn-dark" type="submit">Subscribe</button>
           </form>
           <p class="form-note">Newsletter signup connects to the Center's mailing list at migration. <span class="confirm">[David to confirm: mailing list provider]</span></p>
         </div>
@@ -175,9 +231,9 @@
   <!-- 6. Follow us -->
   <section class="section-tight band-white" aria-labelledby="follow-title">
     <div class="container">
-      <div class="section-head-row">
-        <div class="section-head">
-          <p class="eyebrow">Follow us</p>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Follow us</p>
           <h2 id="follow-title">Connect on social media</h2>
           <p>Stay updated with our latest news and events by following the Center.</p>
         </div>

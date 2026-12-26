@@ -6,11 +6,11 @@
 <title>John J. Byrne Community Center | Uniondale, NY</title>
 <meta name="description" content="An intergenerational, multicultural, multi-service community center at 925 Jerusalem Avenue in Uniondale, NY. Programs, free workshops, events and ways to help since 1986.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1330">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-page="home">
@@ -20,264 +20,352 @@
 
 <main id="main">
 
-  <!-- 1. Hero -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-media"><img src="assets/img/shake-a-rake.jpg" alt="Volunteers raking leaves outside the Byrne Center building at 925 Jerusalem Avenue" width="1400" height="1050" fetchpriority="high"></div>
+  <!-- 1. Hero: split, light ground, bento photo collage + live badge (Mobbin refs 01 Notion, 02 Eventbrite) -->
+  <section class="hero2" aria-labelledby="hero-title">
     <div class="container">
-      <div class="hero-inner">
-        <p class="eyebrow">Uniondale, New York · Since 1986</p>
-        <h1 id="hero-title">A home for every generation in <em>Uniondale</em>.</h1>
-        <p>Join us to create a stronger, more connected community: after-school activities, skill building for adults, and active, engaging lifestyles for older adults, all at 925 Jerusalem Avenue.</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://byrncenter.org/events-calendar/" data-tpl="template-events.html">See upcoming events <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost-light" href="https://byrncenter.org/about/" data-tpl="template-about.html">About the Center</a>
+      <div class="hero2-grid">
+        <div class="hero2-copy">
+          <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Uniondale, New York · Since 1986</span>
+          <h1 id="hero-title">A home for every generation in <span class="hl">Uniondale</span></h1>
+          <p class="hero2-lede">After-school activities for kids, skill building for adults and active, engaging lifestyles for older adults. All at 925 Jerusalem Avenue.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#events">Explore events <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#programs">Programs</a>
+          </div>
+          <ul class="hero2-meta">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Next to Turtle Hook Middle School, rear parking</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><a href="tel:+15165548124">(516) 554-8124</a></li>
+          </ul>
         </div>
-        <div class="hero-meta">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Next to Turtle Hook Middle School, rear parking</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(516) 554-8124</span>
+
+        <div class="hero2-media">
+          <div class="hm-tile hm-main"><img src="assets/img/shake-a-rake.jpg" alt="Hofstra students raking leaves outside the Byrne Center building at 925 Jerusalem Avenue" width="1400" height="1050" fetchpriority="high"></div>
+          <div class="hm-tile hm-stat">
+            <small>Since 1986</small>
+            <div class="hm-stat-fig"><b>35K+</b><span>Residents of Uniondale and neighboring communities served</span></div>
+          </div>
+          <div class="hm-tile hm-photo2"><img src="assets/img/winter-wonderland.jpg" alt="Families and volunteers with Santa at the Winter Wonderland inclusive workshop" width="1400" height="702"></div>
+          <a class="live-badge" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html">
+            <span class="lb-date"><small>Jan</small><b>10</b></span>
+            <span class="lb-text"><span class="lb-live">Next up, free</span><strong>Free AI classes in English &amp; Spanish</strong><span>Sundays, 2:00 PM EN · 4:00 PM ES</span></span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Quick-action bar -->
-  <div class="quick-actions">
+  <!-- 2. Quick strip: pill links in a stone tray (Mobbin ref 01 Notion tab row) -->
+  <div class="quick-strip">
     <div class="container">
-      <nav class="qa-grid" aria-label="Quick actions">
-        <a class="qa-item" href="https://byrncenter.org/events-calendar/" data-tpl="template-events.html">
-          <span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span>
-          <span><strong>Events calendar</strong><span>Workshops and clubs</span></span>
-        </a>
-        <a class="qa-item" href="https://byrncenter.org/programs/" data-tpl="template-program.html">
-          <span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 6.5M18.5 14.5a6 6 0 0 1 3 6"/></svg></span>
-          <span><strong>Programs</strong><span>Youth, seniors, wellness</span></span>
-        </a>
-        <a class="qa-item" href="https://byrncenter.org/book-an-event/" data-tpl="template-contact.html">
-          <span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg></span>
-          <span><strong>Book a room</strong><span>Rooms, lot and ballfields</span></span>
-        </a>
-        <a class="qa-item" href="https://byrncenter.org/volunteer/" data-tpl="template-contact.html">
-          <span class="qa-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
-          <span><strong>Volunteer</strong><span>Mentor, help at events</span></span>
-        </a>
+      <nav class="qs-tray" aria-label="Quick links">
+        <span class="qs-label">I'm looking for</span>
+        <a class="qs-pill" href="https://byrncenter.org/events-calendar/" data-tpl="template-events.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Events calendar</a>
+        <a class="qs-pill" href="https://byrncenter.org/youth-and-children/" data-tpl="template-program.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>Youth programs</a>
+        <a class="qs-pill" href="https://byrncenter.org/book-an-event/" data-tpl="template-contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg>Book a room</a>
+        <a class="qs-pill" href="https://byrncenter.org/volunteer/" data-tpl="template-contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Volunteer</a>
+        <a class="qs-pill" href="https://byrncenter.org/become-a-member/" data-tpl="template-support.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 6.5M18.5 14.5a6 6 0 0 1 3 6"/></svg>Membership</a>
+        <a class="qs-pill" href="https://byrncenter.org/business-directory/" data-tpl="template-directory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg>Business directory</a>
       </nav>
     </div>
   </div>
 
-  <!-- 3. Upcoming events spotlight: Winter AI workshop series -->
-  <section class="section" aria-labelledby="ai-title">
+  <!-- 3. Upcoming events: filter pills + photo-first cards (Mobbin refs 03 Meetup, 04 Sweatpals) -->
+  <section class="section" id="events" aria-labelledby="events-title">
     <div class="container">
-      <div class="spotlight">
-        <div class="stack">
-          <p class="eyebrow">Winter series · English &amp; Spanish</p>
-          <h2 id="ai-title">Free hands-on AI and digital safety workshops</h2>
-          <p>Five Sundays, January 10 to February 7, 2027. Every session stands on its own, so come for one topic or join all five. Taught live by local instructor Sam Ochoa.</p>
-          <ul class="check-list" style="color:var(--on-navy)">
-            <li>Free for adults 18+, with zero sales pitch</li>
-            <li>English 2:00 to 3:30 PM, Spanish 4:00 to 5:30 PM</li>
-            <li>Safe sample files only: nobody connects a personal account in class</li>
-          </ul>
-          <div class="btn-row mt-5">
-            <a class="btn btn-primary" href="https://community.byrncenter.org/event-registration" rel="noopener">Reserve a free seat <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
+      <div class="sec-head">
+        <div>
+          <h2 id="events-title">Upcoming events <span class="count">6</span></h2>
+          <p>Free workshops, clubs and seminars at 925 Jerusalem Avenue this winter.</p>
         </div>
-        <div class="series" role="list">
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html">
-            <span class="si-date"><small>Jan</small><b>10</b></span>
-            <span><h3>Using AI With Your Email, Files, and Calendar</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/">
-            <span class="si-date"><small>Jan</small><b>17</b></span>
-            <span><h3>Automating One Routine Task Without Writing Code</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-24-customer-replies-estimates-reviews/">
-            <span class="si-date"><small>Jan</small><b>24</b></span>
-            <span><h3>AI for Customer Replies, Estimates, and Reviews</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-31-one-page-ai-safety-guide/">
-            <span class="si-date"><small>Jan</small><b>31</b></span>
-            <span><h3>Building Your One-Page AI Safety and Work Guide</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/">
-            <span class="si-date"><small>Feb</small><b>7</b></span>
-            <span><h3>Spotting AI Voice Scams, Fake Texts, and Phone Safety</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-        </div>
+        <a class="link-arrow" href="https://byrncenter.org/events-calendar/" data-tpl="template-events.html">Full calendar <span aria-hidden="true">→</span></a>
       </div>
-    </div>
-  </section>
 
-  <!-- 3b. More upcoming events -->
-  <section class="section-tight" aria-labelledby="events-title" style="padding-top:0">
-    <div class="container">
-      <div class="section-head-row">
-        <div class="section-head">
-          <p class="eyebrow">Also coming up</p>
-          <h2 id="events-title">On the calendar this winter</h2>
-        </div>
-        <a class="link-arrow" href="https://byrncenter.org/events-calendar/" data-tpl="template-events.html">Full events calendar <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="grid grid-3">
-        <a class="event-card" href="https://byrncenter.org/event/victory-readers-book-club/">
-          <span class="date-block"><span class="db-m">Jan</span><span class="db-d">2</span><span class="db-w">Sat</span></span>
-          <span>
-            <span class="tags"><span class="tag">Book club</span><span class="tag">Every Saturday</span></span>
-            <h3>Victory Readers Book Club</h3>
-            <span class="ev-meta">
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1:00 to 2:00 PM</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>Presented by Cornerstone Book Club</span>
-            </span>
+      <form class="ev-filter" role="group" aria-label="Filter events" data-filter-for="ev-list" id="event-filter" onsubmit="return false">
+        <button class="pill" type="button" data-value="all" aria-pressed="true">All events</button>
+        <button class="pill" type="button" data-value="ai" aria-pressed="false">AI workshops</button>
+        <button class="pill" type="button" data-value="book" aria-pressed="false">Book club</button>
+        <button class="pill" type="button" data-value="seminar" aria-pressed="false">Seminars</button>
+        <button class="pill" type="button" data-value="involved" aria-pressed="false">Get involved</button>
+      </form>
+
+      <div class="ev-grid" id="ev-list">
+        <a class="ev2" data-cat="ai" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html">
+          <span class="ev2-media">
+            <img src="assets/img/flyer-jan-10.jpg" alt="Flyer: Using AI With Your Email, Files, and Calendar, free hands-on workshop" width="900" height="1165" loading="lazy">
+            <span class="ev2-badges"><span class="badge badge-free">Free</span><span class="badge badge-lang">EN + ES</span></span>
+          </span>
+          <span class="ev2-body">
+            <span class="ev2-when">Sun, Jan 10 · 2:00 PM</span>
+            <h3>Using AI With Your Email, Files, and Calendar</h3>
+            <span class="ev2-where">Week 1 of 5 · Español 4:00 PM</span>
           </span>
         </a>
-        <a class="event-card" href="https://byrncenter.org/event/unclaimed-money-seminar-with-the-nys-comptrollers-office/">
-          <span class="date-block"><span class="db-m">Jan</span><span class="db-d">23</span><span class="db-w">Sat</span></span>
-          <span>
-            <span class="tags"><span class="tag tag-free">Free</span><span class="tag">Seminar</span></span>
+        <a class="ev2" data-cat="seminar" href="https://byrncenter.org/event/unclaimed-money-seminar-with-the-nys-comptrollers-office/">
+          <span class="ev2-media">
+            <img src="assets/img/flyer-unclaimed-money.jpg" alt="Flyer: Unclaimed Money seminar with the Office of the New York State Comptroller" width="900" height="1125" loading="lazy">
+            <span class="ev2-badges"><span class="badge badge-free">Free</span><span class="badge">Seminar</span></span>
+          </span>
+          <span class="ev2-body">
+            <span class="ev2-when">Sat, Jan 23 · 10:30 AM</span>
             <h3>Unclaimed Money Seminar with the NYS Comptroller's Office</h3>
-            <span class="ev-meta">
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10:30 to 11:30 AM</span>
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"/></svg>With Legislators Russell and Nicks</span>
-            </span>
+            <span class="ev2-where">With Legislators Russell and Nicks</span>
           </span>
         </a>
-        <a class="event-card" href="https://byrncenter.org/share-your-expertise-teach-at-the-byrne-center/">
-          <span class="date-block"><span class="db-m">Open</span><span class="db-d" aria-hidden="true">+</span><span class="db-w">Call</span></span>
-          <span>
-            <span class="tags"><span class="tag tag-gold">Get involved</span></span>
+        <a class="ev2" data-cat="book" href="https://byrncenter.org/event/victory-readers-book-club/">
+          <span class="ev2-media">
+            <span class="ev2-cover cover-amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>
+              <b>Victory Readers</b><small>Presented by Cornerstone Book Club</small>
+            </span>
+            <span class="ev2-badges"><span class="badge badge-dark">Every Saturday</span></span>
+          </span>
+          <span class="ev2-body">
+            <span class="ev2-when">Sat, Jan 2 · 1:00 PM</span>
+            <h3>Victory Readers Book Club</h3>
+            <span class="ev2-where">Also Jan 9, 16 and 23 · 1:00 to 2:00 PM</span>
+          </span>
+        </a>
+        <a class="ev2" data-cat="ai" href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/">
+          <span class="ev2-media">
+            <span class="ev2-cover cover-cobalt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg>
+              <b>Automate one routine task</b><small>Free AI workshop · Week 2 of 5</small>
+            </span>
+            <span class="ev2-badges"><span class="badge badge-free">Free</span><span class="badge badge-lang">EN + ES</span></span>
+          </span>
+          <span class="ev2-body">
+            <span class="ev2-when">Sun, Jan 17 · 2:00 PM</span>
+            <h3>Automating One Routine Task Without Writing Code</h3>
+            <span class="ev2-where">Español 4:00 PM · no code needed</span>
+          </span>
+        </a>
+        <a class="ev2" data-cat="ai" href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/">
+          <span class="ev2-media">
+            <span class="ev2-cover cover-ink">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              <b>Spot AI voice scams</b><small>Free AI workshop · Week 5 of 5</small>
+            </span>
+            <span class="ev2-badges"><span class="badge badge-free">Free</span><span class="badge badge-lang">EN + ES</span></span>
+          </span>
+          <span class="ev2-body">
+            <span class="ev2-when">Sun, Feb 7 · 2:00 PM</span>
+            <h3>Spotting AI Voice Scams, Fake Texts, and Phone Safety</h3>
+            <span class="ev2-where">Español 4:00 PM</span>
+          </span>
+        </a>
+        <a class="ev2" data-cat="involved" href="https://byrncenter.org/share-your-expertise-teach-at-the-byrne-center/">
+          <span class="ev2-media">
+            <span class="ev2-cover cover-stone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg>
+              <b>Teach at the Byrne Center</b><small>Rooms with smart TVs and workstations</small>
+            </span>
+            <span class="ev2-badges"><span class="badge">Open call</span></span>
+          </span>
+          <span class="ev2-body">
+            <span class="ev2-when">Open call · any time</span>
             <h3>Share Your Expertise: Teach at the Byrne Center</h3>
-            <span class="ev-meta">
-              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/></svg>Rooms with smart TVs and workstations</span>
-            </span>
+            <span class="ev2-where">Bring a class or workshop to Uniondale</span>
           </span>
         </a>
+      </div>
+      <p class="ev-empty" id="ev-list-empty">No events in this category right now. <a href="https://byrncenter.org/events-calendar/" data-tpl="template-events.html">See the full calendar</a>.</p>
+
+      <div class="series-rail">
+        <div>
+          <h3>Winter AI series: five free Sundays</h3>
+          <p>English 2:00 to 3:30 PM, Spanish 4:00 to 5:30 PM. Taught live by local instructor Sam Ochoa. Safe sample files only.</p>
+        </div>
+        <ul class="date-chips" aria-label="Workshop dates">
+          <li><a href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html" aria-label="January 10: Using AI With Your Email, Files, and Calendar"><small>Jan</small><b>10</b></a></li>
+          <li><a href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/" aria-label="January 17: Automating One Routine Task"><small>Jan</small><b>17</b></a></li>
+          <li><a href="https://byrncenter.org/event/free-ai-workshop-jan-24-customer-replies-estimates-reviews/" aria-label="January 24: AI for Customer Replies, Estimates, and Reviews"><small>Jan</small><b>24</b></a></li>
+          <li><a href="https://byrncenter.org/event/free-ai-workshop-jan-31-one-page-ai-safety-guide/" aria-label="January 31: Building Your One-Page AI Safety and Work Guide"><small>Jan</small><b>31</b></a></li>
+          <li><a href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/" aria-label="February 7: Spotting AI Voice Scams"><small>Feb</small><b>7</b></a></li>
+        </ul>
+        <a class="btn btn-primary" href="https://community.byrncenter.org/event-registration" rel="noopener">Reserve a free seat <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 4. Programs grid -->
-  <section class="section band-warm" aria-labelledby="programs-title">
+  <!-- 4. Programs and impact: asymmetric bento (Mobbin ref 05 Windsurf) -->
+  <section class="section band-warm" id="programs" aria-labelledby="programs-title">
     <div class="container">
-      <div class="section-head-row">
-        <div class="section-head">
-          <p class="eyebrow">How we serve</p>
+      <div class="sec-head">
+        <div>
           <h2 id="programs-title">Programs for every age and stage</h2>
           <p>An intergenerational, multicultural, multi-service center, working with skilled local providers to deliver safe, supportive experiences.</p>
         </div>
         <a class="link-arrow" href="https://byrncenter.org/programs/" data-tpl="template-program.html">All programs <span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid grid-3">
-        <a class="card card-link program-card" href="https://byrncenter.org/youth-and-children/" data-tpl="template-program.html">
-          <span class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
-          <span><h3>Youth and Children</h3><p>After-school homework help, sports and arts, summer camp, teen leadership development, and personal tutoring and mentoring.</p></span>
-          <span class="pc-foot">Explore youth programs <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card-link program-card" href="https://byrncenter.org/seniors-2/">
-          <span class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8a5 5 0 1 0-10 0c0 4 5 6 5 13 0-7 5-9 5-13z"/></svg></span>
-          <span><h3>Seniors</h3><p>Active, engaging lifestyles for older adults, from the Senior Reading Circle to wellness classes and community gatherings.</p></span>
-          <span class="pc-foot">Explore senior programs <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card-link program-card" href="https://byrncenter.org/health-and-wellness/">
-          <span class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg></span>
-          <span><h3>Health and Wellness</h3><p>Weekend Community Yoga, FIT Church Nassau County fitness classes, and health initiatives for a community that deserves care close to home.</p></span>
-          <span class="pc-foot">Explore wellness <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card-link program-card" href="https://byrncenter.org/sports-and-recreation/">
-          <span class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg></span>
-          <span><h3>Sports and Fitness</h3><p>Two ballfields at 925 Jerusalem Avenue where hundreds of Uniondale children play each week, with sports for all skill levels.</p></span>
-          <span class="pc-foot">Explore sports <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card-link program-card" href="https://byrncenter.org/learning-and-mentoring/">
-          <span class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span>
-          <span><h3>Learning and Mentoring</h3><p>Little Readers, Teen Book Club and Book Lovers Club, the Leadership Masterclass, and free workshops for adults.</p></span>
-          <span class="pc-foot">Explore learning <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="card card-link program-card" href="https://byrncenter.org/uniondale-community-council-youth-project-uccyp/">
-          <span class="pc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span>
-          <span><h3>UCCYP and Men Youth Group</h3><p>The Uniondale Community Council Youth Project and the Men Youth Group build confidence, leadership and lasting friendships.</p></span>
-          <span class="pc-foot">Explore youth leadership <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <!-- 5. Impact highlights -->
-  <section class="section band-navy" aria-labelledby="impact-title">
-    <div class="container">
-      <div class="split">
-        <div class="section-head" style="margin-bottom:0">
-          <p class="eyebrow">Our impact</p>
-          <h2 id="impact-title">Built by neighbors, sustained by community</h2>
-          <p>In 1986, Uniondale residents came together to create a safe, supportive space where families and youth could thrive. The Center carries the name of the Reverend John J. Byrne, honoring his years of dedication to Uniondale's young people.</p>
+      <div class="bento">
+        <a class="bt bt-cobalt bt-wide" href="https://byrncenter.org/youth-and-children/" data-tpl="template-program.html">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>
+          <h3>Youth and Children</h3>
+          <p>After-school homework help, sports and arts, summer camp, teen leadership development, and personal tutoring and mentoring.</p>
+          <span class="bt-foot">Explore youth programs <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="bt" href="https://byrncenter.org/seniors-2/">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8a5 5 0 1 0-10 0c0 4 5 6 5 13 0-7 5-9 5-13z"/></svg></span>
+          <h3>Seniors</h3>
+          <p>Active, engaging lifestyles for older adults, from the Senior Reading Circle to wellness classes.</p>
+          <span class="bt-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <div class="bt bt-ink">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/></svg></span>
+          <p>Founded by Uniondale residents to create a safe, supportive space where families and youth could thrive.</p>
+          <span class="bt-big">1986</span>
         </div>
-        <blockquote class="pull">We envision a future where diverse families unite to fulfill their aspirations.</blockquote>
-      </div>
-      <div class="stats mt-7">
-        <div class="stat"><b>35K+</b><span>Residents of Uniondale and neighboring communities served</span></div>
-        <div class="stat"><b>30+</b><span>Years of operation, since residents founded the Center in 1986</span></div>
-        <div class="stat"><b>1,000+</b><span>People served every year through programs and events</span></div>
-        <div class="stat"><b>2009</b><span>The year we began honoring local Heroes in the Community</span></div>
+        <a class="bt bt-amber" href="https://byrncenter.org/sports-and-recreation/">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6c3.5 3.5 3.5 9.3 0 12.8M18.4 5.6c-3.5 3.5-3.5 9.3 0 12.8"/></svg></span>
+          <h3>Sports and Fitness</h3>
+          <p>Two ballfields at 925 Jerusalem Avenue where hundreds of Uniondale children play each week.</p>
+          <span class="bt-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="bt" href="https://byrncenter.org/health-and-wellness/">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg></span>
+          <h3>Health and Wellness</h3>
+          <p>Weekend Community Yoga, FIT Church Nassau County fitness classes, and health initiatives close to home.</p>
+          <span class="bt-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="bt bt-stone bt-wide" href="https://byrncenter.org/learning-and-mentoring/">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/></svg></span>
+          <h3>Learning, Mentoring and AI Workshops</h3>
+          <p>Little Readers, Teen Book Club and Book Lovers Club, the monthly Leadership Masterclass, and free hands-on AI workshops for adults in English and Spanish.</p>
+          <span class="bt-foot">Explore learning <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="bt" href="https://byrncenter.org/diverse-history-library/">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg></span>
+          <h3>Diverse History Library</h3>
+          <p>A collection celebrating diverse histories, alongside the Center's Black History Month programs.</p>
+          <span class="bt-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <a class="bt" href="https://byrncenter.org/uniondale-community-council-youth-project-uccyp/">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></span>
+          <h3>UCCYP and Men Youth Group</h3>
+          <p>Youth projects that build confidence, leadership and lasting friendships.</p>
+          <span class="bt-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <div class="bt bt-wide">
+          <p class="bt-quote">"We envision a future where diverse families unite to fulfill their aspirations."</p>
+          <p>The Center carries the name of the Reverend John J. Byrne, honoring his years of dedication to Uniondale's young people.</p>
+        </div>
+        <a class="bt bt-stone bt-wide" href="https://byrncenter.org/advocacy/">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></span>
+          <h3>Advocacy and Policy</h3>
+          <p>Speaking up for Uniondale residents on the issues that shape their community.</p>
+          <span class="bt-foot">Explore <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+        <div class="bt bt-wide bt-ink">
+          <span class="bt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 6.5M18.5 14.5a6 6 0 0 1 3 6"/></svg></span>
+          <p>People served every year through programs and events, and honoring local Heroes in the Community since 2009.</p>
+          <span class="bt-big">1,000+</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. Community news -->
+  <!-- 5. Community news: one large story + stacked list -->
   <section class="section" aria-labelledby="news-title">
     <div class="container">
-      <div class="section-head-row">
-        <div class="section-head">
-          <p class="eyebrow">News and stories</p>
+      <div class="sec-head">
+        <div>
           <h2 id="news-title">From the Center</h2>
         </div>
         <a class="link-arrow" href="https://byrncenter.org/blog/" data-tpl="template-blog-list.html">All news <span aria-hidden="true">→</span></a>
       </div>
-      <div class="grid grid-3">
-        <a class="news-card" href="https://byrncenter.org/uniondale-herald-a-winter-wonderland-inclusive-workshop-at-the-john-j-byrne-community-center/">
-          <span class="nc-media"><img src="assets/img/winter-wonderland.jpg" alt="Siblings Helping Siblings and Helping Hands Psychotherapy representatives with Santa at Winter Wonderland" width="1400" height="702" loading="lazy"></span>
-          <span class="nc-body">
-            <span class="nc-meta"><span class="tag">In the news</span><span>December 22, 2026</span></span>
-            <h3>Uniondale Herald: a "Winter Wonderland" inclusive workshop at the Center</h3>
-            <p>Siblings Helping Siblings and Helping Hands Psychotherapy joined Santa Claus for an inclusive holiday workshop.</p>
-          </span>
+      <div class="news2">
+        <a class="news2-feature" href="https://byrncenter.org/uniondale-herald-a-winter-wonderland-inclusive-workshop-at-the-john-j-byrne-community-center/">
+          <span class="n2-media"><img src="assets/img/winter-wonderland.jpg" alt="Siblings Helping Siblings and Helping Hands Psychotherapy representatives with Santa at Winter Wonderland" width="1400" height="702" loading="lazy"></span>
+          <span class="n2-meta"><span class="tag tag-blue">In the news</span><span>December 22, 2026</span></span>
+          <h3>Uniondale Herald: a "Winter Wonderland" inclusive workshop at the Center</h3>
+          <p>Siblings Helping Siblings and Helping Hands Psychotherapy joined Santa Claus for an inclusive holiday workshop.</p>
         </a>
-        <a class="news-card" href="https://byrncenter.org/shake-a-rake-hofstra-students-gave-our-grounds-a-saturday/" data-tpl="template-blog-post.html">
-          <span class="nc-media"><img src="assets/img/shake-a-rake.jpg" alt="Hofstra students clearing leaves on the Byrne Center grounds" width="1400" height="1050" loading="lazy"></span>
-          <span class="nc-body">
-            <span class="nc-meta"><span class="tag">Community</span><span>November 29, 2026</span></span>
-            <h3>Shake-A-Rake: Hofstra students gave our grounds a Saturday</h3>
-            <p>Students cleared leaves across all three properties at 925, 800 and 806 Jerusalem Avenue before winter.</p>
-          </span>
-        </a>
-        <a class="news-card" href="https://byrncenter.org/heroes-in-the-community-starlight-gala-2026/">
-          <span class="nc-media nc-placeholder"><span>Heroes in the Community<br><em>The Starlight Gala</em></span></span>
-          <span class="nc-body">
-            <span class="nc-meta"><span class="tag tag-gold">Gala</span><span>September 1, 2026</span></span>
-            <h3>Heroes in the Community: celebrating the people who make a difference</h3>
-            <p>Honoring the people who lead, serve, advocate, educate, protect and create opportunities for others.</p>
-          </span>
-        </a>
+        <div class="news2-list">
+          <a class="news2-item" href="https://byrncenter.org/shake-a-rake-hofstra-students-gave-our-grounds-a-saturday/" data-tpl="template-blog-post.html">
+            <span>
+              <span class="n2-meta"><span class="tag">Community</span><span>November 29, 2026</span></span>
+              <h3>Shake-A-Rake: Hofstra students gave our grounds a Saturday</h3>
+            </span>
+            <span class="n2-thumb"><img src="assets/img/shake-a-rake.jpg" alt="" width="1400" height="1050" loading="lazy"></span>
+          </a>
+          <a class="news2-item" href="https://byrncenter.org/heroes-in-the-community-starlight-gala-2026/">
+            <span>
+              <span class="n2-meta"><span class="tag tag-amber">Gala</span><span>September 1, 2026</span></span>
+              <h3>Heroes in the Community: celebrating the people who make a difference</h3>
+            </span>
+            <span class="n2-thumb n2-type" aria-hidden="true">Starlight Gala</span>
+          </a>
+          <a class="news2-item" href="https://byrncenter.org/event/unclaimed-money-seminar-with-the-nys-comptrollers-office/">
+            <span>
+              <span class="n2-meta"><span class="tag">Seminar</span><span>January 23, 2027</span></span>
+              <h3>New York State may be holding money in your name: free seminar</h3>
+            </span>
+            <span class="n2-thumb"><img src="assets/img/flyer-unclaimed-money.jpg" alt="" width="900" height="1125" loading="lazy" style="object-position: top"></span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Support / gala CTA -->
+  <!-- 5b. YouTube showcase: click-to-play facade cards -->
+  <section class="section band-warm" aria-labelledby="video-title">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h2 id="video-title">See the Center in action</h2>
+          <p>Watch recent videos from the Center's YouTube channel: the Build the Fields campaign, the Starlight Gala and an overview of 925 Jerusalem Avenue.</p>
+        </div>
+        <a class="btn btn-outline" href="https://www.youtube.com/@byrncenter516" rel="noopener" target="_blank">More on YouTube <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="video-grid">
+        <button class="video-card" type="button" data-video="uOtRNZoIXv4" data-title="Build the Fields: John J. Byrne Community Center, Uniondale" aria-label="Play video: Build the Fields: John J. Byrne Community Center, Uniondale">
+          <span class="vc-media">
+            <img src="https://i.ytimg.com/vi/uOtRNZoIXv4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </span>
+          <span class="vc-body">
+            <span class="vc-title">Build the Fields: John J. Byrne Community Center, Uniondale</span>
+            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube · @byrncenter516</span>
+          </span>
+        </button>
+        <button class="video-card" type="button" data-video="Lpegh8j3e6w" data-title="Heroes in the Community 2026 | Starlight Gala" aria-label="Play video: Heroes in the Community 2026, Starlight Gala">
+          <span class="vc-media">
+            <img src="https://i.ytimg.com/vi/Lpegh8j3e6w/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </span>
+          <span class="vc-body">
+            <span class="vc-title">Heroes in the Community 2026 | Starlight Gala</span>
+            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube · @byrncenter516</span>
+          </span>
+        </button>
+        <button class="video-card" type="button" data-video="SjW1-gzsXwU" data-title="John J. Byrne Community Center" aria-label="Play video: John J. Byrne Community Center overview">
+          <span class="vc-media">
+            <img src="https://i.ytimg.com/vi/SjW1-gzsXwU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </span>
+          <span class="vc-body">
+            <span class="vc-title">John J. Byrne Community Center</span>
+            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube · @byrncenter516</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Support / gala banner: bright cobalt panel -->
   <section class="section" style="padding-top:0" aria-labelledby="support-title">
     <div class="container">
-      <div class="gala-band">
+      <div class="support2">
         <div class="stack">
-          <p class="eyebrow">Support our mission</p>
           <h2 id="support-title">Every gift keeps programs free for Uniondale families</h2>
-          <p>As a nonprofit, the Center relies on donors to maintain its facilities and programs. Gifts fund youth programs, affordable wellness and education, scholarships, and the campaign to turn our ballfields into regulation turf. Donations are tax deductible to the extent allowed by law.</p>
+          <p>As a nonprofit, the Center relies on donors to maintain its facilities and programs: youth programs, affordable wellness and education, scholarships, and the campaign to turn our ballfields into regulation turf. Donations are tax deductible to the extent allowed by law.</p>
           <div class="btn-row mt-5">
-            <a class="btn btn-primary" href="https://byrncenter.org/donate/" data-tpl="template-support.html">Make a donation <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-light" href="https://byrncenter.org/donate/" data-tpl="template-support.html">Make a donation <span class="arrow" aria-hidden="true">→</span></a>
           </div>
           <p class="small">Next Heroes in the Community Gala: <span class="confirm">[David to confirm 2027 date]</span></p>
         </div>
-        <div class="gala-ways">
+        <div class="ways">
           <a href="https://byrncenter.org/gala/sponsorship/" data-tpl="template-support.html"><span>Sponsor the Gala<small>Eight levels, $500 to $25,000</small></span><span class="arrow" aria-hidden="true">→</span></a>
           <a href="https://byrncenter.org/become-a-member/" data-tpl="template-support.html"><span>Become a member<small>Individual, family, senior, organization</small></span><span class="arrow" aria-hidden="true">→</span></a>
           <a href="https://byrncenter.org/build-the-fields/" data-tpl="template-support.html"><span>Build the Fields<small>Phase one is fully bid and ready to build</small></span><span class="arrow" aria-hidden="true">→</span></a>
@@ -287,25 +375,25 @@
     </div>
   </section>
 
-  <!-- 8. Visit -->
-  <section class="section band-white" aria-labelledby="visit-title">
+  <!-- 7. Visit -->
+  <section class="section" style="padding-top:0" aria-labelledby="visit-title">
     <div class="container">
-      <div class="split split-even" style="align-items:center">
-        <div class="stack">
-          <p class="eyebrow">Visit us</p>
+      <div class="visit2">
+        <div class="visit2-card">
+          <span class="chip">Visit us</span>
           <h2 id="visit-title">925 Jerusalem Avenue, Uniondale</h2>
-          <p class="lede">Next to Turtle Hook Middle School, across the street from Grace Cathedral. Parking is in the rear. Satellite locations at 800 and 806 Jerusalem Avenue.</p>
+          <p>Next to Turtle Hook Middle School, across the street from Grace Cathedral. Parking is in the rear. Satellite locations at 800 and 806 Jerusalem Avenue.</p>
           <table class="hours" aria-label="Office hours">
             <tr><td>Monday to Friday</td><td>11:00 AM to 1:30 PM</td></tr>
             <tr><td>Saturday</td><td>10:00 AM to 1:00 PM</td></tr>
             <tr><td>Sunday</td><td>Closed</td></tr>
           </table>
-          <div class="btn-row mt-5">
+          <div class="btn-row">
             <a class="btn btn-outline" href="https://byrncenter.org/contact-us/" data-tpl="template-contact.html">Contact the Center</a>
-            <a class="link-arrow" href="https://byrncenter.org/book-an-event/" data-tpl="template-contact.html">Book a room for your event <span aria-hidden="true">→</span></a>
+            <a class="link-arrow" href="https://byrncenter.org/book-an-event/" data-tpl="template-contact.html">Book a room <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="map-frame"><img src="assets/img/map-925.jpg" alt="Map showing the Byrne Center at 925 Jerusalem Avenue, Uniondale" width="874" height="715" loading="lazy"></div>
+        <div class="visit2-map"><img src="assets/img/map-925.jpg" alt="Map showing the Byrne Center at 925 Jerusalem Avenue, Uniondale" width="874" height="715" loading="lazy"></div>
       </div>
     </div>
   </section>

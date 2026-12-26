@@ -6,11 +6,11 @@
 <title>Template Approval Hub | John J. Byrne Community Center Redesign</title>
 <meta name="description" content="David Greaves' approval hub for the John J. Byrne Community Center redesign: 10 page templates mapped to all 604 indexed byrncenter.org URLs.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1330">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body data-page="hub">
@@ -23,7 +23,7 @@
   <!-- 1. Page hero -->
   <section class="page-hero" aria-labelledby="ph-title">
     <div class="container">
-      <p class="eyebrow">Design review · December 2026</p>
+      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Design review · December 2026</span>
       <h1 id="ph-title">Template Approval Hub</h1>
       <p>Approving these 10 templates approves the layout for all 604 indexed URLs on byrncenter.org. Every page is built from the same design system as the homepage, so one decision carries the whole site.</p>
       <div class="tags">
@@ -49,10 +49,12 @@
   <!-- 3. Template cards -->
   <section class="section band-warm hub-grid" id="templates" aria-labelledby="templates-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">The 10 templates</p>
-        <h2 id="templates-title">Preview each template</h2>
-        <p>Each card opens the built page. The dark Design review bar at the top of every page also switches between templates.</p>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">The 10 templates</p>
+          <h2 id="templates-title">Preview each template</h2>
+          <p>Each card opens the built page. The floating Design review pill at the bottom of every page also switches between templates.</p>
+        </div>
       </div>
       <div class="grid grid-3">
         <div class="card hub-card">
@@ -206,10 +208,12 @@
   <!-- 4. Mapping table -->
   <section class="section" id="mapping" aria-labelledby="mapping-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Coverage</p>
-        <h2 id="mapping-title">Templates mapped to content types</h2>
-        <p>Counts come from the live sitemap at byrncenter.org/sitemap_index.xml, read December 26, 2026. The full row-by-row map is below and also available as a CSV.</p>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Coverage</p>
+          <h2 id="mapping-title">Templates mapped to content types</h2>
+          <p>Counts come from the live sitemap at byrncenter.org/sitemap_index.xml, read December 26, 2026. The full row-by-row map is below and also available as a CSV.</p>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="map-table">
@@ -300,10 +304,12 @@
   <!-- 4b. Full 604 URL index -->
   <section class="section-tight band-white" id="urls" aria-labelledby="urls-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">URL index</p>
-        <h2 id="urls-title">Every indexed URL and its template</h2>
-        <p>Search by keyword or filter by template. Each URL opens the live page on byrncenter.org in a new tab.</p>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">URL index</p>
+          <h2 id="urls-title">Every indexed URL and its template</h2>
+          <p>Search by keyword or filter by template. Each URL opens the live page on byrncenter.org in a new tab.</p>
+        </div>
       </div>
       <div class="hub-tools">
         <label class="sr-only" for="url-q">Search URLs</label>
@@ -944,45 +950,50 @@
   <!-- 5. Design system preview -->
   <section class="section" id="design" aria-labelledby="design-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Design system</p>
-        <h2 id="design-title">Colors, type and components at a glance</h2>
-        <p>The Center's own navy and gold, refined, with warm paper backgrounds. All text pairs meet WCAG AA contrast, most meet AAA.</p>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Design system · V2 Modern</p>
+          <h2 id="design-title">Colors, type and components at a glance</h2>
+          <p>A bright light-mode canvas with cobalt actions and amber highlights, built from five Mobbin references. All text pairs meet WCAG AA contrast, most meet AAA.</p>
+        </div>
       </div>
       <div class="swatches">
-        <div class="swatch"><i style="background:#0a1330"></i><div><b>Navy 900</b><code>#0a1330</code></div></div>
-        <div class="swatch"><i style="background:#16244f"></i><div><b>Navy 800</b><code>#16244f</code></div></div>
-        <div class="swatch"><i style="background:#22346b"></i><div><b>Navy 700</b><code>#22346b</code></div></div>
-        <div class="swatch"><i style="background:#d4af37"></i><div><b>Gold 500</b><code>#d4af37</code></div></div>
-        <div class="swatch"><i style="background:#e8c87a"></i><div><b>Gold 300</b><code>#e8c87a</code></div></div>
-        <div class="swatch"><i style="background:#faf7f0"></i><div><b>Paper</b><code>#faf7f0</code></div></div>
-        <div class="swatch"><i style="background:#f3ecda"></i><div><b>Paper 2</b><code>#f3ecda</code></div></div>
-        <div class="swatch"><i style="background:#1a2035"></i><div><b>Ink</b><code>#1a2035</code></div></div>
+        <div class="swatch"><i style="background:#ffffff"></i><div><b>Canvas</b><code>#ffffff</code></div></div>
+        <div class="swatch"><i style="background:#f7f7f5"></i><div><b>Stone 50</b><code>#f7f7f5</code></div></div>
+        <div class="swatch"><i style="background:#0f172a"></i><div><b>Ink 900</b><code>#0f172a</code></div></div>
+        <div class="swatch"><i style="background:#1d4ed8"></i><div><b>Cobalt 700</b><code>#1d4ed8</code></div></div>
+        <div class="swatch"><i style="background:#fbbf24"></i><div><b>Amber 400</b><code>#fbbf24</code></div></div>
+        <div class="swatch"><i style="background:#fef3c7"></i><div><b>Amber 100</b><code>#fef3c7</code></div></div>
+        <div class="swatch"><i style="background:#eff6ff"></i><div><b>Cobalt 50</b><code>#eff6ff</code></div></div>
+        <div class="swatch"><i style="background:#4b5563"></i><div><b>Text 2</b><code>#4b5563</code></div></div>
       </div>
       <div class="type-specimen mt-7">
         <div class="card">
-          <p class="eyebrow">Newsreader · Headings</p>
-          <p class="specimen-serif">A home for every generation in Uniondale.</p>
-          <p class="small muted mt-4">Editorial serif for headlines, weights 400 to 600, italic for one emphasized word on navy.</p>
+          <p class="kicker">Plus Jakarta Sans · Display</p>
+          <p class="specimen-serif">A home for every generation in Uniondale</p>
+          <p class="small muted mt-4">Tight neo-grotesk headlines, weights 700 to 800, tracking -0.035em, one cobalt highlight word.</p>
         </div>
         <div class="card">
-          <p class="eyebrow">Public Sans · Body and UI</p>
-          <p class="specimen-sans">Join us to create a stronger, more connected community at 925 Jerusalem Avenue. Clear, civic sans for body copy, buttons, labels and navigation.</p>
-          <p class="small muted mt-4">Body line height 1.6, article prose 1.75 with a maximum of 68 characters per line.</p>
+          <p class="kicker">Inter · Body and UI</p>
+          <p class="specimen-sans">Join us to create a stronger, more connected community at 925 Jerusalem Avenue. Clear sans for body copy, buttons, labels and navigation.</p>
+          <p class="small muted mt-4">Body line height 1.6, secondary text in #4b5563, ledes 18 to 20px.</p>
         </div>
       </div>
       <div class="card mt-6">
-        <p class="eyebrow">Buttons and tags</p>
+        <p class="kicker">Buttons, tags and badges</p>
         <div class="sample-row mt-4">
           <a class="btn btn-primary" href="index.html">Primary action <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-outline" href="template-events.html">Outline action</a>
+          <a class="btn btn-dark" href="template-support.html">Donate</a>
         </div>
         <div class="tags mt-4">
           <span class="tag">Category</span>
           <span class="tag tag-free">Free</span>
-          <span class="tag tag-gold">Gala</span>
+          <span class="tag tag-amber">Gala</span>
+          <span class="badge badge-dark">Every Saturday</span>
+          <span class="badge badge-lang">EN + ES</span>
         </div>
-        <p class="form-note mt-4"><span class="confirm">[David to confirm]</span> marks a fact still needed from the live site. One gold primary button per screen height; other actions use outline, ghost on navy, or a text link with a gold underline.</p>
+        <p class="form-note mt-4"><span class="confirm">[David to confirm]</span> marks a fact still needed from the live site. One cobalt primary button per screen height; other actions use outline, dark, white on cobalt, or a text link with an underline.</p>
       </div>
     </div>
   </section>
@@ -991,13 +1002,15 @@
   <section class="section-tight band-warm" id="approve" aria-labelledby="approve-title">
     <div class="container">
       <div class="split split-even">
-        <div class="section-head" style="margin-bottom:0">
-          <p class="eyebrow">How to approve</p>
-          <h2 id="approve-title">Four steps to sign off</h2>
-          <p>Nothing on the live site changes until you approve.</p>
+        <div class="sec-head" style="margin-bottom:0">
+          <div>
+            <p class="kicker">How to approve</p>
+            <h2 id="approve-title">Four steps to sign off</h2>
+            <p>Nothing on the live site changes until you approve.</p>
+          </div>
         </div>
         <ol class="steps">
-          <li><span>Preview the 10 templates from the cards above, or use the Design review bar on any page.</span></li>
+          <li><span>Preview the 10 templates from the cards above, or use the Design review pill on any page.</span></li>
           <li><span>Note any change by template number, for example "03: add a Kids filter".</span></li>
           <li><span>Reply "approved" for the design direction, or send your numbered list of changes.</span></li>
           <li><span>After approval, the 604 URLs migrate with redirects so no existing link or search ranking breaks, and every <span class="confirm">[David to confirm]</span> item is filled in.</span></li>

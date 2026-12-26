@@ -59,43 +59,67 @@
     return '<a href="' + s[0] + '" aria-label="' + s[1] + '" rel="noopener">' + s[2] + "</a>";
   }).join("");
 
-  /* ---------- Design Review Bar ---------- */
+  var CHEV = '<svg class="rd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+  var ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+  var ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
+  var BRAND = '<img src="assets/img/logo-mark.png" alt="" width="50" height="30">' +
+    '<span class="brand-text"><span class="brand-name">Byrne Center</span><span class="brand-sub">Uniondale, NY · Since 1986</span></span>';
+
+  /* ---------- Design Review dock: floating bottom pill ----------
+     Prev / next arrows step through the templates; the middle button opens a
+     menu of all of them. Hiding it is remembered; a small pill brings it back. */
   function reviewBar() {
     var slot = document.getElementById("review-bar");
     if (!slot) return;
     var KEY = "byrne-review-bar-hidden";
-    var restore = document.createElement("button");
-    restore.className = "rb-restore";
-    restore.type = "button";
-    restore.textContent = "Show design review bar";
+    var list = TEMPLATES.filter(function (t) { return built(t.file) || t.live; });
+    var idx = list.findIndex(function (t) { return t.file === current; });
+    var cur = idx === -1 ? null : list[idx];
+    var target = function (t) { return built(t.file) ? t.file : t.live; };
+    var prev = list[(idx - 1 + list.length) % list.length];
+    var next = list[(idx + 1) % list.length];
 
-    var links = TEMPLATES.map(function (t) {
+    var links = list.map(function (t) {
       var isCur = t.file === current;
-      var target = built(t.file) ? t.file : (t.live || null);
-      if (!target) return "";
       var title = built(t.file) ? "" : ' title="Template pending: opens the current live page"';
-      return '<a href="' + target + '"' + (isCur ? ' aria-current="page"' : "") + title + '><span class="rb-num">' + t.n + "</span>" + t.label + (built(t.file) ? "" : " (live)") + "</a>";
+      return '<a href="' + target(t) + '"' + (isCur ? ' aria-current="page"' : "") + title + '><span class="rd-num">' + t.n + "</span>" + t.label + (built(t.file) ? "" : " (live)") + "</a>";
     }).join("");
 
     slot.outerHTML =
-      '<aside class="review-bar" aria-label="Design review" id="review-bar">' +
-      '<div class="container">' +
-      '<span class="rb-label"><span class="rb-dot" aria-hidden="true"></span>Design review</span>' +
-      '<nav class="rb-nav" aria-label="Templates">' + links + "</nav>" +
-      '<button class="rb-close" type="button" aria-label="Hide design review bar">' + ICON.close + "</button>" +
-      "</div></aside>";
+      '<aside class="review-dock" aria-label="Design review" id="review-bar">' +
+      '<a class="rd-step" href="' + target(prev) + '" aria-label="Previous template: ' + prev.label + '">' + ARROW_L + "</a>" +
+      '<button class="rd-toggle" type="button" aria-expanded="false" aria-controls="rd-menu">' +
+      '<span class="rd-dot" aria-hidden="true"></span><span class="rd-label">Design review</span>' +
+      '<span class="rd-current">' + (cur ? cur.n + " " + cur.label : "Templates") + "</span>" + CHEV + "</button>" +
+      '<a class="rd-step" href="' + target(next) + '" aria-label="Next template: ' + next.label + '">' + ARROW_R + "</a>" +
+      '<button class="rd-close" type="button" aria-label="Hide design review bar">' + ICON.close + "</button>" +
+      '<nav class="rd-menu" id="rd-menu" aria-label="Templates" hidden><span class="rd-head">Byrne Center redesign: 10 templates + hub</span>' + links + "</nav>" +
+      "</aside>";
 
-    var bar = document.getElementById("review-bar");
-    function hide() { bar.hidden = true; document.body.appendChild(restore); try { localStorage.setItem(KEY, "1"); } catch (e) {} }
-    function show() { bar.hidden = false; restore.remove(); try { localStorage.removeItem(KEY); } catch (e) {} }
-    bar.querySelector(".rb-close").addEventListener("click", hide);
+    var dock = document.getElementById("review-bar");
+    var toggle = dock.querySelector(".rd-toggle");
+    var menu = dock.querySelector(".rd-menu");
+    var restore = document.createElement("button");
+    restore.className = "rb-restore";
+    restore.type = "button";
+    restore.textContent = "Design review";
+    restore.setAttribute("aria-label", "Show design review bar");
+
+    function setMenu(open) { menu.hidden = !open; toggle.setAttribute("aria-expanded", open ? "true" : "false"); }
+    toggle.addEventListener("click", function () { setMenu(menu.hidden); });
+    document.addEventListener("click", function (e) { if (!dock.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { setMenu(false); toggle.focus(); } });
+
+    function hide() { setMenu(false); dock.hidden = true; document.body.appendChild(restore); try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+    function show() { dock.hidden = false; restore.remove(); try { localStorage.removeItem(KEY); } catch (e) {} }
+    dock.querySelector(".rd-close").addEventListener("click", hide);
     restore.addEventListener("click", show);
     var hidden = false;
     try { hidden = localStorage.getItem(KEY) === "1"; } catch (e) {}
     if (hidden) hide();
   }
 
-  /* ---------- Header ---------- */
+  /* ---------- Header: white, sticky, one dark Donate pill ---------- */
   function header() {
     var slot = document.getElementById("site-header");
     if (!slot) return;
@@ -105,22 +129,22 @@
     var donate = href("template-support.html", "https://byrncenter.org/donate/");
 
     slot.outerHTML =
-      '<div class="utility"><div class="container">' +
-      '<div class="utility-left"><a href="tel:+15165548124">(516) 554-8124</a><a href="mailto:info@byrncenter.org">info@byrncenter.org</a><span class="u-addr">925 Jerusalem Avenue, Uniondale, NY 11553</span></div>' +
-      '<div class="utility-right"><div class="social">' + socialHTML + "</div></div>" +
-      "</div></div>" +
       '<header class="site-header" id="top">' +
       '<div class="container">' +
-      '<a class="brand" href="index.html" aria-label="John J. Byrne Community Center, home">' +
-      '<img src="assets/img/logo-white.png" alt="" width="58" height="58">' +
-      '<span class="brand-text"><span class="brand-name">John J. Byrne Community Center</span><span class="brand-sub">Uniondale, NY · Est. 1986</span></span></a>' +
+      '<a class="brand" href="index.html" aria-label="John J. Byrne Community Center, home">' + BRAND + "</a>" +
       '<nav class="main-nav" aria-label="Main"><ul>' + navItems + "</ul></nav>" +
-      '<div class="header-actions"><a class="btn btn-primary btn-donate" href="' + donate + '">Donate</a>' +
+      '<div class="header-actions"><a class="h-phone" href="tel:+15165548124">(516) 554-8124</a>' +
+      '<a class="btn btn-dark btn-donate" href="' + donate + '">Donate</a>' +
       '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">' + ICON.menu + "</button></div>" +
       "</div>" +
-      '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile"><div class="container"><ul>' + navItems + "</ul>" +
-      '<a class="btn btn-primary btn-block" href="' + donate + '">Donate</a></div></nav>' +
+      '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile"><div class="container"><ul>' + navItems +
+      '<li><a href="tel:+15165548124">Call (516) 554-8124</a></li></ul></div></nav>' +
       "</header>";
+
+    var hdr = document.querySelector(".site-header");
+    var onScroll = function () { hdr.classList.toggle("is-scrolled", window.scrollY > 8); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 
     var btn = document.querySelector(".menu-toggle");
     var mnav = document.getElementById("mobile-nav");
@@ -128,14 +152,14 @@
       var open = mnav.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      btn.innerHTML = open ? ICON.close.replace('width="16" height="16"', 'width="22" height="22"') : ICON.menu;
+      btn.innerHTML = open ? ICON.close.replace('width="16" height="16"', 'width="20" height="20"') : ICON.menu;
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && mnav.classList.contains("open")) { btn.click(); btn.focus(); }
     });
   }
 
-  /* ---------- Footer ---------- */
+  /* ---------- Footer: stone, newsletter row, link columns ---------- */
   function footer() {
     var slot = document.getElementById("site-footer");
     if (!slot) return;
@@ -147,8 +171,10 @@
     var year = new Date().getFullYear();
     slot.outerHTML =
       '<footer class="site-footer"><div class="container">' +
+      '<div class="footer-cta"><h2>Stay close to the Center</h2>' +
+      '<form action="#" onsubmit="return false"><label for="ft-email">Events, workshops and news, in your inbox</label><input id="ft-email" type="email" placeholder="Your email address" autocomplete="email"><button class="btn btn-dark" type="submit">Subscribe</button></form></div>' +
       '<div class="footer-top">' +
-      '<div class="footer-brand"><img src="assets/img/logo-white.png" alt="John J. Byrne Community Center logo" width="92" height="92">' +
+      '<div class="footer-brand"><a class="brand" href="index.html" aria-label="John J. Byrne Community Center, home">' + BRAND + "</a>" +
       "<p>We believe in a future where families of all ages, religions, races, and nationalities come together to achieve their aspirations.</p>" +
       '<div class="social">' + socialHTML + "</div></div>" +
       '<div class="footer-cols">' +
@@ -162,8 +188,6 @@
       '<a href="mailto:info@byrncenter.org">info@byrncenter.org</a>' +
       "</address></div>" +
       "</div>" +
-      '<div class="footer-news"><div><h3>Stay in the loop</h3><p>Events, workshops and news from the Center, in your inbox.</p></div>' +
-      '<form action="#" onsubmit="return false"><label class="sr-only" for="ft-email">Email address</label><input id="ft-email" type="email" placeholder="Your email address" autocomplete="email"><button class="btn btn-ghost-light" type="submit">Subscribe</button></form></div>' +
       '<div class="footer-bottom"><span>© ' + year + " John J. Byrne Community Center, operated by Uniondale Neighborhood Center, Inc.</span>" +
       '<ul><li><a href="https://byrncenter.org/privacy-policy/">Privacy Policy</a></li><li><a href="https://byrncenter.org/refund-policy/">Refund Policy</a></li></ul></div>' +
       "</div></footer>";
@@ -178,7 +202,7 @@
 
   /* ---------- Events page: category and language filter pills ---------- */
   function eventsFilter() {
-    var cards = Array.prototype.slice.call(document.querySelectorAll("#event-list .event-card"));
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#event-list .ev2"));
     if (!cards.length) return;
     var state = { cat: "all", lang: "all" };
     var pills = document.querySelectorAll(".filter-sticky .pill[data-filter]");
@@ -196,7 +220,7 @@
         if (ok) shown++;
       });
       groups.forEach(function (g) {
-        g.hidden = !g.querySelector(".event-card:not([hidden])");
+        g.hidden = !g.querySelector(".ev2:not([hidden])");
       });
       if (empty) empty.classList.toggle("show", shown === 0);
       if (count) count.textContent = shown + (shown === 1 ? " event" : " events");
@@ -347,6 +371,48 @@
     run();
   }
 
+  /* ---------- V2 generic pill filter: [data-filter-for="<grid id>"] ---------- */
+  function pillFilter() {
+    document.querySelectorAll("[data-filter-for]").forEach(function (bar) {
+      var grid = document.getElementById(bar.getAttribute("data-filter-for"));
+      if (!grid) return;
+      var pills = bar.querySelectorAll("[data-value]");
+      var items = grid.querySelectorAll("[data-cat]");
+      var empty = document.getElementById(bar.getAttribute("data-filter-for") + "-empty");
+      pills.forEach(function (p) {
+        p.addEventListener("click", function () {
+          var v = p.getAttribute("data-value"), shown = 0;
+          pills.forEach(function (b) { b.setAttribute("aria-pressed", b === p ? "true" : "false"); });
+          items.forEach(function (it) {
+            var ok = v === "all" || (" " + it.getAttribute("data-cat") + " ").indexOf(" " + v + " ") !== -1;
+            it.hidden = !ok;
+            if (ok) shown++;
+          });
+          if (empty) empty.classList.toggle("show", shown === 0);
+        });
+      });
+    });
+  }
+
+
+  /* ---------- V2 video facade: swap in a youtube-nocookie iframe on click ---------- */
+  function youtubeFacade() {
+    document.querySelectorAll("[data-video]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        var id = el.getAttribute("data-video");
+        var media = el.querySelector(".vc-media");
+        if (!id || !media) return;
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+        iframe.title = el.getAttribute("data-title") || "YouTube video";
+        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+        iframe.setAttribute("allowfullscreen", "");
+        media.innerHTML = "";
+        media.appendChild(iframe);
+      }, { once: true });
+    });
+  }
+
   reviewBar();
   header();
   footer();
@@ -358,4 +424,6 @@
   giveToggles();
   copyLink();
   hubUrlSearch();
+  pillFilter();
+  youtubeFacade();
 })();
