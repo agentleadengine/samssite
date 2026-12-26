@@ -1,0 +1,361 @@
+/* John J. Byrne Community Center: shared chrome for the redesign kit.
+   Injects the Design Review Bar, site header (with mobile menu) and footer.
+   Pages provide: <body data-page="home">, <div id="review-bar"></div>,
+   <div id="site-header"></div>, <div id="site-footer"></div>.
+   Links carry data-tpl (template file) and href (live byrncenter.org fallback).
+   When a template is built, add its file to BUILT and every link switches to it. */
+(function () {
+  "use strict";
+
+  // Templates that exist in this kit. Add a file here once it is built.
+  var BUILT = ["index.html", "template-program.html", "template-events.html", "template-event-detail.html", "template-about.html", "template-blog-list.html", "template-blog-post.html", "template-support.html", "template-directory.html", "template-contact.html", "templates.html"];
+
+  var TEMPLATES = [
+    { n: "01", file: "index.html", label: "Homepage", live: "https://byrncenter.org/" },
+    { n: "02", file: "template-program.html", label: "Program", live: "https://byrncenter.org/youth-and-children/" },
+    { n: "03", file: "template-events.html", label: "Events", live: "https://byrncenter.org/events-calendar/" },
+    { n: "04", file: "template-event-detail.html", label: "Event + RSVP", live: "https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" },
+    { n: "05", file: "template-about.html", label: "About", live: "https://byrncenter.org/about/" },
+    { n: "06", file: "template-blog-list.html", label: "News list", live: "https://byrncenter.org/blog/" },
+    { n: "07", file: "template-blog-post.html", label: "Article", live: "https://byrncenter.org/shake-a-rake-hofstra-students-gave-our-grounds-a-saturday/" },
+    { n: "08", file: "template-support.html", label: "Support", live: "https://byrncenter.org/donate/" },
+    { n: "09", file: "template-directory.html", label: "Directory", live: "https://byrncenter.org/business-directory/" },
+    { n: "10", file: "template-contact.html", label: "Contact", live: "https://byrncenter.org/contact-us/" },
+    { n: "Hub", file: "templates.html", label: "Approval Hub", live: null }
+  ];
+
+  var NAV = [
+    { page: "about", label: "About", tpl: "template-about.html", live: "https://byrncenter.org/about/" },
+    { page: "program", label: "Programs", tpl: "template-program.html", live: "https://byrncenter.org/programs/" },
+    { page: "events", label: "Events", tpl: "template-events.html", live: "https://byrncenter.org/events-calendar/" },
+    { page: "news", label: "News", tpl: "template-blog-list.html", live: "https://byrncenter.org/blog/" },
+    { page: "support", label: "Support", tpl: "template-support.html", live: "https://byrncenter.org/gala/" },
+    { page: "directory", label: "Directory", tpl: "template-directory.html", live: "https://byrncenter.org/business-directory/" },
+    { page: "contact", label: "Contact", tpl: "template-contact.html", live: "https://byrncenter.org/contact-us/" }
+  ];
+
+  var built = function (f) { return BUILT.indexOf(f) !== -1; };
+  var href = function (tpl, live) { return built(tpl) ? tpl : (live || "#"); };
+  var current = (location.pathname.split("/").pop() || "index.html");
+  var page = document.body.getAttribute("data-page") || "";
+
+  var ICON = {
+    fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>',
+    ig: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7c-.1-1.6-.4-3-1.6-4.2S17.6 1.2 16 1.1C14.4 1 9.6 1 8 1.1 6.4 1.2 5 1.5 3.8 2.7S2.2 5.4 2.1 7C2 8.6 2 15.4 2.1 17c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-8.4 0-10zm-2.1 12.3a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.9s-.1-4.6.4-5.9A3.3 3.3 0 0 1 6.1 3.6C7.4 3.1 10.5 3.2 12 3.2s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.6-.4 5.9z"/></svg>',
+    yt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 11.2h-6.6l-5.2-6.8-6 6.8H1.3l7.7-8.8L.9 2.5h6.8l4.7 6.2 5.4-6.2zm-1.2 17.4h1.8L6.6 4.4H4.6l12 15.5z"/></svg>',
+    li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5z"/></svg>',
+    menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    close: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  var SOCIAL = [
+    ["https://facebook.com/byrncenter", "Facebook", ICON.fb],
+    ["https://instagram.com/byrncenter", "Instagram", ICON.ig],
+    ["https://youtube.com/@byrncenter516", "YouTube", ICON.yt],
+    ["https://x.com/byrncenter", "X", ICON.x],
+    ["https://linkedin.com/company/byrncenter", "LinkedIn", ICON.li]
+  ];
+  var socialHTML = SOCIAL.map(function (s) {
+    return '<a href="' + s[0] + '" aria-label="' + s[1] + '" rel="noopener">' + s[2] + "</a>";
+  }).join("");
+
+  /* ---------- Design Review Bar ---------- */
+  function reviewBar() {
+    var slot = document.getElementById("review-bar");
+    if (!slot) return;
+    var KEY = "byrne-review-bar-hidden";
+    var restore = document.createElement("button");
+    restore.className = "rb-restore";
+    restore.type = "button";
+    restore.textContent = "Show design review bar";
+
+    var links = TEMPLATES.map(function (t) {
+      var isCur = t.file === current;
+      var target = built(t.file) ? t.file : (t.live || null);
+      if (!target) return "";
+      var title = built(t.file) ? "" : ' title="Template pending: opens the current live page"';
+      return '<a href="' + target + '"' + (isCur ? ' aria-current="page"' : "") + title + '><span class="rb-num">' + t.n + "</span>" + t.label + (built(t.file) ? "" : " (live)") + "</a>";
+    }).join("");
+
+    slot.outerHTML =
+      '<aside class="review-bar" aria-label="Design review" id="review-bar">' +
+      '<div class="container">' +
+      '<span class="rb-label"><span class="rb-dot" aria-hidden="true"></span>Design review</span>' +
+      '<nav class="rb-nav" aria-label="Templates">' + links + "</nav>" +
+      '<button class="rb-close" type="button" aria-label="Hide design review bar">' + ICON.close + "</button>" +
+      "</div></aside>";
+
+    var bar = document.getElementById("review-bar");
+    function hide() { bar.hidden = true; document.body.appendChild(restore); try { localStorage.setItem(KEY, "1"); } catch (e) {} }
+    function show() { bar.hidden = false; restore.remove(); try { localStorage.removeItem(KEY); } catch (e) {} }
+    bar.querySelector(".rb-close").addEventListener("click", hide);
+    restore.addEventListener("click", show);
+    var hidden = false;
+    try { hidden = localStorage.getItem(KEY) === "1"; } catch (e) {}
+    if (hidden) hide();
+  }
+
+  /* ---------- Header ---------- */
+  function header() {
+    var slot = document.getElementById("site-header");
+    if (!slot) return;
+    var navItems = NAV.map(function (n) {
+      return '<li><a href="' + href(n.tpl, n.live) + '"' + (n.page === page ? ' aria-current="page"' : "") + ">" + n.label + "</a></li>";
+    }).join("");
+    var donate = href("template-support.html", "https://byrncenter.org/donate/");
+
+    slot.outerHTML =
+      '<div class="utility"><div class="container">' +
+      '<div class="utility-left"><a href="tel:+15165548124">(516) 554-8124</a><a href="mailto:info@byrncenter.org">info@byrncenter.org</a><span class="u-addr">925 Jerusalem Avenue, Uniondale, NY 11553</span></div>' +
+      '<div class="utility-right"><div class="social">' + socialHTML + "</div></div>" +
+      "</div></div>" +
+      '<header class="site-header" id="top">' +
+      '<div class="container">' +
+      '<a class="brand" href="index.html" aria-label="John J. Byrne Community Center, home">' +
+      '<img src="assets/img/logo-white.png" alt="" width="58" height="58">' +
+      '<span class="brand-text"><span class="brand-name">John J. Byrne Community Center</span><span class="brand-sub">Uniondale, NY · Est. 1986</span></span></a>' +
+      '<nav class="main-nav" aria-label="Main"><ul>' + navItems + "</ul></nav>" +
+      '<div class="header-actions"><a class="btn btn-primary btn-donate" href="' + donate + '">Donate</a>' +
+      '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">' + ICON.menu + "</button></div>" +
+      "</div>" +
+      '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile"><div class="container"><ul>' + navItems + "</ul>" +
+      '<a class="btn btn-primary btn-block" href="' + donate + '">Donate</a></div></nav>' +
+      "</header>";
+
+    var btn = document.querySelector(".menu-toggle");
+    var mnav = document.getElementById("mobile-nav");
+    btn.addEventListener("click", function () {
+      var open = mnav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      btn.innerHTML = open ? ICON.close.replace('width="16" height="16"', 'width="22" height="22"') : ICON.menu;
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mnav.classList.contains("open")) { btn.click(); btn.focus(); }
+    });
+  }
+
+  /* ---------- Footer ---------- */
+  function footer() {
+    var slot = document.getElementById("site-footer");
+    if (!slot) return;
+    var col = function (title, items) {
+      return '<div class="footer-col"><h3>' + title + "</h3><ul>" + items.map(function (i) {
+        return '<li><a href="' + href(i[1], i[2]) + '">' + i[0] + "</a></li>";
+      }).join("") + "</ul></div>";
+    };
+    var year = new Date().getFullYear();
+    slot.outerHTML =
+      '<footer class="site-footer"><div class="container">' +
+      '<div class="footer-top">' +
+      '<div class="footer-brand"><img src="assets/img/logo-white.png" alt="John J. Byrne Community Center logo" width="92" height="92">' +
+      "<p>We believe in a future where families of all ages, religions, races, and nationalities come together to achieve their aspirations.</p>" +
+      '<div class="social">' + socialHTML + "</div></div>" +
+      '<div class="footer-cols">' +
+      col("Visit", [["About the Center", "template-about.html", "https://byrncenter.org/about/"], ["Programs", "template-program.html", "https://byrncenter.org/programs/"], ["Events calendar", "template-events.html", "https://byrncenter.org/events-calendar/"], ["News and blog", "template-blog-list.html", "https://byrncenter.org/blog/"], ["Business directory", "template-directory.html", "https://byrncenter.org/business-directory/"]]) +
+      col("Get involved", [["Make a donation", "template-support.html", "https://byrncenter.org/donate/"], ["Gala tickets", "template-support.html", "https://byrncenter.org/gala/tickets/"], ["Become a member", "template-support.html", "https://byrncenter.org/become-a-member/"], ["Volunteer", "template-contact.html", "https://byrncenter.org/volunteer/"], ["Book an event", "template-contact.html", "https://byrncenter.org/book-an-event/"]]) +
+      "</div>" +
+      '<div class="footer-col"><h3>Contact</h3><address class="footer-contact">' +
+      "<span>925 Jerusalem Avenue<br>Uniondale, NY 11553</span>" +
+      "<span>Mail: P.O. Box 53, Uniondale, NY 11553</span>" +
+      '<a href="tel:+15165548124">(516) 554-8124</a>' +
+      '<a href="mailto:info@byrncenter.org">info@byrncenter.org</a>' +
+      "</address></div>" +
+      "</div>" +
+      '<div class="footer-news"><div><h3>Stay in the loop</h3><p>Events, workshops and news from the Center, in your inbox.</p></div>' +
+      '<form action="#" onsubmit="return false"><label class="sr-only" for="ft-email">Email address</label><input id="ft-email" type="email" placeholder="Your email address" autocomplete="email"><button class="btn btn-ghost-light" type="submit">Subscribe</button></form></div>' +
+      '<div class="footer-bottom"><span>© ' + year + " John J. Byrne Community Center, operated by Uniondale Neighborhood Center, Inc.</span>" +
+      '<ul><li><a href="https://byrncenter.org/privacy-policy/">Privacy Policy</a></li><li><a href="https://byrncenter.org/refund-policy/">Refund Policy</a></li></ul></div>' +
+      "</div></footer>";
+  }
+
+  /* ---------- Template-aware links in page content ---------- */
+  function tplLinks() {
+    document.querySelectorAll("a[data-tpl]").forEach(function (a) {
+      if (built(a.getAttribute("data-tpl"))) a.setAttribute("href", a.getAttribute("data-tpl"));
+    });
+  }
+
+  /* ---------- Events page: category and language filter pills ---------- */
+  function eventsFilter() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll("#event-list .event-card"));
+    if (!cards.length) return;
+    var state = { cat: "all", lang: "all" };
+    var pills = document.querySelectorAll(".filter-sticky .pill[data-filter]");
+    var groups = document.querySelectorAll("#event-list .month-group");
+    var empty = document.getElementById("events-empty");
+    var count = document.getElementById("events-count");
+
+    function apply() {
+      var shown = 0;
+      cards.forEach(function (c) {
+        var okCat = state.cat === "all" || c.getAttribute("data-cat") === state.cat;
+        var okLang = state.lang === "all" || c.getAttribute("data-lang") === state.lang;
+        var ok = okCat && okLang;
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      groups.forEach(function (g) {
+        g.hidden = !g.querySelector(".event-card:not([hidden])");
+      });
+      if (empty) empty.classList.toggle("show", shown === 0);
+      if (count) count.textContent = shown + (shown === 1 ? " event" : " events");
+    }
+
+    pills.forEach(function (p) {
+      p.addEventListener("click", function () {
+        var kind = p.getAttribute("data-filter");
+        state[kind] = p.getAttribute("data-value");
+        document.querySelectorAll('.filter-sticky .pill[data-filter="' + kind + '"]').forEach(function (b) {
+          b.setAttribute("aria-pressed", b === p ? "true" : "false");
+        });
+        apply();
+      });
+    });
+
+    var jump = document.getElementById("month-jump");
+    if (jump) {
+      jump.addEventListener("change", function () {
+        var el = document.getElementById(jump.value);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    apply();
+  }
+
+  /* ---------- News list filter pills ---------- */
+  function newsFilter() {
+    var items = Array.prototype.slice.call(document.querySelectorAll("[data-news-list] .news-item"));
+    if (!items.length) return;
+    var pills = document.querySelectorAll("[data-news-filter]");
+    var empty = document.getElementById("news-empty");
+    pills.forEach(function (p) {
+      p.addEventListener("click", function () {
+        var v = p.getAttribute("data-news-filter");
+        pills.forEach(function (b) { b.setAttribute("aria-pressed", b === p ? "true" : "false"); });
+        var shown = 0;
+        items.forEach(function (it) {
+          var ok = v === "all" || it.getAttribute("data-cat") === v;
+          it.hidden = !ok;
+          if (ok) shown++;
+        });
+        if (empty) empty.classList.toggle("show", shown === 0);
+      });
+    });
+  }
+
+  /* ---------- Directory search ---------- */
+  function directorySearch() {
+    var form = document.getElementById("biz-form");
+    if (!form) return;
+    var q = document.getElementById("biz-q");
+    var cat = document.getElementById("biz-cat");
+    var town = document.getElementById("biz-town");
+    var items = Array.prototype.slice.call(document.querySelectorAll(".biz-item"));
+    var empty = document.getElementById("biz-empty");
+    var count = document.getElementById("biz-count");
+    function run() {
+      var term = (q.value || "").trim().toLowerCase();
+      var c = cat.value, t = town.value, shown = 0;
+      items.forEach(function (it) {
+        var text = (it.getAttribute("data-name") + " " + it.textContent).toLowerCase();
+        var ok = (!term || text.indexOf(term) !== -1) && (c === "all" || it.getAttribute("data-cat") === c) && (t === "all" || it.getAttribute("data-town") === t);
+        it.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.classList.toggle("show", shown === 0);
+      if (count) count.textContent = shown + (shown === 1 ? " business" : " businesses");
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    [q, cat, town].forEach(function (el) { el.addEventListener("input", run); el.addEventListener("change", run); });
+    run();
+  }
+
+  /* ---------- Contact page tabs ---------- */
+  function contactTabs() {
+    var list = document.querySelector(".tabs[role=tablist]");
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    function select(i, focus, updateHash) {
+      tabs.forEach(function (t, j) {
+        var on = j === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.setAttribute("tabindex", on ? "0" : "-1");
+        if (panels[j]) panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      if (updateHash && history.replaceState) history.replaceState(null, "", "#" + tabs[i].getAttribute("data-hash"));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false, true); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); select((i + 1) % tabs.length, true, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); select((i - 1 + tabs.length) % tabs.length, true, true); }
+        if (e.key === "Home") { e.preventDefault(); select(0, true, true); }
+        if (e.key === "End") { e.preventDefault(); select(tabs.length - 1, true, true); }
+      });
+    });
+    var h = (location.hash || "").replace("#", "");
+    var idx = tabs.findIndex(function (t) { return t.getAttribute("data-hash") === h; });
+    select(idx === -1 ? 0 : idx, false, false);
+  }
+
+  /* ---------- Support page: frequency and amount toggles ---------- */
+  function giveToggles() {
+    document.querySelectorAll(".freq, .amounts").forEach(function (group) {
+      var btns = group.querySelectorAll("button");
+      btns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        });
+      });
+    });
+  }
+
+  /* ---------- Share: copy link ---------- */
+  function copyLink() {
+    var btn = document.getElementById("copy-link");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var done = function () { btn.setAttribute("aria-label", "Link copied"); btn.classList.add("copied"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(location.href).then(done, function () {});
+      }
+    });
+  }
+
+  /* ---------- Approval Hub: URL index search ---------- */
+  function hubUrlSearch() {
+    var q = document.getElementById("url-q");
+    if (!q) return;
+    var sel = document.getElementById("url-tpl");
+    var rows = Array.prototype.slice.call(document.querySelectorAll(".url-table tbody tr"));
+    var count = document.getElementById("url-shown");
+    function run() {
+      var term = (q.value || "").trim().toLowerCase();
+      var t = sel.value, shown = 0;
+      rows.forEach(function (r) {
+        var ok = (!term || r.textContent.toLowerCase().indexOf(term) !== -1) && (t === "all" || r.getAttribute("data-tpl-id") === t);
+        r.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (count) count.textContent = "Showing " + shown + " of " + rows.length + " URLs";
+    }
+    q.addEventListener("input", run);
+    sel.addEventListener("change", run);
+    run();
+  }
+
+  reviewBar();
+  header();
+  footer();
+  tplLinks();
+  eventsFilter();
+  newsFilter();
+  directorySearch();
+  contactTabs();
+  giveToggles();
+  copyLink();
+  hubUrlSearch();
+})();
