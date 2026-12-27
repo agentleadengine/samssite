@@ -84,6 +84,11 @@ blockquote p + p { margin-top: 14px; }
     color: var(--accent);
 }
 .written { grid-column: span 3; }
+.byline .initials { display: grid; place-items: center; flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--tint); color: var(--accent); font: 700 18px/1 var(--body); }
+.written-long { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 48px; }
+.written-long .account { max-width: 68ch; margin-inline: auto; }
+.written-long blockquote { font: 400 17px/1.6 var(--body); color: inherit; }
+.written-long blockquote p:first-child { font: 440 clamp(23px, 2vw, 28px)/1.32 var(--display); color: var(--accent); }
 .invitation { background: var(--tint); padding-block: var(--section-space); text-align: center; }
 .invitation p { font-size: 18px; margin: 16px auto 0; max-width: 53ch; text-wrap: balance; }
 .invitation p + p { margin-top: 12px; }
@@ -128,7 +133,8 @@ footer a { font-size: 14px; }
     .feature { border-bottom: 0; padding-bottom: 0; }
     .feature video { width: min(100%, 260px); margin-inline: auto; }
     .stories video + .account { margin-top: 18px; }
-    .byline img { width: 48px; height: 48px; }
+    .byline img, .byline .initials { width: 48px; height: 48px; }
+    .written-long blockquote { font-size: 16px; }
     .byline p { font-size: 14px; }
     blockquote { font-size: 16px; }
     .invitation .text-link { margin: 6px auto 0; display: flex; width: fit-content; }

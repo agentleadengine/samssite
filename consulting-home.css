@@ -291,6 +291,15 @@ img,video {
     grid-column: span 6;
 }
 
+.kt-l {
+    grid-template-columns: minmax(0,4fr) minmax(0,8fr);
+    column-gap: clamp(20px,3vw,44px);
+}
+
+.kt-l-body {
+    max-width: 68ch;
+}
+
 .kv {
     border-radius: var(--radius-lg);
     overflow: hidden;
@@ -393,7 +402,7 @@ img,video {
 }
 
 @media (max-width:900px) {
-    .kt-a,.kt-z {
+    .kt-a,.kt-z,.kt-l {
         grid-template-columns: 1fr;
     }
 
