@@ -16,6 +16,7 @@
   --bg:#0B0B0D; --panel:#131316; --panel-2:#19191E; --ink:#F5F4F1; --muted:#ABABB2;
   --faint:#77777F; --line:#25252C; --line-2:#383840; --accent:#F6B784; --accent-soft:#FFD9BC;
   --accent-ink:#1A120B;
+  --gold:#E9B949; --gold-soft:#F7D98A; --gold-ink:#1A120B;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -65,6 +66,9 @@ main{padding-bottom:24px}
 .pill{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 17px;border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--muted);font:550 13.5px/1 Inter,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;transition:background .18s,color .18s,border-color .18s}
 .pill:hover{color:var(--ink);border-color:#61616B;background:var(--panel-2)}
 .pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.pill.pick-pill{border-color:rgba(233,185,73,.6);color:var(--gold-soft);font-weight:600}
+.pill.pick-pill:hover{color:#fff;border-color:var(--gold);background:rgba(233,185,73,.14)}
+.pill.pick-pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
 .shown{font:500 12.5px/1 Inter,sans-serif;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:2px}
 .shown strong{color:var(--muted);font-weight:600}
 
@@ -74,15 +78,23 @@ main{padding-bottom:24px}
 .section-head h2{display:flex;align-items:center;gap:12px;font:500 clamp(24px,2.3vw,36px)/1.1 'DM Sans',Inter,sans-serif;letter-spacing:-.04em}
 .tag{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;font:550 11.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
 .tag.new{background:rgba(246,183,132,.12);border-color:rgba(246,183,132,.4)}
+.tag.pick-tag{background:rgba(233,185,73,.14);border-color:rgba(233,185,73,.55);color:var(--gold-soft)}
+.picks-group{margin-bottom:clamp(44px,5vw,72px)}
 .section-head p{font-size:13.5px;color:var(--faint);text-wrap:pretty}
 .grid{display:grid;gap:clamp(16px,1.5vw,26px)}
-.grid.wave2{grid-template-columns:repeat(4,minmax(0,1fr))}
-.grid.wave1{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
 
 /* Card */
 .card{min-width:0}
 .card-link{display:flex;flex-direction:column;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
 .card-link:hover{transform:translateY(-3px);border-color:#5C4A3C;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card.is-pick .card-link{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 14px 34px rgba(233,185,73,.16)}
+.card.is-pick .card-link:hover{border-color:var(--gold-soft);box-shadow:0 0 0 1px var(--gold-soft),0 20px 44px rgba(233,185,73,.24)}
+.card.is-pick .open{color:var(--gold-soft)}
+.card.is-pick .card-link:hover .open{color:#FFE9B0}
+.pick-badge{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;margin-bottom:10px;padding:5px 10px;border-radius:999px;background:var(--gold);color:var(--gold-ink);font:700 10.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pick-badge svg{width:11px;height:11px;flex:none}
 .thumb{position:relative;aspect-ratio:8/5;background:var(--panel-2);overflow:hidden}
 .thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 34%,transparent 70%,rgba(0,0,0,.18));pointer-events:none}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -96,8 +108,8 @@ main{padding-bottom:24px}
 .meta{margin-top:11px;margin-bottom:12px;font:500 11px/1.35 Inter,sans-serif;letter-spacing:.04em;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .open{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font:600 12.5px/1.2 Inter,sans-serif;letter-spacing:.01em;color:var(--accent);transition:color .2s}
 .card-link:hover .open{color:var(--accent-soft)}
-.grid.wave1 .body{padding:13px 13px 12px}
-.grid.wave1 .meta{margin-bottom:10px}
+.grid.cols-5 .body{padding:13px 13px 12px}
+.grid.cols-5 .meta{margin-bottom:10px}
 
 /* Footer */
 .site-foot{border-top:1px solid var(--line);margin-top:8px}
@@ -108,11 +120,11 @@ main{padding-bottom:24px}
 [hidden]{display:none!important}
 
 @media(max-width:1180px){
-  .grid.wave2,.grid.wave1{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols-4,.grid.cols-5{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:719px){
   .wrap{width:calc(100% - 32px)}
-  .grid.wave2,.grid.wave1{grid-template-columns:1fr}
+  .grid.cols-4,.grid.cols-5{grid-template-columns:1fr}
   .hero h1{max-width:12ch}
   .site-head .wrap{min-height:0}
   .filterbar .wrap{flex-wrap:nowrap;gap:12px}
@@ -127,6 +139,7 @@ main{padding-bottom:24px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .card-link,.thumb img,.open,.head-link,.pill{transition:none}
+  .card.is-pick .card-link{box-shadow:0 0 0 1px var(--gold)}
   .card-link:hover{transform:none}
   .card-link:hover .thumb img{transform:none}
 }
@@ -151,10 +164,11 @@ main{padding-bottom:24px}
     <div class="wrap">
       <p class="eyebrow">Byrne Center / Design Studio</p>
       <h1><span class="count">30</span> Homepage <em>concepts</em></h1>
-      <p class="lede">Every homepage direction for the John J. Byrne Community Center in one gallery. The 20 new Wave 2 concepts (11-30) come first, with the 10 Wave 1 originals (01-10) right below.</p>
+      <p class="lede">Every homepage direction for the John J. Byrne Community Center in one gallery. Start with the four designs Sam recommends, then browse all 30 directions below.</p>
       <div class="stats" aria-label="Gallery summary">
-        <span><strong>20</strong>new in Wave 2</span>
-        <span><strong>10</strong>Wave 1 originals</span>
+        <span><strong>4</strong>Sam's Picks</span>
+        <span><strong>20</strong>new directions</span>
+        <span><strong>10</strong>classic directions</span>
         <span><strong>30</strong>total directions</span>
       </div>
     </div>
@@ -164,24 +178,99 @@ main{padding-bottom:24px}
     <div class="wrap">
       <nav class="filters" aria-label="Filter concepts">
         <button class="pill" type="button" data-filter="all" aria-pressed="true">All 30</button>
-        <button class="pill" type="button" data-filter="wave2" aria-pressed="false">Wave 2: New 20 (11-30)</button>
+        <button class="pill pick-pill" type="button" data-filter="picks" aria-pressed="false">Sam's Picks (4)</button>
         <button class="pill" type="button" data-filter="warm" aria-pressed="false">Warm Hearth (11-16)</button>
         <button class="pill" type="button" data-filter="cinematic" aria-pressed="false">Cinematic Dark (17-23)</button>
         <button class="pill" type="button" data-filter="split" aria-pressed="false">Split Magazine &amp; Hybrids (24-30)</button>
-        <button class="pill" type="button" data-filter="wave1" aria-pressed="false">Wave 1 (01-10)</button>
+        <button class="pill" type="button" data-filter="classic" aria-pressed="false">Classic Directions (01-10)</button>
       </nav>
       <span class="shown" id="shown" aria-live="polite"><strong>30</strong> of 30 concepts</span>
     </div>
   </div>
 
-  <section class="group" data-section="wave2" aria-labelledby="h-wave2">
+  <section class="group picks-group" data-section="picks" aria-labelledby="h-picks">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="h-wave2">Wave 2 <span class="tag new">New 20</span></h2>
+        <h2 id="h-picks">Sam's Picks <span class="tag pick-tag">4 Favorites</span></h2>
+        <p>Four directions Sam recommends starting with. Each one also appears in the full gallery below.</p>
+      </div>
+      <div class="grid cols-4">
+<article class="card is-pick" data-showcase="true">
+  <a class="card-link" href="12-botanical-library.html" aria-label="Open concept 12, Botanical Library">
+    <div class="thumb">
+      <img src="thumbs/12.jpg" width="720" height="450" loading="eager" alt="Botanical Library homepage preview">
+      <span class="num" aria-hidden="true">12</span>
+      <span class="dots" aria-hidden="true"><i style="background:#FCFBF6"></i><i style="background:#1B3228"></i><i style="background:#2F5240"></i><i style="background:#8FA88F"></i></span>
+    </div>
+    <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
+      <h3><span class="sr">Concept 12: </span>Botanical Library</h3>
+      <p>A calm, leafy reading room in deep greens and soft cream.</p>
+      <span class="meta">Newsreader + DM Sans</span>
+      <span class="open">Open Concept -&gt;</span>
+    </div>
+  </a>
+</article>
+<article class="card is-pick" data-showcase="true">
+  <a class="card-link" href="18-noir-spotlight-stage.html" aria-label="Open concept 18, Noir Spotlight Stage">
+    <div class="thumb">
+      <img src="thumbs/18.jpg" width="720" height="450" loading="eager" alt="Noir Spotlight Stage homepage preview">
+      <span class="num" aria-hidden="true">18</span>
+      <span class="dots" aria-hidden="true"><i style="background:#0A0A0B"></i><i style="background:#FFF9EE"></i><i style="background:#F4E9D7"></i><i style="background:#171615"></i></span>
+    </div>
+    <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
+      <h3><span class="sr">Concept 18: </span>Noir Spotlight Stage</h3>
+      <p>A black-tie stage lit by a warm ivory spotlight.</p>
+      <span class="meta">Instrument Serif + DM Sans</span>
+      <span class="open">Open Concept -&gt;</span>
+    </div>
+  </a>
+</article>
+<article class="card is-pick" data-showcase="true">
+  <a class="card-link" href="17-midnight-sapphire-gala.html" aria-label="Open concept 17, Midnight Sapphire Gala">
+    <div class="thumb">
+      <img src="thumbs/17.jpg" width="720" height="450" loading="eager" alt="Midnight Sapphire Gala homepage preview">
+      <span class="num" aria-hidden="true">17</span>
+      <span class="dots" aria-hidden="true"><i style="background:#081021"></i><i style="background:#E8C97F"></i><i style="background:#FFFBF2"></i><i style="background:#101D37"></i></span>
+    </div>
+    <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
+      <h3><span class="sr">Concept 17: </span>Midnight Sapphire Gala</h3>
+      <p>A gala night in midnight sapphire with champagne gold type.</p>
+      <span class="meta">Prata + DM Sans</span>
+      <span class="open">Open Concept -&gt;</span>
+    </div>
+  </a>
+</article>
+<article class="card is-pick" data-showcase="true">
+  <a class="card-link" href="23-twilight-harbor.html" aria-label="Open concept 23, Twilight Harbor">
+    <div class="thumb">
+      <img src="thumbs/23.jpg" width="720" height="450" loading="eager" alt="Twilight Harbor homepage preview">
+      <span class="num" aria-hidden="true">23</span>
+      <span class="dots" aria-hidden="true"><i style="background:#0B1D26"></i><i style="background:#E59A4B"></i><i style="background:#FFF9EC"></i><i style="background:#102D37"></i></span>
+    </div>
+    <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
+      <h3><span class="sr">Concept 23: </span>Twilight Harbor</h3>
+      <p>A dusk waterfront glow in deep teal and burnt orange.</p>
+      <span class="meta">Fraunces + DM Sans</span>
+      <span class="open">Open Concept -&gt;</span>
+    </div>
+  </a>
+</article>
+      </div>
+    </div>
+  </section>
+
+  <section class="group" data-section="main" aria-labelledby="h-main">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="h-main">New Directions <span class="tag new">Concepts 11-30</span></h2>
         <p>Concepts 11-30: Warm Hearth, Cinematic Dark, and Split Magazine hybrids.</p>
       </div>
-      <div class="grid wave2">
-<article class="card" data-cat="warm" data-wave="wave2">
+      <div class="grid cols-4">
+<article class="card" data-cat="warm" data-group="main">
   <a class="card-link" href="11-espresso-linen.html" aria-label="Open concept 11, Espresso &amp; Warm Linen">
     <div class="thumb">
       <img src="thumbs/11.jpg" width="720" height="450" loading="eager" alt="Espresso &amp; Warm Linen homepage preview">
@@ -196,7 +285,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="warm" data-wave="wave2">
+<article class="card is-pick" data-cat="warm" data-group="main" data-pick="true">
   <a class="card-link" href="12-botanical-library.html" aria-label="Open concept 12, Botanical Library">
     <div class="thumb">
       <img src="thumbs/12.jpg" width="720" height="450" loading="eager" alt="Botanical Library homepage preview">
@@ -204,6 +293,7 @@ main{padding-bottom:24px}
       <span class="dots" aria-hidden="true"><i style="background:#FCFBF6"></i><i style="background:#1B3228"></i><i style="background:#2F5240"></i><i style="background:#8FA88F"></i></span>
     </div>
     <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
       <h3><span class="sr">Concept 12: </span>Botanical Library</h3>
       <p>A calm, leafy reading room in deep greens and soft cream.</p>
       <span class="meta">Newsreader + DM Sans</span>
@@ -211,7 +301,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="warm" data-wave="wave2">
+<article class="card" data-cat="warm" data-group="main">
   <a class="card-link" href="13-terracotta-courtyard.html" aria-label="Open concept 13, Terracotta Courtyard">
     <div class="thumb">
       <img src="thumbs/13.jpg" width="720" height="450" loading="eager" alt="Terracotta Courtyard homepage preview">
@@ -226,7 +316,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="warm" data-wave="wave2">
+<article class="card" data-cat="warm" data-group="main">
   <a class="card-link" href="14-mahogany-heritage.html" aria-label="Open concept 14, Mahogany &amp; Gold Civic Hall">
     <div class="thumb">
       <img src="thumbs/14.jpg" width="720" height="450" loading="eager" alt="Mahogany &amp; Gold Civic Hall homepage preview">
@@ -241,7 +331,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="warm" data-wave="wave2">
+<article class="card" data-cat="warm" data-group="main">
   <a class="card-link" href="15-velvet-forest-split.html" aria-label="Open concept 15, Velvet Forest Split">
     <div class="thumb">
       <img src="thumbs/15.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Velvet Forest Split homepage preview">
@@ -256,7 +346,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="warm" data-wave="wave2">
+<article class="card" data-cat="warm" data-group="main">
   <a class="card-link" href="16-amber-hearth-evening.html" aria-label="Open concept 16, Amber Hearth Evening">
     <div class="thumb">
       <img src="thumbs/16.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Amber Hearth Evening homepage preview">
@@ -271,7 +361,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="cinematic" data-wave="wave2">
+<article class="card is-pick" data-cat="cinematic" data-group="main" data-pick="true">
   <a class="card-link" href="17-midnight-sapphire-gala.html" aria-label="Open concept 17, Midnight Sapphire Gala">
     <div class="thumb">
       <img src="thumbs/17.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Midnight Sapphire Gala homepage preview">
@@ -279,6 +369,7 @@ main{padding-bottom:24px}
       <span class="dots" aria-hidden="true"><i style="background:#081021"></i><i style="background:#E8C97F"></i><i style="background:#FFFBF2"></i><i style="background:#101D37"></i></span>
     </div>
     <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
       <h3><span class="sr">Concept 17: </span>Midnight Sapphire Gala</h3>
       <p>A gala night in midnight sapphire with champagne gold type.</p>
       <span class="meta">Prata + DM Sans</span>
@@ -286,7 +377,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="cinematic" data-wave="wave2">
+<article class="card is-pick" data-cat="cinematic" data-group="main" data-pick="true">
   <a class="card-link" href="18-noir-spotlight-stage.html" aria-label="Open concept 18, Noir Spotlight Stage">
     <div class="thumb">
       <img src="thumbs/18.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Noir Spotlight Stage homepage preview">
@@ -294,6 +385,7 @@ main{padding-bottom:24px}
       <span class="dots" aria-hidden="true"><i style="background:#0A0A0B"></i><i style="background:#FFF9EE"></i><i style="background:#F4E9D7"></i><i style="background:#171615"></i></span>
     </div>
     <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
       <h3><span class="sr">Concept 18: </span>Noir Spotlight Stage</h3>
       <p>A black-tie stage lit by a warm ivory spotlight.</p>
       <span class="meta">Instrument Serif + DM Sans</span>
@@ -301,7 +393,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="cinematic" data-wave="wave2">
+<article class="card" data-cat="cinematic" data-group="main">
   <a class="card-link" href="19-emerald-cinema.html" aria-label="Open concept 19, Emerald Cinema">
     <div class="thumb">
       <img src="thumbs/19.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Emerald Cinema homepage preview">
@@ -316,7 +408,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="cinematic" data-wave="wave2">
+<article class="card" data-cat="cinematic" data-group="main">
   <a class="card-link" href="20-plum-velvet-theater.html" aria-label="Open concept 20, Plum Velvet Theater">
     <div class="thumb">
       <img src="thumbs/20.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Plum Velvet Theater homepage preview">
@@ -331,7 +423,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="cinematic" data-wave="wave2">
+<article class="card" data-cat="cinematic" data-group="main">
   <a class="card-link" href="21-slate-monolith.html" aria-label="Open concept 21, Slate Architectural Monolith">
     <div class="thumb">
       <img src="thumbs/21.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Slate Architectural Monolith homepage preview">
@@ -346,7 +438,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="cinematic" data-wave="wave2">
+<article class="card" data-cat="cinematic" data-group="main">
   <a class="card-link" href="22-obsidian-bento-cinema.html" aria-label="Open concept 22, Obsidian Bento Cinema">
     <div class="thumb">
       <img src="thumbs/22.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Obsidian Bento Cinema homepage preview">
@@ -361,7 +453,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="cinematic" data-wave="wave2">
+<article class="card is-pick" data-cat="cinematic" data-group="main" data-pick="true">
   <a class="card-link" href="23-twilight-harbor.html" aria-label="Open concept 23, Twilight Harbor">
     <div class="thumb">
       <img src="thumbs/23.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Twilight Harbor homepage preview">
@@ -369,6 +461,7 @@ main{padding-bottom:24px}
       <span class="dots" aria-hidden="true"><i style="background:#0B1D26"></i><i style="background:#E59A4B"></i><i style="background:#FFF9EC"></i><i style="background:#102D37"></i></span>
     </div>
     <div class="body">
+      <span class="pick-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Sam's Pick</span>
       <h3><span class="sr">Concept 23: </span>Twilight Harbor</h3>
       <p>A dusk waterfront glow in deep teal and burnt orange.</p>
       <span class="meta">Fraunces + DM Sans</span>
@@ -376,7 +469,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="split" data-wave="wave2">
+<article class="card" data-cat="split" data-group="main">
   <a class="card-link" href="24-cereal-split-ivory.html" aria-label="Open concept 24, Cereal Split Ivory">
     <div class="thumb">
       <img src="thumbs/24.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Cereal Split Ivory homepage preview">
@@ -391,7 +484,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="split" data-wave="wave2">
+<article class="card" data-cat="split" data-group="main">
   <a class="card-link" href="25-teal-monograph.html" aria-label="Open concept 25, Deep Teal Monograph">
     <div class="thumb">
       <img src="thumbs/25.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Deep Teal Monograph homepage preview">
@@ -406,7 +499,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="split" data-wave="wave2">
+<article class="card" data-cat="split" data-group="main">
   <a class="card-link" href="26-burgundy-editorial-split.html" aria-label="Open concept 26, Burgundy Editorial Split">
     <div class="thumb">
       <img src="thumbs/26.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Burgundy Editorial Split homepage preview">
@@ -421,7 +514,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="split" data-wave="wave2">
+<article class="card" data-cat="split" data-group="main">
   <a class="card-link" href="27-ochre-sun-magazine.html" aria-label="Open concept 27, Ochre Sun Magazine">
     <div class="thumb">
       <img src="thumbs/27.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Ochre Sun Magazine homepage preview">
@@ -436,7 +529,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="split" data-wave="wave2">
+<article class="card" data-cat="split" data-group="main">
   <a class="card-link" href="28-charcoal-linen-duality.html" aria-label="Open concept 28, Charcoal &amp; Linen Duality">
     <div class="thumb">
       <img src="thumbs/28.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Charcoal &amp; Linen Duality homepage preview">
@@ -451,7 +544,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="split" data-wave="wave2">
+<article class="card" data-cat="split" data-group="main">
   <a class="card-link" href="29-cultural-pavilion-split.html" aria-label="Open concept 29, Cultural Pavilion Split">
     <div class="thumb">
       <img src="thumbs/29.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Cultural Pavilion Split homepage preview">
@@ -466,7 +559,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="split" data-wave="wave2">
+<article class="card" data-cat="split" data-group="main">
   <a class="card-link" href="30-byrne-flagship-fusion.html" aria-label="Open concept 30, The Byrne Flagship">
     <div class="thumb">
       <img src="thumbs/30.jpg" width="720" height="450" loading="lazy" decoding="async" alt="The Byrne Flagship homepage preview">
@@ -485,14 +578,14 @@ main{padding-bottom:24px}
     </div>
   </section>
 
-  <section class="group" data-section="wave1" aria-labelledby="h-wave1">
+  <section class="group" data-section="classic" aria-labelledby="h-classic">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="h-wave1">Wave 1 <span class="tag">Originals 01-10</span></h2>
+        <h2 id="h-classic">Classic Directions <span class="tag">Concepts 01-10</span></h2>
         <p>The first ten directions, from Museum Editorial to Full-Viewport Split Magazine.</p>
       </div>
-      <div class="grid wave1">
-<article class="card" data-cat="wave1" data-wave="wave1">
+      <div class="grid cols-5">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="01-museum-editorial.html" aria-label="Open concept 01, Museum Editorial">
     <div class="thumb">
       <img src="thumbs/01.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Museum Editorial homepage preview">
@@ -507,7 +600,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="02-warm-hearth.html" aria-label="Open concept 02, Warm Hearth">
     <div class="thumb">
       <img src="thumbs/02.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Warm Hearth homepage preview">
@@ -522,7 +615,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="03-swiss-civic.html" aria-label="Open concept 03, Swiss Civic Grid">
     <div class="thumb">
       <img src="thumbs/03.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Swiss Civic Grid homepage preview">
@@ -537,7 +630,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="04-sunlit-vibrant.html" aria-label="Open concept 04, Sunlit Block-Party">
     <div class="thumb">
       <img src="thumbs/04.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Sunlit Block-Party homepage preview">
@@ -552,7 +645,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="05-architectural-stone.html" aria-label="Open concept 05, Architectural Stone and Brass">
     <div class="thumb">
       <img src="thumbs/05.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Architectural Stone and Brass homepage preview">
@@ -567,7 +660,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="06-cinematic-dark.html" aria-label="Open concept 06, Starlight Gala / Cinema Dark">
     <div class="thumb">
       <img src="thumbs/06.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Starlight Gala / Cinema Dark homepage preview">
@@ -582,7 +675,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="07-neighborhood-newspaper.html" aria-label="Open concept 07, The Uniondale Gazette">
     <div class="thumb">
       <img src="thumbs/07.jpg" width="720" height="450" loading="lazy" decoding="async" alt="The Uniondale Gazette homepage preview">
@@ -597,7 +690,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="08-bold-poster.html" aria-label="Open concept 08, Civic Poster / Neo-Brutalist">
     <div class="thumb">
       <img src="thumbs/08.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Civic Poster / Neo-Brutalist homepage preview">
@@ -612,7 +705,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="09-minimal-studio.html" aria-label="Open concept 09, Ultra-Clean Studio Minimal">
     <div class="thumb">
       <img src="thumbs/09.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Ultra-Clean Studio Minimal homepage preview">
@@ -627,7 +720,7 @@ main{padding-bottom:24px}
     </div>
   </a>
 </article>
-<article class="card" data-cat="wave1" data-wave="wave1">
+<article class="card" data-cat="classic" data-group="classic">
   <a class="card-link" href="10-split-magazine.html" aria-label="Open concept 10, Full-Viewport Split Magazine">
     <div class="thumb">
       <img src="thumbs/10.jpg" width="720" height="450" loading="lazy" decoding="async" alt="Full-Viewport Split Magazine homepage preview">
@@ -662,19 +755,29 @@ main{padding-bottom:24px}
 (function(){
   var nav=document.querySelector('.filters');
   var pills=[].slice.call(nav.querySelectorAll('.pill'));
-  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var showcase=[].slice.call(document.querySelectorAll('.card[data-showcase]'));
+  var cards=[].slice.call(document.querySelectorAll('.card:not([data-showcase])'));
   var sections=[].slice.call(document.querySelectorAll('.group'));
   var shown=document.getElementById('shown');
   var total=cards.length;
   function apply(filter){
     var visible=0;
+    var picks=filter==='picks';
+    showcase.forEach(function(card){
+      card.hidden=!(filter==='all'||picks);
+    });
     cards.forEach(function(card){
-      var match=filter==='all'||card.dataset.cat===filter||card.dataset.wave===filter;
+      var match=filter==='all'||(!picks&&(card.dataset.cat===filter||card.dataset.group===filter));
       card.hidden=!match;
       if(match)visible++;
     });
+    if(picks)visible=showcase.length;
     sections.forEach(function(section){
-      section.hidden=!section.querySelector('.card:not([hidden])');
+      if(section.dataset.section==='picks'){
+        section.hidden=!(filter==='all'||picks);
+      }else{
+        section.hidden=picks||!section.querySelector('.card:not([data-showcase]):not([hidden])');
+      }
     });
     pills.forEach(function(pill){
       pill.setAttribute('aria-pressed',String(pill.dataset.filter===filter));
