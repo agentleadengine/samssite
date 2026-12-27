@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept 12 · Botanical Library · John J. Byrne Community Center</title>
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --moss:#1B3228; --moss2:#24412F; --moss3:#2F5240; --sage:#8FA88F; --sage2:#C9D5C5;
+  --parch:#F6F4EC; --parch2:#EDE9DC; --paper:#FCFBF6; --brass:#B8924A; --brass2:#D2AE68;
+  --ink:#1E2A23; --mute:#5E6A61; --line:rgba(30,42,35,.14);
+  --serif:"Newsreader",Georgia,serif; --sans:"DM Sans",-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,4.5vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--parch);color:var(--ink);font:400 16.5px/1.7 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--moss);color:#fff;padding:8px 12px;z-index:100}
+.label{display:inline-flex;align-items:center;gap:10px;font:600 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+.label::before,.label.c::after{content:"";width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}
+.h2{font:400 clamp(36px,4.6vw,64px)/1.04 var(--serif);letter-spacing:-.015em}
+.h2 em{font-style:italic;color:var(--moss3)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 14px/1 var(--sans);letter-spacing:.02em;transition:background .25s,color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-moss{background:var(--moss);color:var(--parch)}.btn-moss:hover{background:var(--moss3)}
+.btn-brass{background:var(--brass);color:#fff}.btn-brass:hover{background:var(--brass2)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink)}.btn-ghost:hover{background:var(--paper)}
+.btn-ghost-l{border:1px solid rgba(246,244,236,.3);color:var(--parch)}.btn-ghost-l:hover{background:rgba(246,244,236,.08)}
+
+/* masthead */
+.utility{background:var(--moss);color:var(--sage2);font:500 13px/1.4 var(--sans)}
+.utility .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:9px;padding-bottom:9px}
+.utility a{color:var(--brass2);font-weight:600}
+.utility .r{display:flex;gap:22px}
+.mast{background:var(--parch);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.mast .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;height:92px}
+.mast nav{display:flex;gap:28px;font:500 14px/1 var(--sans)}
+.mast nav a{color:var(--mute);padding:6px 0;border-bottom:1px solid transparent}
+.mast nav a:hover{color:var(--ink);border-color:var(--brass)}
+.mast .end{justify-content:flex-end;align-items:center}
+.mast nav a.btn{color:var(--parch);border:0}
+.crest{display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left}
+.crest img{width:50px}
+.crest b{font:500 19px/1.05 var(--serif);letter-spacing:.01em}
+.crest small{font:600 9.5px/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+
+/* hero */
+.hero{padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,112px);text-align:center;position:relative}
+.hero h1{font:300 clamp(48px,7vw,108px)/.98 var(--serif);letter-spacing:-.025em;max-width:1100px;margin:22px auto 22px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--moss3)}
+.hero p.lede{max-width:620px;margin:0 auto;color:var(--mute);font-size:clamp(17px,1.3vw,19px)}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.arches{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:clamp(14px,2vw,28px);align-items:end;margin-top:clamp(48px,6vw,80px)}
+.arch{position:relative;padding:10px;border:1px solid rgba(184,146,74,.55);border-radius:999px 999px 6px 6px;background:var(--paper)}
+.arch .in{overflow:hidden;border-radius:999px 999px 2px 2px;aspect-ratio:3/4}
+.arch.mid .in{aspect-ratio:4/5}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch figcaption{font:italic 400 15px/1.3 var(--serif);color:var(--mute);padding:12px 4px 4px}
+.leaf{position:absolute;width:44px;height:44px;border-radius:0 50% 0 50%;background:var(--sage);opacity:.55}
+.hero-meta{display:flex;justify-content:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hero-meta b{color:var(--ink);font-weight:600}
+
+/* reading room: AI series */
+.room{background:var(--moss);color:var(--parch);padding:clamp(72px,9vw,128px) 0;position:relative;overflow:hidden}
+.room::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(184,146,74,.25)}
+.room .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.room .h2{color:var(--parch)}.room .h2 em{color:var(--brass2)}
+.room .head p{color:rgba(246,244,236,.72);max-width:520px}
+.slots{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.slot{border:1px solid rgba(246,244,236,.22);border-radius:999px;padding:10px 18px;font-size:14px}
+.slot b{color:var(--brass2);font-weight:600;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);color:var(--ink);border-radius:4px;padding:22px 20px 20px;position:relative;display:flex;flex-direction:column;min-height:330px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.card::before{content:"";position:absolute;left:20px;right:20px;top:58px;border-top:1px solid rgba(200,60,60,.35)}
+.card .call{display:flex;justify-content:space-between;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.card .date{font:400 46px/1 var(--serif);margin-top:30px}
+.card .date small{font:italic 400 18px/1 var(--serif);color:var(--mute);margin-left:4px}
+.card h3{font:500 19px/1.2 var(--serif);margin-top:14px}
+.card .es{font:italic 400 15px/1.3 var(--serif);color:var(--moss3);margin-top:6px}
+.card .t{margin-top:auto;padding-top:16px;font-size:12.5px;color:var(--mute);border-top:1px dashed var(--line)}
+.room .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-top:36px;padding-top:28px;border-top:1px solid rgba(246,244,236,.14)}
+.room .foot p{color:rgba(246,244,236,.66);font-size:14.5px;max-width:560px}
+.room .foot .row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* events */
+.events{padding:clamp(72px,9vw,120px) 0}
+.evg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px);margin-top:44px}
+.poster{background:var(--paper);border:1px solid var(--line);padding:14px;border-radius:4px}
+.poster img{width:100%;border-radius:2px}
+.poster p{font:italic 400 15px/1.4 var(--serif);color:var(--mute);padding:12px 4px 2px}
+.list{list-style:none;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.list .d{font:400 15px/1.2 var(--sans);color:var(--mute)}
+.list .d b{display:block;font:400 34px/1 var(--serif);color:var(--ink)}
+.list h3{font:500 23px/1.2 var(--serif)}
+.list p{font-size:14.5px;color:var(--mute)}
+.chip{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--moss3);background:var(--sage2);padding:8px 12px;border-radius:999px;white-space:nowrap}
+
+/* catalogue programs */
+.catalog{background:var(--parch2);padding:clamp(72px,9vw,128px) 0}
+.catalog .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.catalog .top p{max-width:440px;color:var(--mute)}
+.drawers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.drawer{background:linear-gradient(180deg,#2B4A39,#1B3228);color:var(--parch);border-radius:6px;padding:20px;min-height:220px;display:flex;flex-direction:column;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 14px 30px rgba(27,50,40,.18);transition:transform .25s}
+.drawer:hover{transform:translateY(-4px)}
+.plate{align-self:center;background:linear-gradient(180deg,#D8B670,#B08A43);color:#2A2312;border-radius:3px;padding:7px 14px;font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.knob{width:34px;height:10px;border-radius:999px;background:var(--brass);margin:12px auto 0;opacity:.85}
+.drawer h3{font:400 24px/1.12 var(--serif);margin-top:auto;padding-top:24px}
+.drawer p{font-size:14px;color:rgba(246,244,236,.7);margin-top:6px}
+
+/* videos */
+.watch{padding:clamp(72px,9vw,128px) 0}
+.watch .head{text-align:center;max-width:720px;margin:0 auto 48px}
+.watch .head p{color:var(--mute);margin-top:14px}
+.vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.vid{display:block;position:relative;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--moss)}
+.vid .ph{position:relative;aspect-ratio:4/5}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.86;transition:transform .6s,opacity .3s}
+.vid:hover img{transform:scale(1.04);opacity:1}
+.vid .play{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;background:var(--parch);color:var(--moss);padding:11px 18px;border-radius:999px;font:600 13px/1 var(--sans);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.vid .play::before{content:"";border-left:10px solid var(--brass);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.watch figure{margin:0}
+.watch figcaption{text-align:center;font:400 20px/1.3 var(--serif);padding:18px 10px 0}
+
+/* story */
+.story{background:var(--paper);padding:clamp(72px,9vw,128px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.story .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(36px,6vw,96px);align-items:start}
+.story .text p{font:400 clamp(19px,1.5vw,22px)/1.6 var(--serif);color:var(--ink);margin-top:22px;columns:2;column-gap:40px}
+.story .text p::first-letter{float:left;font:500 82px/.8 var(--serif);color:var(--brass);padding:8px 10px 0 0}
+.story blockquote{font:italic 300 clamp(30px,3.2vw,46px)/1.15 var(--serif);color:var(--moss3);margin-top:18px}
+.ledger{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.ledger div{background:var(--paper);padding:24px}
+.ledger b{display:block;font:300 52px/1 var(--serif);color:var(--moss)}
+.ledger span{font-size:13.5px;color:var(--mute)}
+.notes{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.note{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:22px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:4px;background:var(--parch)}
+.note img{width:150px;height:110px;object-fit:cover;border-radius:999px 999px 3px 3px}
+.note small{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.note b{display:block;font:500 21px/1.25 var(--serif);margin-top:8px}
+
+/* support */
+.support{background:var(--moss2);color:var(--parch);padding:clamp(72px,9vw,120px) 0}
+.support .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,96px);align-items:center}
+.support .h2{color:var(--parch)}.support .h2 em{color:var(--brass2)}
+.support p{color:rgba(246,244,236,.74);margin:20px 0 28px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border:1px solid rgba(246,244,236,.16);border-radius:6px;padding:22px;transition:background .25s}
+.tile:hover{background:rgba(246,244,236,.06)}
+.tile b{display:block;font:400 23px/1.15 var(--serif)}
+.tile span{font-size:13.5px;color:rgba(246,244,236,.64)}
+.tile.wide{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--brass);border-color:var(--brass);color:#fff}
+.tile.wide span{color:rgba(255,255,255,.85)}
+
+/* visit */
+.visit{padding:clamp(72px,9vw,120px) 0}
+.visit .grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,80px);align-items:center}
+.visit address{font-style:normal;font:400 clamp(26px,2.6vw,36px)/1.2 var(--serif);margin:18px 0 12px}
+.visit .sub{color:var(--mute)}
+.hours{margin-top:30px;border-top:1px solid var(--line)}
+.hours div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours span{color:var(--mute)}
+.mapf{padding:12px;border:1px solid rgba(184,146,74,.55);border-radius:6px;background:var(--paper)}
+.mapf img{width:100%;border-radius:3px;filter:saturate(.75) sepia(.12)}
+footer.site{background:var(--moss);color:rgba(246,244,236,.62);padding:56px 0 110px;font-size:14px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+footer.site .crest b{color:var(--parch)}
+footer.site nav{display:flex;gap:22px;flex-wrap:wrap}
+footer.site nav a:hover{color:var(--parch)}
+footer.site .crest{flex-direction:row;gap:14px;text-align:left;align-items:center}
+footer.site .crest img{filter:brightness(0) invert(1);opacity:.85;width:46px;margin:0}
+
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .drawers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mast nav{gap:18px}
+}
+@media (max-width:900px){
+  .mast .wrap{grid-template-columns:1fr auto;height:76px}.mast nav{display:none}.mast nav.end{display:flex}.crest{flex-direction:row;gap:12px;text-align:left}.crest img{width:44px;margin:0}
+  .room .head,.evg,.story .grid,.support .grid,.visit .grid{grid-template-columns:minmax(0,1fr)}
+  .vrow{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  .story .text p{columns:1}
+  .notes{grid-template-columns:1fr}
+  .utility .r{display:none}
+}
+@media (max-width:600px){
+  footer.site nav{gap:10px 14px;font-size:13px}
+  .mast .wrap{height:68px}.crest b{font-size:16px}.crest small{display:none}.mast nav.end a:not(.btn){display:none}
+  .arches{grid-template-columns:1fr 1fr}.arches .arch:first-child{display:none}
+  .arch figcaption{font-size:13px}
+  .cards{grid-template-columns:1fr}.card{min-height:0}
+  .list li{grid-template-columns:64px minmax(0,1fr);gap:14px}.list .chip{display:none}.list .d b{font-size:28px}.list h3{font-size:20px}
+  .drawers{grid-template-columns:1fr}.drawer{min-height:0}
+  .tiles{grid-template-columns:1fr}.tile.wide{grid-column:auto;flex-direction:column;align-items:flex-start}
+  .note{grid-template-columns:minmax(0,1fr) 92px;padding:16px;gap:14px}.note img{width:92px;height:80px}.note b{font-size:18px}
+  .ledger b{font-size:40px}.ledger div{padding:18px}
+  .utility{font-size:12px}
+}
+</style>
+<style id="cs-pill-css">
+.cs-pill{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 20px);padding:6px;border-radius:999px;background:rgba(18,16,14,.84);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 14px 36px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.09);font:500 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;box-sizing:border-box;overflow-x:auto;scrollbar-width:none}
+.cs-pill::-webkit-scrollbar{display:none}
+.cs-pill a,.cs-pill .cs-cur{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;color:rgba(255,255,255,.78);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.cs-pill a:hover{background:rgba(255,255,255,.12);color:#fff}
+.cs-pill a:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.cs-pill .cs-cur{background:#fff;color:#141210;font-weight:650}
+.cs-pill .cs-cur b{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#141210;color:#fff;font-size:11px}
+.cs-pill .cs-sep{flex:0 0 1px;width:1px;height:18px;background:rgba(255,255,255,.18);margin:0 2px}
+@media (max-width:600px){.cs-pill{bottom:10px}.cs-pill a,.cs-pill .cs-cur{height:30px;padding:0 9px}.cs-pill .cs-name{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="utility"><div class="wrap"><span>Free AI classes, Sundays Jan 10 to Feb 7, English and Spanish. <a href="https://community.byrncenter.org/event-registration">Reserve a seat</a></span><span class="r"><a href="tel:+15165548124">(516) 554-8124</a><span>Mon to Fri 11:00 AM to 1:30 PM</span></span></div></div>
+<header class="mast">
+  <div class="wrap">
+    <nav aria-label="Primary"><a href="#room">What's on</a><a href="#catalog">Programs</a><a href="#watch">Stories</a></nav>
+    <a class="crest" href="#main"><img src="../assets/img/logo-mark.png" alt=""><span><b>John J. Byrne Community Center</b><br><small>Uniondale · Est. 1986</small></span></a>
+    <nav class="end" aria-label="Secondary"><a href="#story">About</a><a href="#visit">Visit</a><a class="btn btn-moss" href="#support" style="padding:12px 20px">Donate</a></nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <span class="label c">925 Jerusalem Avenue · Uniondale, New York</span>
+    <h1>A quiet, welcoming room <em>for every chapter</em> of life.</h1>
+    <p class="lede">After-school programs for kids, skill building for adults and active, engaging days for older adults. Since 1986, Uniondale's neighborhood home for learning and gathering.</p>
+    <div class="ctas"><a class="btn btn-moss" href="#room">Browse this winter</a><a class="btn btn-ghost" href="#catalog">Find a program</a></div>
+    <div class="arches">
+      <figure class="arch"><div class="in"><img src="../assets/img/shake-a-rake.jpg" alt="Hofstra students raking leaves outside the Center"></div><figcaption>Shake-A-Rake, November</figcaption></figure>
+      <figure class="arch mid"><div class="in"><img src="../assets/img/winter-wonderland.jpg" alt="Families with Santa at Winter Wonderland"></div><figcaption>Winter Wonderland, 2026</figcaption></figure>
+      <figure class="arch"><div class="in"><img src="https://i.ytimg.com/vi/SjW1-gzsXwU/sddefault.jpg" alt="Neighbors gathered for a talk inside the Center"></div><figcaption>A Saturday talk in the main room</figcaption></figure>
+    </div>
+    <div class="hero-meta"><span><b>Open</b> Mon to Fri, 11:00 AM to 1:30 PM</span><span><b>Saturday</b> 10:00 AM to 1:00 PM</span><span><b>Call</b> (516) 554-8124</span></div>
+  </div>
+</section>
+
+<section class="room" id="room">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="label">The reading room · Winter AI series</span><h2 class="h2" style="margin-top:18px">Five Sundays, <em>two languages,</em> one patient teacher.</h2></div>
+      <div><p>Free, hands-on AI classes taught live by local instructor Sam Ochoa. Safe sample files only, nothing sold, no experience needed. Come to one Sunday or all five.</p><div class="slots"><span class="slot"><b>English</b>2:00 to 3:30 PM</span><span class="slot"><b>Español</b>4:00 to 5:30 PM</span></div></div>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="call"><span>AI · 01</span><span>EN + ES</span></div><div class="date">10<small>Jan</small></div><h3>Using AI With Your Email, Files, and Calendar</h3><div class="es">Correo, archivos y calendario</div><div class="t">2:00 PM EN · 4:00 PM ES</div></article>
+      <article class="card"><div class="call"><span>AI · 02</span><span>EN + ES</span></div><div class="date">17<small>Jan</small></div><h3>Automating One Routine Task Without Writing Code</h3><div class="es">Automatiza una tarea diaria</div><div class="t">2:00 PM EN · 4:00 PM ES</div></article>
+      <article class="card"><div class="call"><span>AI · 03</span><span>EN + ES</span></div><div class="date">24<small>Jan</small></div><h3>AI for Customer Replies, Estimates, and Reviews</h3><div class="es">Respuestas, presupuestos y reseñas</div><div class="t">2:00 PM EN · 4:00 PM ES</div></article>
+      <article class="card"><div class="call"><span>AI · 04</span><span>EN + ES</span></div><div class="date">31<small>Jan</small></div><h3>Building Your One-Page AI Safety and Work Guide</h3><div class="es">Tu guía de IA en una página</div><div class="t">2:00 PM EN · 4:00 PM ES</div></article>
+      <article class="card"><div class="call"><span>AI · 05</span><span>EN + ES</span></div><div class="date">7<small>Feb</small></div><h3>Spotting AI Voice Scams, Fake Texts, and Phone Safety</h3><div class="es">Estafas con voces de IA</div><div class="t">2:00 PM EN · 4:00 PM ES</div></article>
+    </div>
+    <div class="foot"><p>Classes meet in our smart-TV classroom at 925 Jerusalem Avenue. Seats are free but limited, so please register ahead on our community portal.</p><div class="row"><a class="btn btn-brass" href="https://community.byrncenter.org/event-registration">Reserve a free seat</a><a class="btn btn-ghost-l" href="https://community.byrncenter.org/event-registration">Reservar en español</a></div></div>
+  </div>
+</section>
+
+<section class="events">
+  <div class="wrap">
+    <span class="label">Also on the calendar</span>
+    <h2 class="h2" style="margin-top:16px">Come by, <em>it's all free.</em></h2>
+    <div class="evg">
+      <figure class="poster"><img src="../assets/img/flyer-unclaimed-money.jpg" alt="Unclaimed Money Seminar flyer, Saturday January 23"><p>Saturday, Jan 23 at 10:30 AM, with the Office of the NYS Comptroller.</p></figure>
+      <ul class="list">
+        <li><div class="d"><b>23</b>Jan · Sat</div><div><h3>Unclaimed Money Seminar</h3><p>New York State may be holding money in your name. With Legislators Viviana L. Russell and Olena Nicks. 10:30 AM.</p></div><span class="chip">Seminar</span></li>
+        <li><div class="d"><b>2</b>Jan · Sat</div><div><h3>Victory Readers Book Club</h3><p>Presented by Cornerstone Book Club. Also Jan 9, 16 and 23, 1:00 to 2:00 PM.</p></div><span class="chip">Book club</span></li>
+        <li><div class="d"><b>Mo.</b>Monthly</div><div><h3>Leadership Masterclass</h3><p>Practical leadership for working adults and young professionals.</p></div><span class="chip">Learning</span></li>
+        <li><div class="d"><b>Wk.</b>Weekends</div><div><h3>Community Yoga</h3><p>Plus FIT Church Nassau County classes. All levels welcome.</p></div><span class="chip">Wellness</span></li>
+        <li><div class="d"><b>+</b>Open call</div><div><h3>Share Your Expertise: Teach at the Byrne Center</h3><p>Bring a class to Uniondale. Rooms with smart TVs and workstations.</p></div><span class="chip">Get involved</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="top"><div><span class="label">The card catalogue</span><h2 class="h2" style="margin-top:16px">Programs for <em>every age.</em></h2></div><p>An intergenerational, multicultural, multi-service center, working with skilled local providers to deliver safe, supportive experiences.</p></div>
+    <div class="drawers">
+      <a class="drawer" href="#visit"><span class="plate">Drawer A</span><span class="knob"></span><h3>Youth and Children</h3><p>Homework help, sports, arts, summer camp and teen leadership.</p></a>
+      <a class="drawer" href="#visit"><span class="plate">Drawer B</span><span class="knob"></span><h3>Seniors</h3><p>The Senior Reading Circle, wellness classes and good company.</p></a>
+      <a class="drawer" href="#visit"><span class="plate">Drawer C</span><span class="knob"></span><h3>Sports and Fitness</h3><p>Two ballfields where hundreds of children play each week.</p></a>
+      <a class="drawer" href="#visit"><span class="plate">Drawer D</span><span class="knob"></span><h3>Health and Wellness</h3><p>Weekend Community Yoga and FIT Church Nassau County.</p></a>
+      <a class="drawer" href="#room"><span class="plate">Drawer E</span><span class="knob"></span><h3>Learning and Mentoring</h3><p>Little Readers, Teen Book Club, Book Lovers Club and AI workshops.</p></a>
+      <a class="drawer" href="#visit"><span class="plate">Drawer F</span><span class="knob"></span><h3>Diverse History Library</h3><p>Diverse histories and Black History Month programs.</p></a>
+      <a class="drawer" href="#visit"><span class="plate">Drawer G</span><span class="knob"></span><h3>UCCYP and Men Youth Group</h3><p>Confidence, leadership and lasting friendships.</p></a>
+      <a class="drawer" href="#visit"><span class="plate">Drawer H</span><span class="knob"></span><h3>Advocacy and Policy</h3><p>Speaking up for Uniondale residents on what matters.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="watch" id="watch">
+  <div class="wrap">
+    <div class="head"><span class="label c">Stories from the neighborhood</span><h2 class="h2" style="margin-top:16px">See the Center <em>in action.</em></h2><p>Recent videos from our YouTube channel, @byrncenter516.</p></div>
+    <div class="vrow">
+      <figure><a class="vid" href="https://www.youtube.com/watch?v=uOtRNZoIXv4" data-yt="uOtRNZoIXv4" aria-label="Play video: Build the Fields"><div class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/uOtRNZoIXv4/maxresdefault.jpg" alt=""><span class="play">Watch</span></div></a><figcaption>Build the Fields: regulation turf for Uniondale</figcaption></figure>
+      <figure><a class="vid" href="https://www.youtube.com/watch?v=Lpegh8j3e6w" data-yt="Lpegh8j3e6w" aria-label="Play video: Heroes in the Community 2026"><div class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/Lpegh8j3e6w/maxresdefault.jpg" alt=""><span class="play">Watch</span></div></a><figcaption>Heroes in the Community 2026, Starlight Gala</figcaption></figure>
+      <figure><a class="vid" href="https://www.youtube.com/watch?v=SjW1-gzsXwU" data-yt="SjW1-gzsXwU" aria-label="Play video: John J. Byrne Community Center"><div class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/SjW1-gzsXwU/sddefault.jpg" alt=""><span class="play">Watch</span></div></a><figcaption>Welcome to the John J. Byrne Community Center</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="grid">
+      <div class="text"><span class="label">Our story</span><p>Founded in 1986 by Uniondale residents to create a safe, supportive space where families and youth could thrive. The Center carries the name of the Reverend John J. Byrne, honoring his years of dedication to Uniondale's young people. Today we serve more than 35,000 residents of Uniondale and neighboring communities, and since 2009 we have honored local Heroes in the Community every year.</p></div>
+      <div><blockquote>"We envision a future where diverse families unite to fulfill their aspirations."</blockquote>
+        <div class="ledger"><div><b>35K+</b><span>Residents served</span></div><div><b>1,000+</b><span>Neighbors every year</span></div><div><b>1986</b><span>Doors opened</span></div><div><b>2009</b><span>Heroes honored since</span></div></div>
+      </div>
+    </div>
+    <div class="notes">
+      <a class="note" href="#story"><span><small>Uniondale Herald · Dec 22, 2026</small><b>A "Winter Wonderland" inclusive workshop at the Center</b></span><img src="../assets/img/winter-wonderland.jpg" alt=""></a>
+      <a class="note" href="#story"><span><small>Community · Nov 29, 2026</small><b>Shake-A-Rake: Hofstra students gave our grounds a Saturday</b></span><img src="../assets/img/shake-a-rake.jpg" alt=""></a>
+    </div>
+  </div>
+</section>
+
+<section class="support" id="support">
+  <div class="wrap">
+    <div class="grid">
+      <div><span class="label">Keep the lamps lit</span><h2 class="h2" style="margin-top:16px">Every gift keeps programs <em>free.</em></h2><p>As a nonprofit, the Center relies on neighbors like you: youth programs, affordable wellness and education, scholarships, and new regulation turf for our ballfields. Donations are tax deductible to the extent allowed by law.</p><a class="btn btn-brass" href="#support">Make a donation</a></div>
+      <div class="tiles">
+        <a class="tile" href="#support"><b>Sponsor the Gala</b><span>Eight levels, $500 to $25,000</span></a>
+        <a class="tile" href="#support"><b>Become a member</b><span>Individual, family, senior, organization</span></a>
+        <a class="tile" href="#support"><b>Volunteer</b><span>Lend a hand on a Saturday</span></a>
+        <a class="tile" href="#support"><b>Give by mail</b><span>P.O. Box 53, Uniondale, NY 11553</span></a>
+        <a class="tile wide" href="#watch"><span><b>Build the Fields</b><span>Phase one is fully bid and ready to build</span></span><span>Learn more</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="label">Come say hello</span>
+        <address>925 Jerusalem Avenue<br>Uniondale, NY 11553</address>
+        <p class="sub">Next to Turtle Hook Middle School, across the street from Grace Cathedral. Parking is in the rear. Satellite locations at 800 and 806 Jerusalem Avenue.</p>
+        <div class="hours"><div>Monday to Friday<span>11:00 AM to 1:30 PM</span></div><div>Saturday<span>10:00 AM to 1:00 PM</span></div><div>Sunday<span>Closed, except classes</span></div><div>Phone<a href="tel:+15165548124">(516) 554-8124</a></div><div>Email<a href="mailto:info@byrncenter.org">info@byrncenter.org</a></div></div>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-moss" href="https://maps.google.com/?q=925+Jerusalem+Avenue+Uniondale+NY+11553">Get directions</a><a class="btn btn-ghost" href="tel:+15165548124">Call the front desk</a></div>
+      </div>
+      <figure class="mapf"><img src="../assets/img/map-925.jpg" alt="Map of 925 Jerusalem Avenue, Uniondale"></figure>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span class="crest"><img src="../assets/img/logo-mark.png" alt=""><span><b>John J. Byrne Community Center</b><br>Uniondale Neighborhood Center, Inc. · © 2026</span></span>
+    <nav><a href="#room">Events</a><a href="#catalog">Programs</a><a href="#support">Volunteer</a><a href="#visit">Contact</a><a href="https://www.youtube.com/@byrncenter516">YouTube</a></nav>
+  </div>
+</footer>
+<nav class="cs-pill" aria-label="Concept navigation">
+<a href="index.html">All 30</a><span class="cs-sep" aria-hidden="true"></span>
+<a href="11-espresso-linen.html" data-cs-n="11" aria-label="Previous concept">&#8249; Prev</a>
+<span class="cs-cur" aria-current="page"><b>12</b><span class="cs-name">Botanical Library</span></span>
+<a href="13-terracotta-courtyard.html" data-cs-n="13" aria-label="Next concept">Next &#8250;</a>
+<span class="cs-sep" aria-hidden="true"></span><a href="../index.html">V2 Site</a>
+</nav>
+<script id="cs-pill-js">
+(function(){
+  /* Upgrade any Prev/Next link that still points at the gallery once the gallery lists that concept. */
+  var pend=[].slice.call(document.querySelectorAll('.cs-pill a[data-cs-n]')).filter(function(a){return a.getAttribute('href').indexOf('index.html')===0;});
+  if(pend.length&&window.fetch){fetch('index.html').then(function(r){return r.text();}).then(function(t){
+    pend.forEach(function(a){var m=t.match(new RegExp('href="('+a.getAttribute('data-cs-n')+'-[a-z0-9-]+\.html)"'));if(m)a.setAttribute('href',m[1]);});
+  }).catch(function(){});}
+  document.querySelectorAll('[data-yt]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      e.preventDefault();el.removeAttribute('href');
+      var id=el.getAttribute('data-yt'),box=el.querySelector('[data-yt-frame]')||el;
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+      f.title=el.getAttribute('aria-label')||'YouTube video';
+      f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen=true;
+      f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+      if(getComputedStyle(box).position==='static')box.style.position='relative';
+      box.innerHTML='';box.appendChild(f);
+    },{once:true});
+  });
+})();
+</script>
+</body>
+</html>

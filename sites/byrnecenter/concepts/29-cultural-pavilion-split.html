@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#11241E">
+<title>Concept 29 · Cultural Pavilion Split · John J. Byrne Community Center</title>
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#11241E; --ink2:#0A1915; --ink3:#1A342C; --cream:#F2ECDF; --cream2:#E8DFCD; --gold:#C9A26B; --gold-l:#E2C492;
+  --mute:#9DAFA7; --sans:"Manrope",-apple-system,"Segoe UI",sans-serif; --serif:"Bodoni Moda",Georgia,serif;
+  --pad:clamp(22px,4.2vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font:400 16.5px/1.65 var(--sans);overflow-x:hidden;padding-bottom:76px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}
+ul{list-style:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--gold);color:var(--ink);padding:8px 14px;z-index:300}
+.arr{width:17px;height:17px;flex:none}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.kicker::before{content:"";width:24px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:700 14px/1 var(--sans);letter-spacing:.02em;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:var(--ink2)}
+.btn-gold:hover{background:var(--gold-l)}
+.btn-cream{background:var(--cream);color:var(--ink)}
+.btn-cream:hover{background:#fff}
+.btn-line{border:1px solid rgba(242,236,223,.45);color:var(--cream)}
+.btn-line:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+
+/* Split shell */
+.pavilion{display:grid;grid-template-columns:42% 58%;align-items:start}
+.rail{position:sticky;top:0;height:100vh;min-height:620px;background:radial-gradient(90% 60% at 0% 0%,rgba(201,162,107,.16),transparent 58%),var(--ink);border-right:1px solid rgba(242,236,223,.14);padding:clamp(24px,3vw,44px) clamp(24px,3.2vw,48px) 72px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;overflow:hidden}
+.rail::after{content:"";position:absolute;right:-90px;bottom:-90px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(201,162,107,.2);pointer-events:none}
+.rail-top{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:40px;height:auto;border-radius:50%;border:1px solid rgba(201,162,107,.6);padding:6px}
+.brand b{display:block;font:600 15px/1.1 var(--serif);letter-spacing:.01em;color:var(--cream)}
+.brand small{display:block;font:600 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:5px}
+.rail-top .give{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(201,162,107,.6);border-radius:999px;padding:11px 16px;color:var(--gold-l);transition:background .2s,color .2s}
+.rail-top .give:hover{background:var(--gold);color:var(--ink2)}
+.rail-mid{position:relative;z-index:1}
+.rail-mid .kicker{margin-bottom:14px}
+.rail-mid h1{font:400 clamp(46px,4.4vw,78px)/.94 var(--serif);letter-spacing:-.01em;color:var(--cream)}
+.rail-mid h1 em{font-style:italic;color:var(--gold-l)}
+.rail-mid p{margin-top:16px;color:var(--mute);font-size:15.5px;line-height:1.6;max-width:36ch}
+.rail-index{margin-top:clamp(18px,3vh,34px);border-top:1px solid rgba(242,236,223,.16)}
+.rail-index a{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid rgba(242,236,223,.1);color:var(--mute);font:500 13px/1 var(--sans);letter-spacing:.04em;transition:color .2s,padding .25s}
+.rail-index a span{font:600 10.5px/1 var(--sans);letter-spacing:.14em;color:var(--gold)}
+.rail-index a i{font-style:normal;opacity:0;transition:opacity .2s,transform .2s;transform:translateX(-4px)}
+.rail-index a:hover{color:var(--cream);padding-left:6px}
+.rail-index a:hover i,.rail-index a.active i{opacity:1;transform:none}
+.rail-index a.active{color:var(--cream)}
+.rail-index a.active span{color:var(--gold-l)}
+.rail-foot{position:relative;z-index:1;border-top:1px solid rgba(242,236,223,.16);padding-top:16px;display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.rail-foot div{display:flex;gap:12px}
+.rail-foot b{flex:0 0 64px;font:600 10px/1.8 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.rail-foot a{color:var(--cream)}
+.rail-foot a:hover{color:var(--gold-l)}
+
+/* Gallery panels */
+.gallery{min-width:0}
+.panel{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink2);border-bottom:1px solid rgba(242,236,223,.12)}
+.panel .bg{position:absolute;inset:0;z-index:0}
+.panel .bg img{width:100%;height:100%;object-fit:cover}
+.panel .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,21,.42) 0%,rgba(10,25,21,.12) 28%,rgba(10,25,21,.78) 66%,rgba(10,25,21,.96) 100%)}
+.panel .in{position:relative;z-index:2;padding:clamp(28px,4vw,64px) clamp(24px,4vw,64px) clamp(34px,5vw,70px);width:100%}
+.panel .num{position:absolute;right:clamp(22px,3vw,48px);top:clamp(22px,4vh,44px);z-index:2;font:400 clamp(60px,7vw,120px)/.8 var(--serif);color:rgba(242,236,223,.9);text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.panel h2{font:400 clamp(40px,4.6vw,82px)/.94 var(--serif);letter-spacing:-.012em;color:var(--cream);max-width:15ch;margin:14px 0 16px}
+.panel h2 em{font-style:italic;color:var(--gold-l)}
+.panel p.lead{max-width:46ch;color:rgba(242,236,223,.84);font-size:clamp(16px,1.2vw,18.5px);line-height:1.65;margin-bottom:26px}
+.panel .actions{display:flex;flex-wrap:wrap;gap:12px}
+.panel .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;font-size:13px;color:rgba(242,236,223,.7);letter-spacing:.04em}
+.panel .meta b{color:var(--gold-l);font-weight:600;margin-right:6px}
+
+/* Panel 2: season */
+.season{background:radial-gradient(80% 70% at 100% 0%,rgba(201,162,107,.18),transparent 60%),var(--ink);justify-content:center}
+.season .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.78fr);gap:clamp(24px,3.6vw,56px);align-items:center;padding-top:clamp(70px,9vh,110px)}
+.season .num{color:rgba(201,162,107,.3)}
+.season h2{margin-top:12px}
+.agenda-top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(242,236,223,.24);padding-bottom:12px;margin:22px 0 0}
+.agenda-top h3{font:500 20px/1 var(--serif);letter-spacing:.01em;color:var(--cream)}
+.lang{display:inline-flex;border:1px solid rgba(242,236,223,.3);border-radius:999px;padding:3px}
+.lang button{padding:7px 13px;border-radius:999px;font:700 11.5px/1 var(--sans);letter-spacing:.06em;color:rgba(242,236,223,.8)}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--ink2)}
+.lesson{display:grid;grid-template-columns:58px 1fr 22px;gap:14px;align-items:center;padding:15px 2px;border-bottom:1px solid rgba(242,236,223,.13);transition:background .25s,padding .25s}
+.lesson:hover{background:rgba(255,255,255,.05);padding-left:10px;padding-right:10px}
+.lesson time{line-height:1}
+.lesson time b{display:block;font:400 32px/1 var(--serif);color:var(--cream)}
+.lesson time span{display:block;font:700 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:4px}
+.lesson .t{display:block;font:500 clamp(17px,1.25vw,21px)/1.2 var(--serif);letter-spacing:.005em;color:var(--cream)}
+.lesson .s{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.lesson .arr{color:var(--gold);opacity:.7;transition:transform .25s}
+.lesson:hover .arr{transform:translateX(4px)}
+.flyercol{position:relative}
+.flyercol .frame{background:var(--cream);padding:10px;border-radius:2px;transform:rotate(1.6deg);box-shadow:16px 18px 0 rgba(201,162,107,.9),0 30px 60px -24px rgba(0,0,0,.7)}
+.flyercol .frame img{width:100%;aspect-ratio:900/1165;object-fit:cover}
+.flyercol figcaption{margin-top:24px;font-size:12.5px;color:var(--mute);line-height:1.5}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.times div{border:1px solid rgba(242,236,223,.18);padding:12px 14px;border-radius:4px}
+.times small{display:block;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.times b{font:500 19px/1.1 var(--serif);color:var(--cream)}
+
+/* Panel 3: programs */
+.programs .in{padding-top:36vh}
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin-top:8px}
+.prog{display:grid;grid-template-columns:34px 1fr 20px;gap:12px;align-items:baseline;padding:16px 2px;border-top:1px solid rgba(242,236,223,.2);transition:padding .25s,background .25s}
+.prog:hover{padding-left:10px;padding-right:10px;background:rgba(242,236,223,.06)}
+.prog .n{font:600 10.5px/1.6 var(--sans);letter-spacing:.12em;color:var(--gold)}
+.prog h3{font:500 clamp(19px,1.5vw,25px)/1.08 var(--serif);color:var(--cream);margin-bottom:4px}
+.prog p{font-size:13px;color:var(--mute);line-height:1.5}
+.prog .arr{color:var(--gold);opacity:.6}
+.panel .more{display:inline-flex;align-items:center;gap:9px;margin-top:22px;font:700 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-l);border-bottom:1px solid rgba(201,162,107,.5);padding-bottom:6px}
+
+/* Panel 4: films */
+.films{background:radial-gradient(80% 70% at 0% 0%,rgba(201,162,107,.16),transparent 58%),var(--ink2);justify-content:center}
+.films .in{padding-top:clamp(70px,9vh,110px)}
+.films .num{color:rgba(201,162,107,.3)}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.film{position:relative;display:block;border:1px solid rgba(201,162,107,.3);background:#08120f;overflow:hidden;transition:border-color .3s,transform .3s}
+.film:hover{border-color:var(--gold);transform:translateY(-4px)}
+.film .ph{position:relative;aspect-ratio:16/11;overflow:hidden}
+.film .ph img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:transform .6s,opacity .3s}
+.film:hover .ph img{transform:scale(1.05);opacity:1}
+.film .pl{position:absolute;left:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink2);display:grid;place-items:center}
+.film .pl svg{width:14px;height:14px;margin-left:2px}
+.film .tx{padding:13px 14px 16px}
+.film small{display:block;font:600 9.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.film h3{font:500 19px/1.1 var(--serif);color:var(--cream)}
+.film p{font-size:12.5px;color:var(--mute);margin-top:3px}
+
+/* Panel 5: support + visit */
+.visit{background:var(--cream);color:var(--ink);justify-content:center}
+.visit .num{color:rgba(17,36,30,.14);text-shadow:none}
+.visit .kicker{color:#8a6a2f}
+.visit h2{color:var(--ink)}
+.visit h2 em{color:#A67C3A}
+.visit p.lead{color:#42534C}
+.visit .in{padding-top:clamp(70px,9vh,110px)}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,3.6vw,56px);align-items:start;margin-top:8px}
+.vrows{border-top:1px solid rgba(17,36,30,.2)}
+.vrow{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid rgba(17,36,30,.14);font-size:14.5px;color:#2c3f38}
+.vrow b{font:600 10px/2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#8a6a2f}
+.vrow a:hover{text-decoration:underline;text-underline-offset:3px}
+.visit .btn-line{border-color:var(--ink);color:var(--ink)}
+.visit .btn-line:hover{background:var(--ink);color:var(--cream)}
+.vmap{border-radius:6px;overflow:hidden;border:1px solid rgba(17,36,30,.18);aspect-ratio:874/715}
+.vmap img{width:100%;height:100%;object-fit:cover}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.way{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:15px 16px;border-radius:4px;font:600 14px/1.2 var(--sans);transition:background .25s,color .25s}
+.way:hover{background:#A67C3A;color:var(--ink2)}
+.way small{display:block;font-weight:400;font-size:11.5px;opacity:.7;margin-top:3px}
+.way span[aria-hidden]{font-size:16px}
+
+/* Footer inside visit panel */
+.endrow{margin-top:clamp(30px,5vh,54px);border-top:1px solid rgba(17,36,30,.2);padding-top:16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#66736d}
+
+/* Pill */
+.cs-pill{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:rgba(8,22,18,.93);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 12px 34px rgba(0,0,0,.4),inset 0 0 0 1px rgba(201,162,107,.32);font:600 12.5px/1 var(--sans);color:#F1EADB;white-space:nowrap;max-width:calc(100vw - 20px)}
+.cs-pill a,.cs-pill .cs-now{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;transition:background .18s,color .18s}
+.cs-pill a:hover{background:rgba(255,255,255,.12);color:#fff}
+.cs-pill svg{width:13px;height:13px}
+.cs-pill .cs-now{background:var(--gold);color:var(--ink2);font-weight:700;cursor:default}
+.cs-pill .cs-now i{font-style:normal;font-weight:500;opacity:.65}
+.cs-pill .cs-now em{font-style:normal;font-weight:600;opacity:.85}
+.cs-pill .cs-sep{width:1px;height:18px;background:rgba(201,162,107,.3);margin:0 3px}
+.cs-pill .cs-arr{padding:0 11px}
+.cs-pill .cs-v2{color:var(--gold-l)}
+
+#player{background:#0A1915;color:#fff;width:min(92vw,940px);padding:10px 16px 12px;border:1px solid rgba(201,162,107,.4);font:500 15px/1.2 var(--sans)}
+#player::backdrop{background:rgba(0,0,0,.84)}
+#player .pv{display:flex;justify-content:space-between;align-items:center;padding:4px 0 10px}
+#player button{padding:8px 10px;color:#fff}
+#player button:hover{background:rgba(255,255,255,.12)}
+#player .screen{aspect-ratio:16/9;background:#000}
+#player iframe{width:100%;height:100%;border:0;display:block}
+#player .pvlink{display:inline-block;padding:10px 2px 2px;color:var(--gold-l)}
+
+@media (max-width:1100px){
+  .pavilion{grid-template-columns:1fr}
+  .rail{position:relative;height:auto;min-height:0;border-right:0;border-bottom:1px solid rgba(242,236,223,.16);padding:34px 6vw 38px;gap:22px}
+  .rail-mid h1{font-size:clamp(48px,8vw,84px)}
+  .rail-mid p{max-width:50ch}
+  .rail-index{display:flex;flex-wrap:wrap;gap:8px;border:0;margin-top:18px}
+  .rail-index a{border:1px solid rgba(242,236,223,.2);border-radius:999px;padding:9px 14px;grid-template-columns:auto auto auto;gap:7px}
+  .rail-index a i{display:none}
+  .rail-index a.active{background:var(--gold);color:var(--ink2);border-color:var(--gold)}
+  .rail-index a.active span{color:var(--ink2)}
+  .panel{min-height:0}
+  .panel .in{padding-top:clamp(120px,30vh,260px)}
+  .programs .in,.season .in,.films .in,.visit .in{padding-top:44px}
+  .season .in,.visit-grid{grid-template-columns:1fr}
+  .flyercol{max-width:300px}
+  .programs .bg{position:relative;height:46vw;min-height:240px}
+  .programs{display:block;background:var(--ink2)}
+  .programs .bg::after{display:none}
+  .programs .in{padding-top:40px}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  body{font-size:16px;padding-bottom:68px}
+  .rail-top .give{display:none}
+  .rail-foot div{flex-direction:column;gap:2px}
+  .rail-foot b{flex:none}
+  .panel .num{font-size:56px;top:16px;right:18px}
+  .panel h2{font-size:clamp(36px,10.4vw,50px)}
+  .learn th,.lesson{grid-template-columns:48px 1fr 18px;gap:10px}
+  .lesson time b{font-size:27px}
+  .prog-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .times{grid-template-columns:1fr 1fr}
+  .ways{grid-template-columns:1fr}
+  .vrow{grid-template-columns:1fr;gap:2px}
+  .endrow{padding-bottom:88px}
+  .cs-pill{gap:0;bottom:8px}
+  .cs-pill a,.cs-pill .cs-now{height:32px;padding:0 9px;font-size:12px}
+  .cs-pill .cs-now em,.cs-pill .cs-word{display:none}
+  .cs-pill .cs-arr{padding:0 8px}
+  .cs-pill .cs-sep{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="pavilion">
+  <aside class="rail" aria-label="About the Center">
+    <div class="rail-top">
+      <a class="brand" href="#top" aria-label="John J. Byrne Community Center, home">
+        <img src="../assets/img/logo-color.png" alt="">
+        <span><b>John J. Byrne Community Center</b><small>Uniondale · Est. 1986</small></span>
+      </a>
+      <a class="give" href="https://byrncenter.org/donate/">Donate</a>
+    </div>
+
+    <div class="rail-mid">
+      <span class="kicker">A cultural pavilion</span>
+      <h1>The people's <em>pavilion</em> on Jerusalem Avenue.</h1>
+      <p>A scroll through Byrne Center life: the lawn, the classroom, the programs and the films, one full-bleed chapter at a time.</p>
+      <nav class="rail-index" aria-label="Gallery chapters">
+        <a href="#p-arrival" class="active"><span>01</span>Arrival<i>→</i></a>
+        <a href="#p-season"><span>02</span>The Season<i>→</i></a>
+        <a href="#p-programs"><span>03</span>Programs<i>→</i></a>
+        <a href="#p-films"><span>04</span>On Screen<i>→</i></a>
+        <a href="#p-visit"><span>05</span>Visit<i>→</i></a>
+      </nav>
+    </div>
+
+    <div class="rail-foot">
+      <div><b>Address</b><span>925 Jerusalem Avenue, Uniondale, NY 11553</span></div>
+      <div><b>Phone</b><span><a href="tel:+15165548124">(516) 554-8124</a> · <a href="mailto:info@byrncenter.org">info@byrncenter.org</a></span></div>
+      <div><b>Hours</b><span>Mon to Fri 11:00 AM to 1:30 PM · Sat 10:00 AM to 1:00 PM</span></div>
+    </div>
+  </aside>
+
+  <main class="gallery" id="main">
+    <section class="panel" id="p-arrival" aria-label="Welcome">
+      <div class="bg"><img src="../assets/img/shake-a-rake.jpg" alt="Hofstra student volunteers raking autumn leaves in front of the white clapboard Byrne Community Center" fetchpriority="high"></div>
+      <span class="num" aria-hidden="true">01</span>
+      <div class="in">
+        <span class="kicker">Chapter 01 · Arrival</span>
+        <h2>A home for every generation, <em>neighbor.</em></h2>
+        <p class="lead">After-school activities for kids, skill building for adults and active, engaging lifestyles for older adults. Pull up a chair, there is room for you here.</p>
+        <div class="actions">
+          <a class="btn btn-gold" href="https://community.byrncenter.org/event-registration">Reserve a free AI seat <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn btn-line" href="#p-programs">See programs</a>
+        </div>
+        <div class="meta"><span><b>Where</b>925 Jerusalem Avenue, Uniondale</span><span><b>Call</b><a href="tel:+15165548124">(516) 554-8124</a></span><span><b>Parking</b>In the rear</span></div>
+      </div>
+    </section>
+
+    <section class="panel season" id="p-season" aria-label="The Winter AI Series">
+      <span class="num" aria-hidden="true">02</span>
+      <div class="in">
+        <div>
+          <span class="kicker">Chapter 02 · The Season</span>
+          <h2>Five Sundays of <em>free AI classes.</em></h2>
+          <p class="lead" style="margin-bottom:0">Sundays, Jan 10 to Feb 7, 2027. Taught live by local instructor Sam Ochoa. Safe sample files only, nothing sold, no experience needed. Come to one Sunday or all five.</p>
+          <div class="times">
+            <div><small>English</small><b>2:00 to 3:30 PM</b></div>
+            <div><small>Español</small><b>4:00 to 5:30 PM</b></div>
+          </div>
+          <div class="agenda-top">
+            <h3>The syllabus</h3>
+            <form class="lang" role="group" aria-label="Workshop titles and detail links">
+              <button type="button" aria-pressed="true" lang="en">English</button>
+              <button type="button" aria-pressed="false" lang="es">Español</button>
+            </form>
+          </div>
+          <div class="dates">
+            <a class="lesson" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-es="https://byrncenter.org/event/taller-gratuito-de-ia-10-enero-correo-archivos-calendario/">
+              <time datetime="2027-01-10"><b>10</b><span>Jan</span></time>
+              <span><span class="t" lang="en">Using AI With Your Email, Files, and Calendar</span><span class="t" lang="es" hidden>Correo, archivos y calendario</span><span class="s" lang="en">Week 1 of 5</span><span class="s" lang="es" hidden>Semana 1 de 5</span></span>
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="lesson" href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/" data-es="https://byrncenter.org/event/taller-gratuito-de-ia-17-enero-automatiza-una-tarea/">
+              <time datetime="2027-01-17"><b>17</b><span>Jan</span></time>
+              <span><span class="t" lang="en">Automating One Routine Task Without Writing Code</span><span class="t" lang="es" hidden>Automatiza una tarea diaria</span><span class="s" lang="en">Week 2 of 5</span><span class="s" lang="es" hidden>Semana 2 de 5</span></span>
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="lesson" href="https://byrncenter.org/event/free-ai-workshop-jan-24-customer-replies-estimates-reviews/" data-es="https://byrncenter.org/event/taller-gratuito-de-ia-24-enero-respuestas-presupuestos-resenas/">
+              <time datetime="2027-01-24"><b>24</b><span>Jan</span></time>
+              <span><span class="t" lang="en">AI for Customer Replies, Estimates, and Reviews</span><span class="t" lang="es" hidden>Respuestas a clientes, presupuestos y reseñas</span><span class="s" lang="en">Week 3 of 5</span><span class="s" lang="es" hidden>Semana 3 de 5</span></span>
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="lesson" href="https://byrncenter.org/event/free-ai-workshop-jan-31-one-page-ai-safety-guide/" data-es="https://byrncenter.org/event/taller-gratuito-de-ia-31-enero-guia-de-seguridad/">
+              <time datetime="2027-01-31"><b>31</b><span>Jan</span></time>
+              <span><span class="t" lang="en">Building Your One-Page AI Safety and Work Guide</span><span class="t" lang="es" hidden>Tu guía de seguridad para usar IA</span><span class="s" lang="en">Week 4 of 5</span><span class="s" lang="es" hidden>Semana 4 de 5</span></span>
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a class="lesson" href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/" data-es="https://byrncenter.org/event/taller-gratuito-de-ia-7-febrero-estafas-con-voces-de-ia/">
+              <time datetime="2027-02-07"><b>7</b><span>Feb</span></time>
+              <span><span class="t" lang="en">Spotting AI Voice Scams, Fake Texts, and Phone Safety</span><span class="t" lang="es" hidden>Detecta estafas con voces de IA y mensajes falsos</span><span class="s" lang="en">Week 5 of 5</span><span class="s" lang="es" hidden>Semana 5 de 5</span></span>
+              <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="actions" style="margin-top:22px">
+            <a class="btn btn-gold" href="https://community.byrncenter.org/event-registration">Save a seat on SuiteDash <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="btn btn-line" href="https://byrncenter.org/events-calendar/">Full calendar</a>
+          </div>
+        </div>
+        <figure class="flyercol">
+          <div class="frame"><img src="../assets/img/flyer-jan-10.jpg" alt="Flyer for the free AI workshop Using AI With Your Email, Files, and Calendar on January 10" loading="lazy"></div>
+          <figcaption>Week one: Jan 10. Also Victory Readers Book Club on Saturdays at 1:00 PM, and the Unclaimed Money Seminar on Jan 23 at 10:30 AM.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel programs" id="p-programs" aria-label="Programs">
+      <div class="bg"><img src="../assets/img/winter-wonderland.jpg" alt="Neighbors smiling with Santa at the Winter Wonderland inclusive workshop" loading="lazy"></div>
+      <span class="num" aria-hidden="true">03</span>
+      <div class="in">
+        <span class="kicker">Chapter 03 · Programs</span>
+        <h2>Something good, <em>every day of the week.</em></h2>
+        <p class="lead">An intergenerational, multicultural, multi-service center, working with skilled local providers to deliver safe, supportive experiences.</p>
+        <div class="prog-grid">
+          <a class="prog" href="https://byrncenter.org/youth-and-children/"><span class="n">01</span><div><h3>Youth and Children</h3><p>After-school homework help, sports, arts, summer camp and mentoring.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="prog" href="https://byrncenter.org/seniors-2/"><span class="n">02</span><div><h3>Seniors</h3><p>The Senior Reading Circle, wellness classes and good company.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="prog" href="https://byrncenter.org/sports-and-recreation/"><span class="n">03</span><div><h3>Sports and Fitness</h3><p>Two ballfields where hundreds of Uniondale children play each week.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="prog" href="https://byrncenter.org/health-and-wellness/"><span class="n">04</span><div><h3>Health and Wellness</h3><p>Weekend Community Yoga and FIT Church Nassau County classes.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="prog" href="https://byrncenter.org/learning-and-mentoring/"><span class="n">05</span><div><h3>Learning and Mentoring</h3><p>Little Readers, Teen Book Club, Leadership Masterclass and free AI workshops.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="prog" href="https://byrncenter.org/diverse-history-library/"><span class="n">06</span><div><h3>Diverse History Library</h3><p>Celebrating diverse histories and Black History Month programs.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="prog" href="https://byrncenter.org/uniondale-community-council-youth-project-uccyp/"><span class="n">07</span><div><h3>UCCYP and Men Youth Group</h3><p>Confidence, leadership and lasting friendships.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          <a class="prog" href="https://byrncenter.org/advocacy/"><span class="n">08</span><div><h3>Advocacy and Policy</h3><p>Speaking up for Uniondale residents on the issues that matter.</p></div><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <a class="more" href="https://byrncenter.org/programs/">All programs →</a>
+      </div>
+    </section>
+
+    <section class="panel films" id="p-films" aria-label="Community films">
+      <span class="num" aria-hidden="true">04</span>
+      <div class="in">
+        <span class="kicker">Chapter 04 · On Screen</span>
+        <h2>Stories from <em>@byrncenter516.</em></h2>
+        <p class="lead">Three short films from our YouTube channel. Press play and stay for all of them.</p>
+        <div class="fgrid">
+          <a class="film" href="https://www.youtube.com/watch?v=uOtRNZoIXv4" data-video="uOtRNZoIXv4" data-title="Build the Fields" aria-label="Play video: Build the Fields">
+            <span class="ph"><img src="https://i.ytimg.com/vi/uOtRNZoIXv4/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 2.5 17 10 5 17.5z"/></svg></span></span>
+            <span class="tx"><small>Film 01</small><h3>Build the Fields</h3><p>Help turn our ballfields into regulation turf.</p></span>
+          </a>
+          <a class="film" href="https://www.youtube.com/watch?v=Lpegh8j3e6w" data-video="Lpegh8j3e6w" data-title="Heroes in the Community 2026 | Starlight Gala" aria-label="Play video: Heroes in the Community 2026 Starlight Gala">
+            <span class="ph"><img src="https://i.ytimg.com/vi/Lpegh8j3e6w/maxresdefault.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 2.5 17 10 5 17.5z"/></svg></span></span>
+            <span class="tx"><small>Film 02</small><h3>Heroes in the Community 2026</h3><p>The Starlight Gala, in full.</p></span>
+          </a>
+          <a class="film" href="https://www.youtube.com/watch?v=SjW1-gzsXwU" data-video="SjW1-gzsXwU" data-title="John J. Byrne Community Center" aria-label="Play video: Inside the Center">
+            <span class="ph"><img src="https://i.ytimg.com/vi/SjW1-gzsXwU/sddefault.jpg" alt="" loading="lazy"><span class="pl"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 2.5 17 10 5 17.5z"/></svg></span></span>
+            <span class="tx"><small>Film 03</small><h3>Inside the Center</h3><p>A visit to 925 Jerusalem Avenue.</p></span>
+          </a>
+        </div>
+        <a class="more" href="https://www.youtube.com/@byrncenter516">Watch on @byrncenter516 →</a>
+      </div>
+    </section>
+
+    <section class="panel visit" id="p-visit" aria-label="Visit and support">
+      <span class="num" aria-hidden="true">05</span>
+      <div class="in">
+        <span class="kicker">Chapter 05 · Visit and Support</span>
+        <h2>Come say hello. <em>Keep it free.</em></h2>
+        <p class="lead" style="max-width:56ch">Founded in 1986 by Uniondale residents. More than 35,000 neighbors have benefited from the Center's work, and over 1,000 are served every single year. Every gift keeps programs free for Uniondale families.</p>
+        <div class="visit-grid">
+          <div>
+            <div class="vrows">
+              <div class="vrow"><b>Address</b><span><a href="https://www.google.com/maps/search/?api=1&amp;query=925+Jerusalem+Avenue+Uniondale+NY+11553">925 Jerusalem Avenue, Uniondale, NY 11553</a><br>Next to Turtle Hook Middle School. Parking in the rear.</span></div>
+              <div class="vrow"><b>Phone</b><span><a href="tel:+15165548124">(516) 554-8124</a> · <a href="mailto:info@byrncenter.org">info@byrncenter.org</a></span></div>
+              <div class="vrow"><b>Hours</b><span>Mon to Fri: 11:00 AM to 1:30 PM<br>Saturday: 10:00 AM to 1:00 PM<br>Sunday: office closed</span></div>
+              <div class="vrow"><b>Mail</b><span>Uniondale Neighborhood Center, Inc., P.O. Box 53, Uniondale, NY 11553</span></div>
+            </div>
+            <div class="actions" style="margin-top:22px">
+              <a class="btn btn-gold" href="https://byrncenter.org/donate/">Make a donation <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="btn btn-line" href="https://byrncenter.org/volunteer/">Volunteer</a>
+            </div>
+            <div class="ways">
+              <a class="way" href="https://byrncenter.org/gala/sponsorship/"><span>Sponsor the Gala<small>Eight levels, $500 to $25,000</small></span><span aria-hidden="true">→</span></a>
+              <a class="way" href="https://byrncenter.org/become-a-member/"><span>Become a member<small>Individual, family, senior, org</small></span><span aria-hidden="true">→</span></a>
+              <a class="way" href="https://byrncenter.org/build-the-fields/"><span>Build the Fields<small>Phase one is ready to build</small></span><span aria-hidden="true">→</span></a>
+              <a class="way" href="https://byrncenter.org/book-an-event/"><span>Book a room<small>Host your event here</small></span><span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div>
+            <div class="vmap"><img src="../assets/img/map-925.jpg" alt="Map of 925 Jerusalem Avenue, Uniondale" loading="lazy"></div>
+            <p style="font-size:13px;color:#5b6a64;margin-top:10px;line-height:1.5">Heroes in the Community Gala: 2027 date to be announced. Donations are tax deductible to the extent allowed by law.</p>
+          </div>
+        </div>
+        <div class="endrow"><span>© 2026 John J. Byrne Community Center · Uniondale Neighborhood Center, Inc.</span><span>Concept 29 · Cultural Pavilion Split</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="player" aria-label="Video player">
+  <div class="pv"><strong></strong><button type="button" aria-label="Close video">Close ×</button></div>
+  <div class="screen"></div>
+  <a class="pvlink" target="_blank" rel="noopener" href="https://www.youtube.com/@byrncenter516">Watch on YouTube →</a>
+</dialog>
+
+<!--CS-PILL-->
+<nav class="cs-pill" aria-label="Concept switcher">
+  <a class="cs-all" href="index.html" title="All 30 concepts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>All 30</a>
+  <span class="cs-sep" aria-hidden="true"></span>
+  <a class="cs-arr" href="28-charcoal-linen-duality.html" rel="prev" aria-label="Previous concept: Charcoal & Linen Duality"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span class="cs-word">Prev</span></a>
+  <span class="cs-now" aria-current="page"><b>Concept 29</b><i>/ 30</i><em>Cultural Pavilion Split</em></span>
+  <a class="cs-arr" href="30-byrne-flagship-fusion.html" rel="next" aria-label="Next concept: The Byrne Flagship"><span class="cs-word">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+  <span class="cs-sep" aria-hidden="true"></span>
+  <a class="cs-v2" href="../index.html">V2 Site</a>
+</nav>
+<!--/CS-PILL-->
+
+<script>
+(function(){
+  var links=Array.prototype.slice.call(document.querySelectorAll('.rail-index a'));
+  var panels=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        var i=panels.indexOf(en.target);
+        links.forEach(function(l,j){l.classList.toggle('active',j===i);});
+      }
+    });
+  },{rootMargin:'-45% 0px -45% 0px',threshold:0});
+  panels.forEach(function(p){if(p)io.observe(p);});
+  document.querySelectorAll('.lang button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var es=btn.lang==='es';
+      document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      document.querySelectorAll('.lesson').forEach(function(a){
+        a.dataset.en=a.dataset.en||a.getAttribute('href');
+        a.setAttribute('href',es?a.dataset.es:a.dataset.en);
+        a.querySelectorAll('[lang=en]').forEach(function(n){n.hidden=es;});
+        a.querySelectorAll('[lang=es]').forEach(function(n){n.hidden=!es;});
+      });
+    });
+  });
+  var player=document.querySelector('#player');
+  document.querySelectorAll('[data-video]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.metaKey||e.ctrlKey||e.shiftKey||!player.showModal)return;
+      e.preventDefault();
+      player.querySelector('strong').textContent=a.dataset.title;
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1&rel=0';
+      f.title=a.dataset.title;
+      f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen=true;
+      player.querySelector('.screen').replaceChildren(f);
+      player.showModal();
+    });
+  });
+  if(player){
+    var close=function(){player.close();};
+    player.querySelector('button').addEventListener('click',close);
+    player.addEventListener('click',function(e){if(e.target===player)close();});
+    player.addEventListener('close',function(){player.querySelector('.screen').replaceChildren();});
+  }
+})();
+</script>
+</body>
+</html>
