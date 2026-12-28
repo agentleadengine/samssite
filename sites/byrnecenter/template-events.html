@@ -6,12 +6,13 @@
 <title>Community Events Calendar | John J. Byrne Community Center</title>
 <meta name="description" content="Workshops, book clubs, seminars and community gatherings at the John J. Byrne Community Center in Uniondale, NY. Filter by category and language.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1B3228">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/_parts/events-group.css">
 </head>
 <body data-page="events">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,21 +22,38 @@
 <main id="main">
 
   <!-- 1. Page hero -->
-  <section class="page-hero" aria-labelledby="ph-title">
+  <section class="page-hero evl-hero" aria-labelledby="ph-title">
     <div class="container">
-      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Events</span>
-      <h1 id="ph-title">Community Events Calendar</h1>
+      <span class="label">Community calendar · Winter 2027</span>
+      <h1 id="ph-title">Everything coming up, <em>all free.</em></h1>
       <p>Workshops, book clubs, seminars and community gatherings at 925 Jerusalem Avenue and with partners across Uniondale.</p>
-      <div class="tags">
-        <span class="tag tag-dark">Free AI workshops</span>
-        <span class="tag tag-dark">Book clubs</span>
-        <span class="tag tag-dark">Seminars</span>
+      <div class="evl-meta"><span><b>AI workshops</b> Sundays, Jan 10 to Feb 7</span><span><b>Book club</b> Saturdays, 1:00 PM</span><span><b>Call</b> (516) 554-8124</span></div>
+    </div>
+  </section>
+
+  <!-- 2. Featured series: reading room index cards -->
+  <section class="evl-room" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="evl-room-head">
+        <div><span class="label">Featured series · English and Spanish</span><h2 class="h2" id="featured-title">Five Sundays, <em>two languages,</em> one patient teacher.</h2></div>
+        <div><p>Free hands-on AI and digital safety workshops, January 10 to February 7, 2027. Every session stands on its own, so come for one topic or join all five. Taught live by local instructor Sam Ochoa.</p><div class="evl-slots"><span><b>English</b>2:00 to 3:30 PM</span><span><b>Español</b>4:00 to 5:30 PM</span></div></div>
+      </div>
+      <div class="evl-cards">
+        <a class="evl-card" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html"><span class="call"><span>AI · 01</span><span>EN + ES</span></span><span class="date">10<small>Jan</small></span><h3>Using AI With Your Email, Files, and Calendar</h3><span class="es" lang="es">Correo, archivos y calendario</span><span class="t">2:00 PM EN · 4:00 PM ES</span></a>
+        <a class="evl-card" href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/"><span class="call"><span>AI · 02</span><span>EN + ES</span></span><span class="date">17<small>Jan</small></span><h3>Automating One Routine Task Without Writing Code</h3><span class="es" lang="es">Automatiza una tarea diaria</span><span class="t">2:00 PM EN · 4:00 PM ES</span></a>
+        <a class="evl-card" href="https://byrncenter.org/event/free-ai-workshop-jan-24-customer-replies-estimates-reviews/"><span class="call"><span>AI · 03</span><span>EN + ES</span></span><span class="date">24<small>Jan</small></span><h3>AI for Customer Replies, Estimates, and Reviews</h3><span class="es" lang="es">Respuestas a clientes, presupuestos y reseñas</span><span class="t">2:00 PM EN · 4:00 PM ES</span></a>
+        <a class="evl-card" href="https://byrncenter.org/event/free-ai-workshop-jan-31-one-page-ai-safety-guide/"><span class="call"><span>AI · 04</span><span>EN + ES</span></span><span class="date">31<small>Jan</small></span><h3>Building Your One-Page AI Safety and Work Guide</h3><span class="es" lang="es">Tu guía de seguridad para usar IA</span><span class="t">2:00 PM EN · 4:00 PM ES</span></a>
+        <a class="evl-card" href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/"><span class="call"><span>AI · 05</span><span>EN + ES</span></span><span class="date">7<small>Feb</small></span><h3>Spotting AI Voice Scams, Fake Texts, and Phone Safety</h3><span class="es" lang="es">Detecta estafas con voces de IA y mensajes falsos</span><span class="t">2:00 PM EN · 4:00 PM ES</span></a>
+      </div>
+      <div class="evl-room-foot">
+        <ul><li>Free for adults 18+, with zero sales pitch</li><li>Safe sample files only: nobody connects a personal account in class</li></ul>
+        <a class="btn btn-brass" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html">Week 1 details and RSVP</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. Filter row -->
-  <div class="filter-sticky">
+  <!-- 3. Filter row (hooks used by app.js: .filter-sticky .pill[data-filter], #month-jump) -->
+  <div class="filter-sticky evl-filter">
     <div class="container">
       <div class="filter-row">
         <div class="filter-groups">
@@ -45,6 +63,7 @@
             <button class="pill" type="button" data-filter="cat" data-value="ai" aria-pressed="false">AI Workshops</button>
             <button class="pill" type="button" data-filter="cat" data-value="books" aria-pressed="false">Book Clubs</button>
             <button class="pill" type="button" data-filter="cat" data-value="seminar" aria-pressed="false">Seminars</button>
+            <button class="pill" type="button" data-filter="cat" data-value="classes" aria-pressed="false">Classes</button>
             <button class="pill" type="button" data-filter="cat" data-value="wellness" aria-pressed="false">Wellness</button>
             <button class="pill" type="button" data-filter="cat" data-value="youth" aria-pressed="false">Youth</button>
             <button class="pill" type="button" data-filter="cat" data-value="gala" aria-pressed="false">Gala</button>
@@ -60,305 +79,188 @@
           <select id="month-jump">
             <option value="jan-2027">January 2027</option>
             <option value="feb-2027">February 2027</option>
+            <option value="ongoing">Ongoing</option>
           </select>
         </label>
       </div>
     </div>
   </div>
 
-  <!-- 3. Featured series -->
-  <section class="section-tight band-warm" aria-labelledby="featured-title">
+  <!-- 4. Upcoming events (hooks: #event-list .ev2[data-cat][data-lang], .month-group, #events-count, #events-empty) -->
+  <section class="evl-sec" aria-labelledby="upcoming-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head evl-head">
+        <div><span class="label">Upcoming events</span><h2 class="h2" id="upcoming-title">On <em>the calendar.</em></h2></div>
+        <p class="evl-count" id="events-count" aria-live="polite">18 events</p>
+      </div>
+
+      <div class="evl-layout">
         <div>
-          <p class="kicker">Featured series · English &amp; Spanish</p>
-          <h2 id="featured-title">Free hands-on AI and digital safety workshops</h2>
-          <p>Five Sundays, January 10 to February 7, 2027. Every session stands on its own, so come for one topic or join all five. Taught live by local instructor Sam Ochoa.</p>
-        </div>
-      </div>
-      <div class="split">
-        <div class="card">
-          <h3>What every session includes</h3>
-          <ul class="check-list">
-            <li>Free for adults 18+, with zero sales pitch</li>
-            <li>English 2:00 to 3:30 PM, Spanish 4:00 to 5:30 PM</li>
-            <li>Safe sample files only: nobody connects a personal account in class</li>
-          </ul>
-          <div class="btn-row mt-5">
-            <a class="link-arrow" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html">Week 1 details and RSVP <span aria-hidden="true">→</span></a>
+          <div id="event-list">
+            <div class="month-group" id="jan-2027" data-month="jan">
+              <h2 class="month-head">January 2027</h2>
+              <div class="ecal">
+                <a class="ev2 ecal-row" href="https://byrncenter.org/event/victory-readers-book-club/" data-cat="books" data-lang="en">
+                  <span class="ecal-d"><b>2</b>Jan · Sat</span>
+                  <span class="ecal-b"><span class="chip">Book club</span><h3>Victory Readers Book Club</h3><span class="ecal-when"><time datetime="2027-01-02T13:00">1:00 to 2:00 PM</time></span><span class="ecal-p">Presented by Cornerstone Book Club and shared with the community by the Center. Saturdays through January 23.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row" href="https://byrncenter.org/event/victory-readers-book-club-2/" data-cat="books" data-lang="en">
+                  <span class="ecal-d"><b>9</b>Jan · Sat</span>
+                  <span class="ecal-b"><span class="chip">Book club</span><h3>Victory Readers Book Club</h3><span class="ecal-when"><time datetime="2027-01-09T13:00">1:00 to 2:00 PM</time></span><span class="ecal-p">Presented by Cornerstone Book Club and shared with the community by the Center. Saturdays through January 23.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html" data-cat="ai" data-lang="en">
+                  <span class="ecal-d"><b>10</b>Jan · Sun</span>
+                  <span class="ecal-b"><span class="chip">Free · English</span><h3>Using AI With Your Email, Files, and Calendar</h3><span class="ecal-es" lang="es">Correo, archivos y calendario</span><span class="ecal-when"><time datetime="2027-01-10T14:00">English 2:00 to 3:30 PM</time></span><span class="ecal-p">Free AI workshop, week 1 of 5. Hands-on, beginner friendly, safe sample files only.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/taller-gratuito-de-ia-10-enero-correo-archivos-calendario/" data-cat="ai" data-lang="es" lang="es">
+                  <span class="ecal-d"><b>10</b>Ene · Dom</span>
+                  <span class="ecal-b"><span class="chip">Gratis · Español</span><h3>Correo, archivos y calendario</h3><span class="ecal-es" lang="en">Using AI With Your Email, Files, and Calendar</span><span class="ecal-when"><time datetime="2027-01-10T16:00">Español 4:00 to 5:30 PM</time></span><span class="ecal-p">Taller gratuito de IA, semana 1 de 5. Práctico, para principiantes, solo archivos de práctica seguros.</span></span>
+                  <span class="ecal-go">Detalles</span>
+                </a>
+                <a class="ev2 ecal-row" href="https://byrncenter.org/event/victory-readers-book-club-3/" data-cat="books" data-lang="en">
+                  <span class="ecal-d"><b>16</b>Jan · Sat</span>
+                  <span class="ecal-b"><span class="chip">Book club</span><h3>Victory Readers Book Club</h3><span class="ecal-when"><time datetime="2027-01-16T13:00">1:00 to 2:00 PM</time></span><span class="ecal-p">Presented by Cornerstone Book Club and shared with the community by the Center. Saturdays through January 23.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/" data-cat="ai" data-lang="en">
+                  <span class="ecal-d"><b>17</b>Jan · Sun</span>
+                  <span class="ecal-b"><span class="chip">Free · English</span><h3>Automating One Routine Task Without Writing Code</h3><span class="ecal-es" lang="es">Automatiza una tarea diaria</span><span class="ecal-when"><time datetime="2027-01-17T14:00">English 2:00 to 3:30 PM</time></span><span class="ecal-p">Free AI workshop, week 2 of 5. Hands-on, beginner friendly, safe sample files only.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/taller-gratuito-de-ia-17-enero-automatiza-una-tarea/" data-cat="ai" data-lang="es" lang="es">
+                  <span class="ecal-d"><b>17</b>Ene · Dom</span>
+                  <span class="ecal-b"><span class="chip">Gratis · Español</span><h3>Automatiza una tarea diaria</h3><span class="ecal-es" lang="en">Automating One Routine Task Without Writing Code</span><span class="ecal-when"><time datetime="2027-01-17T16:00">Español 4:00 to 5:30 PM</time></span><span class="ecal-p">Taller gratuito de IA, semana 2 de 5. Práctico, para principiantes, solo archivos de práctica seguros.</span></span>
+                  <span class="ecal-go">Detalles</span>
+                </a>
+                <a class="ev2 ecal-row" href="https://byrncenter.org/event/unclaimed-money-seminar-with-the-nys-comptrollers-office/" data-cat="seminar" data-lang="en">
+                  <span class="ecal-d"><b>23</b>Jan · Sat</span>
+                  <span class="ecal-b"><span class="chip">Free seminar</span><h3>Unclaimed Money Seminar with the NYS Comptroller&#x27;s Office</h3><span class="ecal-when"><time datetime="2027-01-23T10:30">10:30 to 11:30 AM</time></span><span class="ecal-p">New York State may be holding money in your name. Co-hosted by Nassau County Legislators Viviana L. Russell (District 2) and Olena Nicks (District 5). Victory Readers meets the same day at 1:00 PM.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row" href="https://byrncenter.org/event/victory-readers-book-club-4/" data-cat="books" data-lang="en">
+                  <span class="ecal-d"><b>23</b>Jan · Sat</span>
+                  <span class="ecal-b"><span class="chip">Book club</span><h3>Victory Readers Book Club</h3><span class="ecal-when"><time datetime="2027-01-23T13:00">1:00 to 2:00 PM</time></span><span class="ecal-p">Presented by Cornerstone Book Club and shared with the community by the Center. Saturdays through January 23.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/free-ai-workshop-jan-24-customer-replies-estimates-reviews/" data-cat="ai" data-lang="en">
+                  <span class="ecal-d"><b>24</b>Jan · Sun</span>
+                  <span class="ecal-b"><span class="chip">Free · English</span><h3>AI for Customer Replies, Estimates, and Reviews</h3><span class="ecal-es" lang="es">Respuestas a clientes, presupuestos y reseñas</span><span class="ecal-when"><time datetime="2027-01-24T14:00">English 2:00 to 3:30 PM</time></span><span class="ecal-p">Free AI workshop, week 3 of 5. Hands-on, beginner friendly, safe sample files only.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/taller-gratuito-de-ia-24-enero-respuestas-presupuestos-resenas/" data-cat="ai" data-lang="es" lang="es">
+                  <span class="ecal-d"><b>24</b>Ene · Dom</span>
+                  <span class="ecal-b"><span class="chip">Gratis · Español</span><h3>Respuestas a clientes, presupuestos y reseñas</h3><span class="ecal-es" lang="en">AI for Customer Replies, Estimates, and Reviews</span><span class="ecal-when"><time datetime="2027-01-24T16:00">Español 4:00 to 5:30 PM</time></span><span class="ecal-p">Taller gratuito de IA, semana 3 de 5. Práctico, para principiantes, solo archivos de práctica seguros.</span></span>
+                  <span class="ecal-go">Detalles</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/free-ai-workshop-jan-31-one-page-ai-safety-guide/" data-cat="ai" data-lang="en">
+                  <span class="ecal-d"><b>31</b>Jan · Sun</span>
+                  <span class="ecal-b"><span class="chip">Free · English</span><h3>Building Your One-Page AI Safety and Work Guide</h3><span class="ecal-es" lang="es">Tu guía de seguridad para usar IA</span><span class="ecal-when"><time datetime="2027-01-31T14:00">English 2:00 to 3:30 PM</time></span><span class="ecal-p">Free AI workshop, week 4 of 5. Hands-on, beginner friendly, safe sample files only.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/taller-gratuito-de-ia-31-enero-guia-de-seguridad/" data-cat="ai" data-lang="es" lang="es">
+                  <span class="ecal-d"><b>31</b>Ene · Dom</span>
+                  <span class="ecal-b"><span class="chip">Gratis · Español</span><h3>Tu guía de seguridad para usar IA</h3><span class="ecal-es" lang="en">Building Your One-Page AI Safety and Work Guide</span><span class="ecal-when"><time datetime="2027-01-31T16:00">Español 4:00 to 5:30 PM</time></span><span class="ecal-p">Taller gratuito de IA, semana 4 de 5. Práctico, para principiantes, solo archivos de práctica seguros.</span></span>
+                  <span class="ecal-go">Detalles</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="month-group" id="feb-2027" data-month="feb">
+              <h2 class="month-head">February 2027</h2>
+              <div class="ecal">
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/" data-cat="ai" data-lang="en">
+                  <span class="ecal-d"><b>7</b>Feb · Sun</span>
+                  <span class="ecal-b"><span class="chip">Free · English</span><h3>Spotting AI Voice Scams, Fake Texts, and Phone Safety</h3><span class="ecal-es" lang="es">Detecta estafas con voces de IA y mensajes falsos</span><span class="ecal-when"><time datetime="2027-02-07T14:00">English 2:00 to 3:30 PM</time></span><span class="ecal-p">Free AI workshop, week 5 of 5. Hands-on, beginner friendly, safe sample files only.</span></span>
+                  <span class="ecal-go">Details</span>
+                </a>
+                <a class="ev2 ecal-row is-ai" href="https://byrncenter.org/event/taller-gratuito-de-ia-7-febrero-estafas-con-voces-de-ia/" data-cat="ai" data-lang="es" lang="es">
+                  <span class="ecal-d"><b>7</b>Feb · Dom</span>
+                  <span class="ecal-b"><span class="chip">Gratis · Español</span><h3>Detecta estafas con voces de IA y mensajes falsos</h3><span class="ecal-es" lang="en">Spotting AI Voice Scams, Fake Texts, and Phone Safety</span><span class="ecal-when"><time datetime="2027-02-07T16:00">Español 4:00 to 5:30 PM</time></span><span class="ecal-p">Taller gratuito de IA, semana 5 de 5. Práctico, para principiantes, solo archivos de práctica seguros.</span></span>
+                  <span class="ecal-go">Detalles</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="month-group" id="ongoing" data-month="ongoing">
+              <h2 class="month-head">Ongoing</h2>
+              <div class="ecal">
+                <div class="ev2 ecal-row is-static" data-cat="classes" data-lang="en">
+                  <span class="ecal-d is-cadence"><b>Monthly</b>Ongoing</span>
+                  <span class="ecal-b"><span class="chip">Class</span><h3>Leadership Masterclass</h3><span class="ecal-p">Grow your confidence and leadership skills at our monthly masterclass.</span><span class="ecal-when">Contact the Center for the next date.</span></span>
+                </div>
+                <div class="ev2 ecal-row is-static" data-cat="wellness" data-lang="en">
+                  <span class="ecal-d is-cadence"><b>Weekends</b>Ongoing</span>
+                  <span class="ecal-b"><span class="chip">Wellness</span><h3>Community Yoga</h3><span class="ecal-p">Stretch, breathe and recharge with weekend yoga sessions. All levels welcome.</span><span class="ecal-when">Meets on weekends. Call for current times.</span></span>
+                </div>
+                <div class="ev2 ecal-row is-static" data-cat="classes" data-lang="en">
+                  <span class="ecal-d is-cadence"><b>Open call</b>Ongoing</span>
+                  <span class="ecal-b"><span class="chip">Teach with us</span><h3>Share Your Expertise: Teach at the Byrne Center</h3><span class="ecal-p">Bring a class or workshop to Uniondale. Rooms with smart TVs and workstations. Call <a href="tel:+15165548124">(516) 554-8124</a> or email <a href="mailto:info@byrncenter.org">info@byrncenter.org</a>.</span></span>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="series" role="list">
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html">
-            <span class="si-date"><small>Jan</small><b>10</b></span>
-            <span><h3>Using AI With Your Email, Files, and Calendar</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/">
-            <span class="si-date"><small>Jan</small><b>17</b></span>
-            <span><h3>Automating One Routine Task Without Writing Code</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-24-customer-replies-estimates-reviews/">
-            <span class="si-date"><small>Jan</small><b>24</b></span>
-            <span><h3>AI for Customer Replies, Estimates, and Reviews</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-jan-31-one-page-ai-safety-guide/">
-            <span class="si-date"><small>Jan</small><b>31</b></span>
-            <span><h3>Building Your One-Page AI Safety and Work Guide</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-          <a role="listitem" class="series-item" href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/">
-            <span class="si-date"><small>Feb</small><b>7</b></span>
-            <span><h3>Spotting AI Voice Scams, Fake Texts, and Phone Safety</h3><span class="si-times"><span>English 2:00 PM</span><span class="es">Español 4:00 PM</span></span></span>
-            <span class="si-cta">Details →</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- 4. Upcoming events -->
-  <section class="section" style="padding-top:0" aria-labelledby="upcoming-title">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Upcoming events</p>
-          <h2 id="upcoming-title">On the calendar</h2>
-        </div>
-        <p class="muted small" id="events-count" aria-live="polite">15 events</p>
-      </div>
-
-      <div id="event-list">
-        <div class="month-group" id="jan-2027" data-month="jan">
-          <h2 class="month-head">January 2027</h2>
-          <div class="ev-grid">
-            <a class="ev2" href="https://byrncenter.org/event/victory-readers-book-club/" data-cat="books" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg><b>Victory Readers</b><small>Book club · Cornerstone</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag">Book club</span><span class="badge">Every Saturday</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sat, Jan 2 · 1:00 to 2:00 PM</span>
-                <h3>Victory Readers Book Club</h3>
-                <span class="ev2-where">Presented by Cornerstone Book Club</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/victory-readers-book-club-2/" data-cat="books" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg><b>Victory Readers</b><small>Book club · Cornerstone</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag">Book club</span><span class="badge">Every Saturday</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sat, Jan 9 · 1:00 to 2:00 PM</span>
-                <h3>Victory Readers Book Club</h3>
-                <span class="ev2-where">Presented by Cornerstone Book Club</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/free-ai-workshop-jan-10-email-files-calendar/" data-tpl="template-event-detail.html" data-cat="ai" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>AI workshop</b><small>Free · English</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Free</span><span class="badge badge-lang">EN + ES</span><span class="badge">English</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sun, Jan 10 · 2:00 to 3:30 PM</span>
-                <h3>Using AI With Your Email, Files, and Calendar</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/taller-gratuito-de-ia-10-enero-correo-archivos-calendario/" data-cat="ai" data-lang="es" lang="es">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>Taller de IA</b><small>Gratuito · Español</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Gratis</span><span class="badge badge-lang">ES</span><span class="badge">Español</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Dom, Ene 10 · 4:00 to 5:30 PM</span>
-                <h3>Correo, archivos y calendario (Taller gratuito de IA)</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/victory-readers-book-club-3/" data-cat="books" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg><b>Victory Readers</b><small>Book club · Cornerstone</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag">Book club</span><span class="badge">Every Saturday</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sat, Jan 16 · 1:00 to 2:00 PM</span>
-                <h3>Victory Readers Book Club</h3>
-                <span class="ev2-where">Presented by Cornerstone Book Club</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/free-ai-workshop-jan-17-automating-routine-tasks/" data-cat="ai" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>AI workshop</b><small>Free · English</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Free</span><span class="badge badge-lang">EN + ES</span><span class="badge">English</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sun, Jan 17 · 2:00 to 3:30 PM</span>
-                <h3>Automating One Routine Task Without Writing Code</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/taller-gratuito-de-ia-17-enero-automatiza-una-tarea/" data-cat="ai" data-lang="es" lang="es">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>Taller de IA</b><small>Gratuito · Español</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Gratis</span><span class="badge badge-lang">ES</span><span class="badge">Español</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Dom, Ene 17 · 4:00 to 5:30 PM</span>
-                <h3>Automatiza una tarea diaria (Taller gratuito de IA)</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/unclaimed-money-seminar-with-the-nys-comptrollers-office/" data-cat="seminar" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-ink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><b>Unclaimed Money</b><small>NYS Comptroller's Office</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Free</span><span class="badge">Seminar</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sat, Jan 23 · 10:30 to 11:30 AM</span>
-                <h3>Unclaimed Money Seminar with the NYS Comptroller's Office</h3>
-                <span class="ev2-where">With Legislators Russell and Nicks</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/victory-readers-book-club-4/" data-cat="books" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg><b>Victory Readers</b><small>Book club · Cornerstone</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag">Book club</span><span class="badge">Every Saturday</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sat, Jan 23 · 1:00 to 2:00 PM</span>
-                <h3>Victory Readers Book Club</h3>
-                <span class="ev2-where">Presented by Cornerstone Book Club</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/free-ai-workshop-jan-24-customer-replies-estimates-reviews/" data-cat="ai" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>AI workshop</b><small>Free · English</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Free</span><span class="badge badge-lang">EN + ES</span><span class="badge">English</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sun, Jan 24 · 2:00 to 3:30 PM</span>
-                <h3>AI for Customer Replies, Estimates, and Reviews</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/taller-gratuito-de-ia-24-enero-respuestas-presupuestos-resenas/" data-cat="ai" data-lang="es" lang="es">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>Taller de IA</b><small>Gratuito · Español</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Gratis</span><span class="badge badge-lang">ES</span><span class="badge">Español</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Dom, Ene 24 · 4:00 to 5:30 PM</span>
-                <h3>Respuestas a clientes, presupuestos y reseñas (Taller gratuito de IA)</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/free-ai-workshop-jan-31-one-page-ai-safety-guide/" data-cat="ai" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>AI workshop</b><small>Free · English</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Free</span><span class="badge badge-lang">EN + ES</span><span class="badge">English</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sun, Jan 31 · 2:00 to 3:30 PM</span>
-                <h3>Building Your One-Page AI Safety and Work Guide</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/taller-gratuito-de-ia-31-enero-guia-de-seguridad/" data-cat="ai" data-lang="es" lang="es">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>Taller de IA</b><small>Gratuito · Español</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Gratis</span><span class="badge badge-lang">ES</span><span class="badge">Español</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Dom, Ene 31 · 4:00 to 5:30 PM</span>
-                <h3>Tu guía de seguridad para usar IA (Taller gratuito de IA)</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
+          <div class="ev-empty evl-empty" id="events-empty" role="status">
+            <b>Nothing on the shelf for that mix.</b>
+            <span>No events match these filters. Try another category or language, or choose All to see every upcoming event.</span>
           </div>
         </div>
 
-        <div class="month-group" id="feb-2027" data-month="feb">
-          <h2 class="month-head">February 2027</h2>
-          <div class="ev-grid">
-            <a class="ev2" href="https://byrncenter.org/event/free-ai-workshop-feb-7-spotting-ai-voice-scams/" data-cat="ai" data-lang="en">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>AI workshop</b><small>Free · English</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Free</span><span class="badge badge-lang">EN + ES</span><span class="badge">English</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Sun, Feb 7 · 2:00 to 3:30 PM</span>
-                <h3>Spotting AI Voice Scams, Fake Texts, and Phone Safety</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-            <a class="ev2" href="https://byrncenter.org/event/taller-gratuito-de-ia-7-febrero-estafas-con-voces-de-ia/" data-cat="ai" data-lang="es" lang="es">
-              <span class="ev2-media">
-                <span class="ev2-cover cover-cobalt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8M12 16v4"/><path d="M8 10l2 2 4-4"/></svg><b>Taller de IA</b><small>Gratuito · Español</small></span>
-                <span class="ev2-badges"><span class="badge"><span class="tag tag-free">Gratis</span><span class="badge badge-lang">ES</span><span class="badge">Español</span></span>
-              </span>
-              <span class="ev2-body">
-                <span class="ev2-when">Dom, Feb 7 · 4:00 to 5:30 PM</span>
-                <h3>Detecta estafas con voces de IA y mensajes falsos (Taller gratuito de IA)</h3>
-                <span class="ev2-where">925 Jerusalem Avenue</span>
-              </span>
-            </a>
-          </div>
-        </div>
+        <aside class="evl-posters" aria-label="Event flyers">
+          <figure><div class="frame"><img src="assets/img/flyer-jan-10.jpg" alt="Free AI workshop flyer, Sunday January 10" width="900" height="1165" loading="lazy"></div><figcaption class="frame-caption">Free AI workshops start Sunday, Jan 10. English 2:00 PM, Español 4:00 PM.</figcaption></figure>
+          <figure><div class="frame"><img src="assets/img/flyer-unclaimed-money.jpg" alt="Unclaimed Money Seminar flyer, Saturday January 23" loading="lazy"></div><figcaption class="frame-caption">Saturday, Jan 23 at 10:30 AM, with the Office of the NYS Comptroller.</figcaption></figure>
+        </aside>
       </div>
-
-      <p class="ev-empty" id="events-empty" role="status">No events match these filters. Try another category or language, or choose All to see every upcoming event.</p>
     </div>
   </section>
 
   <!-- 5. Variant notes: series, venues, organizers -->
-  <section class="section-tight band-warm" aria-labelledby="variant-title">
+  <section class="evl-sec band-warm" aria-labelledby="variant-title">
     <div class="container">
-      <div class="split split-even">
-        <div class="stack">
-          <p class="kicker">Also uses this template</p>
-          <h2 id="variant-title">Series, venues and organizers</h2>
-          <p>Series, venue and organizer pages reuse this layout: the hero shows the series or venue name and the event grid starts pre-filtered to that group.</p>
+      <div class="evl-variant">
+        <div>
+          <span class="label">Also uses this template</span>
+          <h2 class="h2" id="variant-title">Series, venues <em>and organizers.</em></h2>
+          <p>Series, venue and organizer pages reuse this layout: the hero shows the series or venue name and the event list starts pre-filtered to that group.</p>
         </div>
-        <div class="link-list">
-          <a class="link-arrow" href="https://byrncenter.org/series/summer-camp/" data-tpl="template-events.html">Event series example: Summer camp <span aria-hidden="true">→</span></a>
-          <a class="link-arrow" href="https://byrncenter.org/venue/john-j-byrne-community-center/" data-tpl="template-events.html">Venue example: John J. Byrne Community Center <span aria-hidden="true">→</span></a>
-          <a class="link-arrow" href="https://byrncenter.org/organizer/jjbcc/" data-tpl="template-events.html">Organizer example: JJBCC <span aria-hidden="true">→</span></a>
-          <a class="link-arrow" href="https://byrncenter.org/our-calendars/" data-tpl="template-events.html">Our Calendars and the TeamUp calendar <span aria-hidden="true">→</span></a>
-        </div>
+        <ul class="evl-links">
+          <li><a href="https://byrncenter.org/series/summer-camp/" data-tpl="template-events.html"><small>Event series</small>Summer camp</a></li>
+          <li><a href="https://byrncenter.org/venue/john-j-byrne-community-center/" data-tpl="template-events.html"><small>Venue</small>John J. Byrne Community Center</a></li>
+          <li><a href="https://byrncenter.org/organizer/jjbcc/" data-tpl="template-events.html"><small>Organizer</small>JJBCC</a></li>
+          <li><a href="https://byrncenter.org/our-calendars/" data-tpl="template-events.html"><small>Calendars</small>Our Calendars and the TeamUp calendar</a></li>
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- 6. Past events archive -->
-  <section class="section" aria-labelledby="past-title">
+  <section class="evl-past" aria-labelledby="past-title">
     <div class="container">
-      <div class="cta-band">
+      <div class="evl-past-in">
         <div>
-          <h2 id="past-title">Looking for past events?</h2>
+          <span class="label">The archive</span>
+          <h2 class="h2" id="past-title">Looking for <em>past events?</em></h2>
           <p>Browse the archive, including the Doodly Doodle Community Egg Hunt and the 2025 Heroes in the Community Gala.</p>
         </div>
-        <a class="btn btn-outline" href="https://byrncenter.org/past-events/" data-tpl="template-events.html">Past events archive <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost-l" href="https://byrncenter.org/past-events/">Past events archive</a>
       </div>
     </div>
   </section>
 
   <!-- 7. Subscribe -->
-  <section class="section-tight band-white" aria-labelledby="sub-title">
+  <section class="evl-sec band-white" aria-labelledby="sub-title">
     <div class="container">
-      <div class="split split-even" style="align-items:center">
-        <div class="stack">
-          <p class="kicker">Never miss an event</p>
-          <h2 id="sub-title">Subscribe to the calendar</h2>
+      <div class="evl-sub">
+        <div>
+          <span class="label">Never miss an event</span>
+          <h2 class="h2" id="sub-title">Subscribe to <em>the calendar.</em></h2>
           <p>Add the Center's events to your own calendar so new dates appear automatically.</p>
-          <p class="small"><span class="confirm">[David to confirm: Google Calendar and iCal feed URLs]</span></p>
+          <p class="evl-small">New dates are posted on this calendar as soon as they are set.</p>
         </div>
-        <div class="btn-row">
-          <span class="btn btn-outline" aria-disabled="true">Google Calendar feed</span>
-          <span class="btn btn-outline" aria-disabled="true">iCal feed</span>
-        </div>
+        <div class="evl-sub-btns"><a class="btn btn-ghost" href="https://byrncenter.org/our-calendars/" data-tpl="template-events.html">Visit Our Calendars</a></div>
       </div>
     </div>
   </section>

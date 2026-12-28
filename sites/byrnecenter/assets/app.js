@@ -21,7 +21,7 @@
     { n: "08", file: "template-support.html", label: "Support", live: "https://byrncenter.org/donate/" },
     { n: "09", file: "template-directory.html", label: "Directory", live: "https://byrncenter.org/business-directory/" },
     { n: "10", file: "template-contact.html", label: "Contact", live: "https://byrncenter.org/contact-us/" },
-    { n: "Hub", file: "templates.html", label: "Approval Hub", live: null }
+    { n: "Tour", file: "templates.html", label: "Site tour", live: null }
   ];
 
   var NAV = [
@@ -62,8 +62,8 @@
   var CHEV = '<svg class="rd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
   var ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
   var ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
-  var BRAND = '<img src="assets/img/logo-mark.png" alt="" width="50" height="30">' +
-    '<span class="brand-text"><span class="brand-name">Byrne Center</span><span class="brand-sub">Uniondale, NY · Since 1986</span></span>';
+  var CREST = '<img src="assets/img/logo-mark.png" alt="" width="50" height="30">' +
+    '<span><b>John J. Byrne Community Center</b><small>Uniondale · Est. 1986</small></span>';
 
   /* ---------- Design Review dock: floating bottom pill ----------
      Prev / next arrows step through the templates; the middle button opens a
@@ -86,14 +86,14 @@
     }).join("");
 
     slot.outerHTML =
-      '<aside class="review-dock" aria-label="Design review" id="review-bar">' +
-      '<a class="rd-step" href="' + target(prev) + '" aria-label="Previous template: ' + prev.label + '">' + ARROW_L + "</a>" +
+      '<aside class="review-dock" aria-label="Site tour" id="review-bar">' +
+      '<a class="rd-step" href="' + target(prev) + '" aria-label="Previous page design: ' + prev.label + '">' + ARROW_L + "</a>" +
       '<button class="rd-toggle" type="button" aria-expanded="false" aria-controls="rd-menu">' +
-      '<span class="rd-dot" aria-hidden="true"></span><span class="rd-label">Design review</span>' +
-      '<span class="rd-current">' + (cur ? cur.n + " " + cur.label : "Templates") + "</span>" + CHEV + "</button>" +
-      '<a class="rd-step" href="' + target(next) + '" aria-label="Next template: ' + next.label + '">' + ARROW_R + "</a>" +
-      '<button class="rd-close" type="button" aria-label="Hide design review bar">' + ICON.close + "</button>" +
-      '<nav class="rd-menu" id="rd-menu" aria-label="Templates" hidden><span class="rd-head">Byrne Center redesign: 10 templates + hub</span>' + links + "</nav>" +
+      '<span class="rd-dot" aria-hidden="true"></span><span class="rd-label">Site tour</span>' +
+      '<span class="rd-current">' + (cur ? cur.n + " " + cur.label : "Site tour") + "</span>" + CHEV + "</button>" +
+      '<a class="rd-step" href="' + target(next) + '" aria-label="Next page design: ' + next.label + '">' + ARROW_R + "</a>" +
+      '<button class="rd-close" type="button" aria-label="Hide site tour bar">' + ICON.close + "</button>" +
+      '<nav class="rd-menu" id="rd-menu" aria-label="Page designs" hidden><span class="rd-head">The Byrne Center website: 10 page designs</span>' + links + "</nav>" +
       "</aside>";
 
     var dock = document.getElementById("review-bar");
@@ -102,8 +102,8 @@
     var restore = document.createElement("button");
     restore.className = "rb-restore";
     restore.type = "button";
-    restore.textContent = "Design review";
-    restore.setAttribute("aria-label", "Show design review bar");
+    restore.textContent = "Site tour";
+    restore.setAttribute("aria-label", "Show the site tour bar");
 
     function setMenu(open) { menu.hidden = !open; toggle.setAttribute("aria-expanded", open ? "true" : "false"); }
     toggle.addEventListener("click", function () { setMenu(menu.hidden); });
@@ -119,25 +119,32 @@
     if (hidden) hide();
   }
 
-  /* ---------- Header: white, sticky, one dark Donate pill ---------- */
+  /* ---------- Utility bar + masthead (Concept 12 Botanical Library) ----------
+     Moss utility line, then a sticky parchment masthead: nav left, crest
+     centred, nav and Donate right. Below 1240px the navs fold into a menu. */
   function header() {
     var slot = document.getElementById("site-header");
     if (!slot) return;
-    var navItems = NAV.map(function (n) {
+    var item = function (n) {
       return '<li><a href="' + href(n.tpl, n.live) + '"' + (n.page === page ? ' aria-current="page"' : "") + ">" + n.label + "</a></li>";
-    }).join("");
+    };
+    var left = NAV.slice(0, 4).map(item).join("");
+    var right = NAV.slice(4).map(item).join("");
+    var all = NAV.map(item).join("");
     var donate = href("template-support.html", "https://byrncenter.org/donate/");
+    var rsvp = href("template-event-detail.html", "https://community.byrncenter.org/event-registration");
 
     slot.outerHTML =
-      '<header class="site-header" id="top">' +
-      '<div class="container">' +
-      '<a class="brand" href="index.html" aria-label="John J. Byrne Community Center, home">' + BRAND + "</a>" +
-      '<nav class="main-nav" aria-label="Main"><ul>' + navItems + "</ul></nav>" +
-      '<div class="header-actions"><a class="h-phone" href="tel:+15165548124">(516) 554-8124</a>' +
-      '<a class="btn btn-dark btn-donate" href="' + donate + '">Donate</a>' +
+      '<div class="utility"><div class="container"><span>Free AI classes, Sundays Jan 10 to Feb 7, English and Spanish. <a href="' + rsvp + '">Reserve a seat</a></span>' +
+      '<span class="r"><a href="tel:+15165548124">(516) 554-8124</a><span>Mon to Fri 11:00 AM to 1:30 PM</span></span></div></div>' +
+      '<header class="site-header mast" id="top"><div class="container mast-in">' +
+      '<nav class="mast-nav mast-l" aria-label="Main"><ul>' + left + "</ul></nav>" +
+      '<a class="crest" href="index.html" aria-label="John J. Byrne Community Center, home">' + CREST + "</a>" +
+      '<div class="mast-r"><nav class="mast-nav" aria-label="More"><ul>' + right + "</ul></nav>" +
+      '<a class="btn btn-moss btn-donate" href="' + donate + '">Donate</a>' +
       '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">' + ICON.menu + "</button></div>" +
       "</div>" +
-      '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile"><div class="container"><ul>' + navItems +
+      '<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile"><div class="container"><ul>' + all +
       '<li><a href="tel:+15165548124">Call (516) 554-8124</a></li></ul></div></nav>' +
       "</header>";
 
@@ -146,7 +153,7 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    var btn = document.querySelector(".menu-toggle");
+    var btn = hdr.querySelector(".menu-toggle");
     var mnav = document.getElementById("mobile-nav");
     btn.addEventListener("click", function () {
       var open = mnav.classList.toggle("open");
@@ -159,36 +166,29 @@
     });
   }
 
-  /* ---------- Footer: stone, newsletter row, link columns ---------- */
+  /* ---------- Footer: moss, crest + mission, three link columns (Concept 12) ---------- */
   function footer() {
     var slot = document.getElementById("site-footer");
     if (!slot) return;
-    var col = function (title, items) {
-      return '<div class="footer-col"><h3>' + title + "</h3><ul>" + items.map(function (i) {
-        return '<li><a href="' + href(i[1], i[2]) + '">' + i[0] + "</a></li>";
-      }).join("") + "</ul></div>";
+    var links = function (items) {
+      return items.map(function (i) { return '<a href="' + href(i[1], i[2]) + '">' + i[0] + "</a>"; }).join("");
     };
     var year = new Date().getFullYear();
     slot.outerHTML =
-      '<footer class="site-footer"><div class="container">' +
-      '<div class="footer-cta"><h2>Stay close to the Center</h2>' +
-      '<form action="#" onsubmit="return false"><label for="ft-email">Events, workshops and news, in your inbox</label><input id="ft-email" type="email" placeholder="Your email address" autocomplete="email"><button class="btn btn-dark" type="submit">Subscribe</button></form></div>' +
-      '<div class="footer-top">' +
-      '<div class="footer-brand"><a class="brand" href="index.html" aria-label="John J. Byrne Community Center, home">' + BRAND + "</a>" +
-      "<p>We believe in a future where families of all ages, religions, races, and nationalities come together to achieve their aspirations.</p>" +
+      '<footer class="site-footer full"><div class="container">' +
+      '<div class="cols">' +
+      '<div><a class="crest" href="index.html" aria-label="John J. Byrne Community Center, home">' + CREST + "</a>" +
+      '<p class="mline">We believe in a future where families of all ages, religions, races, and nationalities come together to achieve their aspirations.</p>' +
       '<div class="social">' + socialHTML + "</div></div>" +
-      '<div class="footer-cols">' +
-      col("Visit", [["About the Center", "template-about.html", "https://byrncenter.org/about/"], ["Programs", "template-program.html", "https://byrncenter.org/programs/"], ["Events calendar", "template-events.html", "https://byrncenter.org/events-calendar/"], ["News and blog", "template-blog-list.html", "https://byrncenter.org/blog/"], ["Business directory", "template-directory.html", "https://byrncenter.org/business-directory/"]]) +
-      col("Get involved", [["Make a donation", "template-support.html", "https://byrncenter.org/donate/"], ["Gala tickets", "template-support.html", "https://byrncenter.org/gala/tickets/"], ["Become a member", "template-support.html", "https://byrncenter.org/become-a-member/"], ["Volunteer", "template-contact.html", "https://byrncenter.org/volunteer/"], ["Book an event", "template-contact.html", "https://byrncenter.org/book-an-event/"]]) +
-      "</div>" +
-      '<div class="footer-col"><h3>Contact</h3><address class="footer-contact">' +
-      "<span>925 Jerusalem Avenue<br>Uniondale, NY 11553</span>" +
-      "<span>Mail: P.O. Box 53, Uniondale, NY 11553</span>" +
+      '<div><h4>Visit</h4><address>' +
+      '<a href="https://maps.google.com/?q=925+Jerusalem+Avenue+Uniondale+NY+11553">925 Jerusalem Avenue<br>Uniondale, NY 11553</a>' +
       '<a href="tel:+15165548124">(516) 554-8124</a>' +
       '<a href="mailto:info@byrncenter.org">info@byrncenter.org</a>' +
-      "</address></div>" +
+      "<span>Mail: P.O. Box 53, Uniondale, NY 11553</span></address></div>" +
+      "<div><h4>Explore</h4>" + links([["About the Center", "template-about.html", "https://byrncenter.org/about/"], ["Programs", "template-program.html", "https://byrncenter.org/programs/"], ["Events calendar", "template-events.html", "https://byrncenter.org/events-calendar/"], ["News and stories", "template-blog-list.html", "https://byrncenter.org/blog/"], ["Business directory", "template-directory.html", "https://byrncenter.org/business-directory/"], ["Contact", "template-contact.html", "https://byrncenter.org/contact-us/"]]) + "</div>" +
+      "<div><h4>Get involved</h4>" + links([["Make a donation", "template-support.html", "https://byrncenter.org/donate/"], ["Starlight Gala", "template-support.html", "https://byrncenter.org/gala/"], ["Become a member", "template-support.html", "https://byrncenter.org/become-a-member/"], ["Volunteer", "template-contact.html", "https://byrncenter.org/volunteer/"], ["Book an event", "template-contact.html", "https://community.byrncenter.org/event-space-request-form"]]) + "</div>" +
       "</div>" +
-      '<div class="footer-bottom"><span>© ' + year + " John J. Byrne Community Center, operated by Uniondale Neighborhood Center, Inc.</span>" +
+      '<div class="base"><span>© ' + year + " John J. Byrne Community Center · Uniondale Neighborhood Center, Inc. · 501(c)(3), EIN 11-2815433</span>" +
       '<ul><li><a href="https://byrncenter.org/privacy-policy/">Privacy Policy</a></li><li><a href="https://byrncenter.org/refund-policy/">Refund Policy</a></li></ul></div>' +
       "</div></footer>";
   }
@@ -364,7 +364,7 @@
         r.hidden = !ok;
         if (ok) shown++;
       });
-      if (count) count.textContent = "Showing " + shown + " of " + rows.length + " URLs";
+      if (count) count.textContent = "Showing " + shown + " of " + rows.length + " pages";
     }
     q.addEventListener("input", run);
     sel.addEventListener("change", run);
@@ -395,20 +395,38 @@
   }
 
 
-  /* ---------- V2 video facade: swap in a youtube-nocookie iframe on click ---------- */
+  /* ---------- Click-to-play YouTube facades ----------
+     [data-yt] (Concept 12: swaps the iframe into [data-yt-frame]) and
+     [data-video] (older cards: swaps it into .vc-media). youtube-nocookie. */
+  function ytFrame(id, title) {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+    f.title = title || "YouTube video";
+    f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    f.setAttribute("allowfullscreen", "");
+    f.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
+    return f;
+  }
   function youtubeFacade() {
+    document.querySelectorAll("[data-yt]").forEach(function (el) {
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        el.removeAttribute("href");
+        var box = el.querySelector("[data-yt-frame]") || el;
+        if (getComputedStyle(box).position === "static") box.style.position = "relative";
+        box.innerHTML = "";
+        box.appendChild(ytFrame(el.getAttribute("data-yt"), el.getAttribute("aria-label")));
+      }, { once: true });
+    });
     document.querySelectorAll("[data-video]").forEach(function (el) {
-      el.addEventListener("click", function () {
+      el.addEventListener("click", function (e) {
         var id = el.getAttribute("data-video");
         var media = el.querySelector(".vc-media");
         if (!id || !media) return;
-        var iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-        iframe.title = el.getAttribute("data-title") || "YouTube video";
-        iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
-        iframe.setAttribute("allowfullscreen", "");
+        if (e) e.preventDefault();
+        if (getComputedStyle(media).position === "static") media.style.position = "relative";
         media.innerHTML = "";
-        media.appendChild(iframe);
+        media.appendChild(ytFrame(id, el.getAttribute("data-title")));
       }, { once: true });
     });
   }

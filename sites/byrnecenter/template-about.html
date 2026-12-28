@@ -6,12 +6,13 @@
 <title>About Us | John J. Byrne Community Center</title>
 <meta name="description" content="The John J. Byrne Community Center is an intergenerational, multicultural, multi-service community center in Uniondale, NY, operated by Uniondale Neighborhood Center, Inc. since 1986.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1B3228">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/_parts/story-group.css">
 </head>
 <body data-page="about">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,16 +22,16 @@
 <main id="main">
 
   <!-- 1. Page hero -->
-  <section class="page-hero" aria-labelledby="ph-title">
+  <section class="page-hero sg-hero" aria-labelledby="ph-title">
     <div class="container">
-      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>About the Center</span>
-      <h1 id="ph-title">We Are The John J. Byrne Community Center</h1>
-      <p>An Intergenerational, Multicultural, Multi-Service Community Center in Uniondale, New York, operated by Uniondale Neighborhood Center, Inc.</p>
-      <div class="tags">
-        <span class="tag tag-dark">Uniondale, NY</span>
-        <span class="tag tag-dark">Since 1986</span>
-        <span class="tag tag-dark">Nonprofit</span>
-      </div>
+      <span class="label c">About the Center · Since 1986</span>
+      <h1 id="ph-title">We are the John J. Byrne <em>Community Center.</em></h1>
+      <p>An intergenerational, multicultural, multi-service community center in Uniondale, New York, operated by Uniondale Neighborhood Center, Inc.</p>
+      <ul class="sg-meta" aria-label="At a glance">
+        <li><b>Uniondale, NY</b> 925 Jerusalem Avenue</li>
+        <li><b>Since 1986</b> Founded by residents</li>
+        <li><b>Nonprofit</b> 501(c)(3)</li>
+      </ul>
     </div>
   </section>
 
@@ -41,276 +42,249 @@
         <li><a href="#mission">Mission</a></li>
         <li><a href="#history">History</a></li>
         <li><a href="#impact">Impact</a></li>
+        <li><a href="#facts">Facts</a></li>
         <li><a href="#team">Team</a></li>
         <li><a href="#partners">Partners</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- 3. Mission -->
-  <section class="section" id="mission" aria-labelledby="mission-title">
+  <!-- 3. Mission: drop cap intro, arched photo, pull quote -->
+  <section class="ab-sec ab-intro" id="mission" aria-labelledby="mission-title">
     <div class="container">
-      <div class="split">
-        <div class="stack">
-          <p class="kicker">Mission</p>
-          <h2 id="mission-title">Building a better community is our main goal</h2>
-          <p class="lede">Welcome to the John J. Byrne Community Center in Uniondale, NY, a multicultural and intergenerational hub operated by Uniondale Neighborhood Center, Inc.</p>
-          <p>We are committed to enhancing family and community life through diverse programs, fostering personal growth, well-being, and robust community connections while promoting lifelong learning and development.</p>
-          <p>Our mission is to foster well-being, provide dynamic learning and growth opportunities, and create a vibrant space for building a brighter, interconnected community.</p>
-        </div>
-        <blockquote class="pull">We envision a future where diverse families unite to fulfill their aspirations.</blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3b. Videos: overview + campus upgrade (click to play) -->
-  <section class="section band-warm" aria-labelledby="about-video-title">
-    <div class="container">
-      <div class="sec-head">
+      <div class="ab-grid">
         <div>
-          <p class="kicker">Watch</p>
-          <h2 id="about-video-title">The Center in motion</h2>
-          <p>An overview of the John J. Byrne Community Center and the ongoing parking lot and campus upgrades at 925 Jerusalem Avenue.</p>
+          <span class="label">Mission</span>
+          <h2 class="h2" id="mission-title">Building a better community is <em>our main goal.</em></h2>
+          <div class="ab-prose">
+            <p>Welcome to the John J. Byrne Community Center in Uniondale, NY, a multicultural and intergenerational hub operated by the nonprofit Uniondale Neighborhood Center, Inc. Uniondale residents founded it in 1986 to create a safe, supportive space where families and youth could thrive, and it carries the name of the Reverend John J. Byrne, honoring his years of dedication to Uniondale's young people.</p>
+            <p>We are committed to enhancing family and community life through diverse programs, fostering personal growth, well-being, and robust community connections while promoting lifelong learning and development.</p>
+            <p>Our mission is to foster well-being, provide dynamic learning and growth opportunities, and create a vibrant space for building a brighter, interconnected community. Under one roof, a child can join a book club after school, a parent can learn a new skill on a Sunday afternoon, and an older neighbor can spend the morning in the Senior Reading Circle.</p>
+          </div>
         </div>
-      </div>
-      <div class="video-grid video-grid-2">
-        <button class="video-card" type="button" data-video="SjW1-gzsXwU" data-title="John J. Byrne Community Center" aria-label="Play video: John J. Byrne Community Center overview">
-          <span class="vc-media">
-            <img src="https://i.ytimg.com/vi/SjW1-gzsXwU/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          </span>
-          <span class="vc-body">
-            <span class="vc-title">John J. Byrne Community Center</span>
-            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube · @byrncenter516</span>
-          </span>
-        </button>
-        <button class="video-card" type="button" data-video="IgNz4xN5Sg0" data-title="Parking Lot Upgrade for John J. Byrne Community Center" aria-label="Play video: Parking Lot Upgrade for John J. Byrne Community Center">
-          <span class="vc-media">
-            <img src="https://i.ytimg.com/vi/IgNz4xN5Sg0/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          </span>
-          <span class="vc-body">
-            <span class="vc-title">Parking Lot Upgrade for John J. Byrne Community Center</span>
-            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube · @byrncenter516</span>
-          </span>
-        </button>
+        <div class="ab-aside">
+          <figure class="ab-arch">
+            <div class="frame arch-frame"><img src="assets/img/shake-a-rake.jpg" alt="Hofstra students clearing leaves on the Byrne Center grounds" width="1400" height="1050" loading="lazy"></div>
+            <figcaption class="frame-caption">Hofstra University students cleared leaves across all three Center properties before winter.</figcaption>
+          </figure>
+          <blockquote class="ab-quote">"We envision a future where diverse families unite to fulfill their aspirations."</blockquote>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. Values: bento tiles on stone -->
-  <section class="section" aria-labelledby="values-title">
+  <!-- 4. Impact: ledger stats -->
+  <section class="ab-sec ab-impact" id="impact" aria-labelledby="impact-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="ab-head">
         <div>
-          <p class="kicker">Our values</p>
-          <h2 id="values-title">What guides our work</h2>
-          <p>Our community center champions inclusivity, empowerment, lifelong learning, and innovation, driven by accountability and excellence.</p>
+          <span class="label">Our impact</span>
+          <h2 class="h2" id="impact-title">Serving Uniondale for <em>over 30 years.</em></h2>
         </div>
+        <p>We have served over 35,000 residents in Uniondale and neighboring communities, either directly or indirectly, in our over 30 years of operations.</p>
       </div>
-      <div class="bento">
-        <div class="bt bt-cobalt bt-wide">
-          <h3>Inclusivity</h3>
-          <p>A welcoming space for all ages, religions, races and nationalities.</p>
-        </div>
-        <div class="bt">
-          <h3>Empowerment</h3>
-          <p>Helping residents build confidence and skills.</p>
-        </div>
-        <div class="bt">
-          <h3>Lifelong learning</h3>
-          <p>Programs for every age and stage.</p>
-        </div>
-        <div class="bt bt-stone bt-wide">
-          <h3>Innovation</h3>
-          <p>New programs such as the free AI and digital safety workshops.</p>
-        </div>
-        <div class="bt">
-          <h3>Accountability</h3>
-          <p>A nonprofit run by and for the Uniondale community.</p>
-        </div>
-        <div class="bt">
-          <h3>Excellence</h3>
-          <p>Skilled local providers deliver safe, supportive experiences.</p>
-        </div>
+      <div class="ab-ledger">
+        <div><b>35K+</b><span>Residents of Uniondale and neighboring communities served</span></div>
+        <div><b>30+</b><span>Years of operation, since residents founded the Center in 1986</span></div>
+        <div><b>1,000+</b><span>People served every year through programs and events</span></div>
+        <div><b>2009</b><span>The year we began honoring local Heroes in the Community</span></div>
+      </div>
+      <div class="ab-links">
+        <a class="lnk" href="https://byrncenter.org/impact-metrics/">Impact metrics</a>
+        <a class="lnk" href="https://byrncenter.org/testimonials/">Community testimonials</a>
       </div>
     </div>
   </section>
 
-  <!-- 5. History -->
-  <section class="section" id="history" aria-labelledby="history-title">
+  <!-- 5. History: drop cap story and brass diamond timeline -->
+  <section class="ab-sec ab-history" id="history" aria-labelledby="history-title">
     <div class="container">
-      <div class="split split-aside">
-        <div class="stack">
-          <p class="kicker">History</p>
-          <h2 id="history-title">A cornerstone of Uniondale since 1986</h2>
-          <p>The John J. Byrne Community Center has been a cornerstone of the Uniondale community for decades. Founded with the vision of creating a welcoming space for all, the Center has evolved into a multifaceted organization that addresses the diverse needs of our residents.</p>
-          <p>Over the years, we have expanded our programs and services to meet the growing demands of the community.</p>
-          <a class="link-arrow" href="https://byrncenter.org/significant-milestones-and-achievements/">Significant milestones and achievements <span aria-hidden="true">→</span></a>
+      <div class="ab-grid">
+        <div>
+          <span class="label">History</span>
+          <h2 class="h2" id="history-title">A cornerstone of Uniondale <em>since 1986.</em></h2>
+          <div class="ab-prose">
+            <p>The John J. Byrne Community Center has been a cornerstone of the Uniondale community for decades. In 1986, Uniondale residents came together to form the organization and give families and youth a safe, supportive space. Assemblywoman Barbara Patton secured state funds, and attorney Joseph P. Margiotta worked pro bono on the project.</p>
+            <p>In 1990 the first building was dedicated to the Reverend John J. Byrne. The Center was later renamed for Monsignor John J. Byrne, with support from the family and the Diocese of Rockville Centre. In 2009 the Center began honoring local Heroes in the Community, now an annual gala, and in September 2026 Justin Brown became Executive Director.</p>
+            <p>Founded with the vision of creating a welcoming space for all, the Center has evolved into a multifaceted organization that addresses the diverse needs of our residents, and over the years we have expanded our programs and services to meet the growing demands of the community.</p>
+          </div>
+          <div class="ab-links">
+            <a class="lnk" href="https://byrncenter.org/significant-milestones-and-achievements/">Significant milestones and achievements</a>
+          </div>
         </div>
-        <ol class="timeline">
-          <li>
-            <span class="tl-year">1986</span>
-            <h3>Residents found the organization</h3>
-            <p>Uniondale residents come together to create a safe, supportive space where families and youth can thrive.</p>
-          </li>
-          <li>
-            <span class="tl-year">Late 1980s</span>
-            <h3>State funds and pro bono legal work</h3>
-            <p>Assemblywoman Barbara Patton secures state funds, and attorney Joseph P. Margiotta works pro bono on the project.</p>
-          </li>
-          <li>
-            <span class="tl-year">1990</span>
-            <h3>First building dedicated</h3>
-            <p>The first building is dedicated to the Reverend John J. Byrne.</p>
-          </li>
-          <li>
-            <span class="tl-year">Later</span>
-            <h3>Renamed for Monsignor John J. Byrne</h3>
-            <p>The Center is renamed for Monsignor John J. Byrne, with support from the family and the Diocese of Rockville Centre.</p>
-          </li>
-          <li>
-            <span class="tl-year">2009</span>
-            <h3>First Heroes in the Community honors</h3>
-            <p>The Center begins honoring local Heroes in the Community at its annual gala.</p>
-          </li>
-          <li>
-            <span class="tl-year">September 2026</span>
-            <h3>New Executive Director</h3>
-            <p>Justin Brown becomes Executive Director of the Center.</p>
-          </li>
+        <ol class="ab-tl" aria-label="Timeline">
+          <li><b>1986</b><h3>Residents found the organization</h3><span>Uniondale residents come together to create a safe, supportive space where families and youth can thrive.</span></li>
+          <li><b>Late 1980s</b><h3>State funds and pro bono legal work</h3><span>Assemblywoman Barbara Patton secures state funds, and attorney Joseph P. Margiotta works pro bono on the project.</span></li>
+          <li><b>1990</b><h3>First building dedicated</h3><span>The first building is dedicated to the Reverend John J. Byrne.</span></li>
+          <li><b>Later</b><h3>Renamed for Monsignor John J. Byrne</h3><span>The Center is renamed for Monsignor John J. Byrne, with support from the family and the Diocese of Rockville Centre.</span></li>
+          <li><b>2009</b><h3>First Heroes in the Community honors</h3><span>The Center begins honoring local Heroes in the Community at its annual gala.</span></li>
+          <li><b>September 2026</b><h3>New Executive Director</h3><span>Justin Brown becomes Executive Director of the Center.</span></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- 6. Impact -->
-  <section class="section band-warm" id="impact" aria-labelledby="impact-title">
+  <!-- 6. Values: chips with a line each -->
+  <section class="ab-sec ab-values" aria-labelledby="values-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="ab-head">
         <div>
-          <p class="kicker">Our impact</p>
-          <h2 id="impact-title">Serving Uniondale for over 30 years</h2>
-          <p>We have served over 35,000 residents in Uniondale and neighboring communities, either directly or indirectly, in our over 30 years of operations.</p>
+          <span class="label">Our values</span>
+          <h2 class="h2" id="values-title">What guides <em>our work.</em></h2>
         </div>
+        <p>Our community center champions inclusivity, empowerment, lifelong learning, and innovation, driven by accountability and excellence.</p>
       </div>
-      <div class="stats stat-light">
-        <div class="stat"><b>35K+</b><span>Residents of Uniondale and neighboring communities served</span></div>
-        <div class="stat"><b>30+</b><span>Years of operation, since residents founded the Center in 1986</span></div>
-        <div class="stat"><b>1,000+</b><span>People served every year through programs and events</span></div>
-        <div class="stat"><b>2009</b><span>The year we began honoring local Heroes in the Community</span></div>
+      <ul class="ab-vals">
+        <li><span class="ab-val">Inclusivity</span><p>A welcoming space for all ages, religions, races and nationalities.</p></li>
+        <li><span class="ab-val">Empowerment</span><p>Helping residents build confidence and skills.</p></li>
+        <li><span class="ab-val">Lifelong learning</span><p>Programs for every age and stage.</p></li>
+        <li><span class="ab-val">Innovation</span><p>New programs such as the free AI and digital safety workshops.</p></li>
+        <li><span class="ab-val">Accountability</span><p>A nonprofit run by and for the Uniondale community.</p></li>
+        <li><span class="ab-val">Excellence</span><p>Skilled local providers deliver safe, supportive experiences.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Videos: Center Overview film block + Parking Lot Upgrade facade -->
+  <section class="film" aria-labelledby="about-video-title">
+    <div class="container">
+      <div class="film-top">
+        <div>
+          <span class="label">Watch</span>
+          <h2 class="h2" id="about-video-title" style="margin-top:16px">The Center <em>in motion.</em></h2>
+        </div>
+        <p>An overview of the John J. Byrne Community Center and the ongoing parking lot and campus upgrades at 925 Jerusalem Avenue.</p>
       </div>
-      <div class="btn-row mt-7">
-        <a class="btn btn-outline" href="https://byrncenter.org/impact-metrics/">Impact metrics <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-outline" href="https://byrncenter.org/testimonials/">Community testimonials <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="cine-frame">
+        <a class="cine" href="https://www.youtube.com/watch?v=SjW1-gzsXwU" data-yt="SjW1-gzsXwU" aria-label="Play video: John J. Byrne Community Center Overview">
+          <span class="cine-ph" data-yt-frame>
+            <img src="https://i.ytimg.com/vi/SjW1-gzsXwU/sddefault.jpg" alt="" width="640" height="480" loading="lazy">
+            <span class="cine-btn" aria-hidden="true"></span>
+            <span class="cine-cap"><b>John J. Byrne Community Center Overview</b><small>YouTube · @byrncenter516</small></span>
+          </span>
+        </a>
+      </div>
+      <div class="film-body ab-film-body">
+        <div>
+          <p>A look inside 925 Jerusalem Avenue: the rooms, the programs and the neighbors who make an intergenerational, multicultural, multi-service center feel like home.</p>
+          <p>The campus is growing too. Our second film follows the parking lot upgrade at the Center.</p>
+        </div>
+        <figure class="ab-vfig">
+          <a class="vid" href="https://www.youtube.com/watch?v=IgNz4xN5Sg0" data-yt="IgNz4xN5Sg0" aria-label="Play video: Parking Lot Upgrade for John J. Byrne Community Center">
+            <span class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/IgNz4xN5Sg0/hq720.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play">Watch</span></span>
+          </a>
+          <figcaption>Parking Lot Upgrade for John J. Byrne Community Center</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- 7. Team -->
-  <section class="section" id="team" aria-labelledby="team-title">
+  <!-- 8. Organization facts and place card -->
+  <section class="ab-sec ab-facts" id="facts" aria-labelledby="facts-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="ab-grid ab-grid-even">
         <div>
-          <p class="kicker">Our team</p>
-          <h2 id="team-title">Board of Directors and Executive Director</h2>
-          <p>Initials avatars stand in until real headshots arrive from the live site.</p>
+          <span class="label">The organization</span>
+          <h2 class="h2" id="facts-title">Uniondale Neighborhood <em>Center, Inc.</em></h2>
+          <p class="ab-lede">The John J. Byrne Community Center is operated by Uniondale Neighborhood Center, Inc., a 501(c)(3) nonprofit founded by Uniondale residents in 1986.</p>
+          <dl class="ab-dl">
+            <div><dt>Legal name</dt><dd>Uniondale Neighborhood Center, Inc.</dd></div>
+            <div><dt>Doing business as</dt><dd>John J. Byrne Community Center</dd></div>
+            <div><dt>Tax status</dt><dd>501(c)(3) nonprofit</dd></div>
+            <div><dt>EIN</dt><dd>11-2815433</dd></div>
+            <div><dt>IRS ruling</dt><dd>1990</dd></div>
+            <div><dt>Founded</dt><dd>1986, by Uniondale residents</dd></div>
+            <div><dt>Main address</dt><dd>925 Jerusalem Avenue, Uniondale, NY 11553</dd></div>
+            <div><dt>Mailing address</dt><dd>P.O. Box 53, Uniondale, NY 11553</dd></div>
+            <div><dt>Satellite properties</dt><dd>800 and 806 Jerusalem Avenue</dd></div>
+            <div><dt>Leadership</dt><dd>David Greaves, President; Justin Brown, Executive Director</dd></div>
+          </dl>
         </div>
-      </div>
-      <div class="grid grid-3">
-        <div class="person">
-          <span class="avatar" aria-hidden="true">JB</span>
-          <h3>Justin Brown</h3>
-          <span class="role">Executive Director · Since September 2026</span>
-          <p>Leads the Center's staff and programs at 925 Jerusalem Avenue.</p>
-        </div>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">DG</span>
-          <h3>David Greaves</h3>
-          <span class="role">President</span>
-        </div>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">IC</span>
-          <h3>Inglish Cooke</h3>
-          <span class="role">Vice President</span>
-        </div>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">CC</span>
-          <h3>Chinyere Croft-Thornhill</h3>
-          <span class="role">Secretary</span>
-        </div>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">RC</span>
-          <h3>Regine M. Cayemitte</h3>
-          <span class="role">Treasurer</span>
-        </div>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">RH</span>
-          <h3>Richard T. Harris</h3>
-          <span class="role">Director</span>
-        </div>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">EM</span>
-          <h3>Edward Moses</h3>
-          <span class="role">Board member</span>
-        </div>
-        <div class="person">
-          <span class="avatar" aria-hidden="true">RM</span>
-          <h3>Renee Moses</h3>
-          <span class="role">Board member</span>
-        </div>
-      </div>
-      <p class="form-note mt-5">Full board bios, titles for Edward and Renee Moses, and headshots migrate from <a href="https://byrncenter.org/our-team/">Our Team</a>. <span class="confirm">[David to confirm: remaining bios and photos]</span></p>
-    </div>
-  </section>
-
-  <!-- Honoree bio variant -->
-  <section class="section-tight band-warm" aria-labelledby="honoree-title">
-    <div class="container">
-      <div class="split split-aside">
-        <div class="stack">
-          <p class="kicker">Honoree bio variant</p>
-          <h2 id="honoree-title">Past honoree pages use this same template</h2>
-          <p>Each of the nine honoree bio pages shares this hero and shows a single person at large size with their bio and a link back to Past Honorees.</p>
-          <a class="link-arrow" href="https://byrncenter.org/gala/past-honorees/" data-tpl="template-support.html">Past honorees <span aria-hidden="true">→</span></a>
-        </div>
-        <div class="card">
-          <div class="person">
-            <span class="avatar" aria-hidden="true">CR</span>
-            <h3>Charmaine Robin</h3>
-            <span class="role">Honoree bio example</span>
-            <p>Bio text migrates from the live honoree page. <span class="confirm">[David to confirm: honoree photo and bio]</span></p>
-            <a class="link-arrow" href="https://byrncenter.org/charmaine-robin/">Open the live bio page <span aria-hidden="true">→</span></a>
+        <div class="ab-place">
+          <figure class="map-frame"><img src="assets/img/map-925.jpg" alt="Map of 925 Jerusalem Avenue, Uniondale" width="874" height="715" loading="lazy"></figure>
+          <div class="ab-place-card">
+            <span class="label">Visit</span>
+            <address>925 Jerusalem Avenue<br>Uniondale, NY 11553</address>
+            <p>Next to Turtle Hook Middle School, across the street from Grace Cathedral. Parking is in the rear. Satellite locations at 800 and 806 Jerusalem Avenue.</p>
+            <p class="ab-contact"><a href="tel:+15165548124">(516) 554-8124</a><a href="mailto:info@byrncenter.org">info@byrncenter.org</a></p>
+            <a class="btn btn-moss" href="https://maps.google.com/?q=925+Jerusalem+Avenue+Uniondale+NY+11553">Get directions</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. Partners -->
-  <section class="section" id="partners" aria-labelledby="partners-title">
+  <!-- 9. Team -->
+  <section class="ab-sec ab-team" id="team" aria-labelledby="team-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="ab-head">
         <div>
-          <p class="kicker">Partners</p>
-          <h2 id="partners-title">With heartfelt appreciation for our business partners</h2>
-          <p>Your support makes our success possible.</p>
+          <span class="label">Our team</span>
+          <h2 class="h2" id="team-title">Board of Directors and <em>Executive Director.</em></h2>
+        </div>
+        <p>Initials stand in until real headshots arrive from the live site.</p>
+      </div>
+      <ul class="ab-people">
+        <li class="person"><span class="avatar" aria-hidden="true">JB</span><div><h3>Justin Brown</h3><span class="role">Executive Director · Since September 2026</span><p>Leads the Center's staff and programs at 925 Jerusalem Avenue.</p></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">DG</span><div><h3>David Greaves</h3><span class="role">President</span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">IC</span><div><h3>Inglish Cooke</h3><span class="role">Vice President</span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">CC</span><div><h3>Chinyere Croft-Thornhill</h3><span class="role">Secretary</span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">RC</span><div><h3>Regine M. Cayemitte</h3><span class="role">Treasurer</span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">RH</span><div><h3>Richard T. Harris</h3><span class="role">Director</span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">EM</span><div><h3>Edward Moses</h3><span class="role">Board member</span></div></li>
+        <li class="person"><span class="avatar" aria-hidden="true">RM</span><div><h3>Renee Moses</h3><span class="role">Board member</span></div></li>
+      </ul>
+      <p class="form-note ab-note">Full board bios and headshots are on the <a href="https://byrncenter.org/our-team/">Our Team</a> page and will move over with the rest of the site.</p>
+    </div>
+  </section>
+
+  <!-- Honoree bio variant -->
+  <section class="ab-sec ab-honoree" aria-labelledby="honoree-title">
+    <div class="container">
+      <div class="ab-grid ab-grid-even">
+        <div>
+          <span class="label">Honoree bio variant</span>
+          <h2 class="h2 ab-h2-sm" id="honoree-title">Past honoree pages use <em>this same template.</em></h2>
+          <p class="ab-lede">Each of the nine honoree bio pages shares this hero and shows a single person at large size with their bio and a link back to Past Honorees.</p>
+          <div class="ab-links"><a class="lnk" href="https://byrncenter.org/gala/past-honorees/" data-tpl="template-support.html">Past honorees</a></div>
+        </div>
+        <div class="ab-honoree-card">
+          <span class="avatar" aria-hidden="true">CR</span>
+          <div>
+            <span class="role">Honoree bio example</span>
+            <h3>Charmaine Robin</h3>
+            <p>Bio text and a photo move over from the live honoree page.</p>
+            <a class="lnk" href="https://byrncenter.org/charmaine-robin/">Open the live bio page</a>
+          </div>
         </div>
       </div>
-      <div class="partner-strip" aria-label="Business partners">
-        <span>Hicks Nursery</span>
-        <span>Fiori Garden Center</span>
-        <span>Knockout Pest Control</span>
-        <span>Charmaine Robin</span>
-        <span>MSKCC</span>
-      </div>
-      <p class="form-note mt-4">Partner logos from the live site will be placed here in grayscale. <span class="confirm">[David to confirm: current partner list and logo files]</span></p>
-      <div class="cta-band mt-7">
+    </div>
+  </section>
+
+  <!-- 10. Partners -->
+  <section class="ab-sec ab-partners" id="partners" aria-labelledby="partners-title">
+    <div class="container">
+      <div class="ab-head">
         <div>
-          <h2>Partner with us</h2>
+          <span class="label">Partners</span>
+          <h2 class="h2" id="partners-title">With heartfelt appreciation for <em>our business partners.</em></h2>
+        </div>
+        <p>Your support makes our success possible.</p>
+      </div>
+      <ul class="ab-plist" aria-label="Business partners">
+        <li>Hicks Nursery</li>
+        <li>Fiori Garden Center</li>
+        <li>Knockout Pest Control</li>
+        <li>Charmaine Robin</li>
+        <li>MSKCC</li>
+      </ul>
+      <p class="form-note ab-note">These partners and their logos appear on the live site and will be shown here in soft grayscale.</p>
+      <div class="cta-band ab-cta">
+        <div>
+          <h2>Partner <em>with us.</em></h2>
           <p>We are always looking for partners who share our mission and values to collaborate with us on initiatives that benefit our community.</p>
         </div>
-        <a class="btn btn-primary" href="https://byrncenter.org/partner-with-us/" data-tpl="template-support.html">Partner with us <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-brass" href="https://byrncenter.org/partner-with-us/" data-tpl="template-support.html">Partner with us</a>
       </div>
     </div>
   </section>

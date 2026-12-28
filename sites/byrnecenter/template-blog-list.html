@@ -6,12 +6,13 @@
 <title>News and Stories | John J. Byrne Community Center</title>
 <meta name="description" content="News, announcements and stories from the John J. Byrne Community Center in Uniondale, NY, plus the newsletter archive.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1B3228">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/_parts/story-group.css">
 </head>
 <body data-page="news">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,23 +22,18 @@
 <main id="main">
 
   <!-- 1. Page hero -->
-  <section class="page-hero" aria-labelledby="ph-title">
+  <section class="page-hero sg-hero" aria-labelledby="ph-title">
     <div class="container">
-      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>News and stories</span>
-      <h1 id="ph-title">News and Stories</h1>
+      <span class="label c">News and stories</span>
+      <h1 id="ph-title">News and <em>Stories.</em></h1>
       <p>Updates, announcements, and stories from the John J. Byrne Community Center in Uniondale, plus our newsletter archive.</p>
-      <div class="tags">
-        <span class="tag tag-dark">Community</span>
-        <span class="tag tag-dark">In the news</span>
-        <span class="tag tag-dark">Newsletter</span>
-      </div>
     </div>
   </section>
 
   <!-- 2. Filter pills -->
-  <section class="section-tight" id="news-filter" style="padding-bottom:var(--s-5)" aria-label="Filter stories">
+  <section class="nl-filter" id="news-filter" aria-label="Filter stories">
     <div class="container">
-      <div class="filter-bar scroll" role="group" aria-label="Filter by category">
+      <div class="nl-pills" role="group" aria-label="Filter by category">
         <span class="filter-label">Show</span>
         <button class="pill" type="button" data-news-filter="all" aria-pressed="true">All</button>
         <button class="pill" type="button" data-news-filter="community" aria-pressed="false">Community</button>
@@ -49,172 +45,151 @@
     </div>
   </section>
 
-  <!-- 3 and 4. Featured and grid -->
-  <section class="section" style="padding-top:var(--s-5)" aria-labelledby="latest-title">
+  <!-- 3 and 4. Featured story and grid -->
+  <section class="nl-list" aria-labelledby="latest-title">
     <div class="container" data-news-list>
       <h2 id="latest-title" class="sr-only">Latest stories</h2>
 
-      <div class="news-item" data-cat="news" style="margin-bottom:var(--s-6)">
-        <a class="news-card news-feature" href="https://byrncenter.org/uniondale-herald-a-winter-wonderland-inclusive-workshop-at-the-john-j-byrne-community-center/" data-tpl="template-blog-post.html">
-          <span class="nc-media"><img src="assets/img/winter-wonderland.jpg" alt="Siblings Helping Siblings and Helping Hands Psychotherapy representatives with Santa at Winter Wonderland" width="1400" height="702" loading="lazy"></span>
-          <span class="nc-body">
-            <span class="nc-meta"><span class="tag">In the news</span><span>December 22, 2026</span><span>By Dina Jalilzadeh</span></span>
-            <h3>Uniondale Herald: a "Winter Wonderland" inclusive workshop at the Center</h3>
-            <p>Representatives of Siblings Helping Siblings and Helping Hands Psychotherapy joined Santa Claus at Winter Wonderland, originally published in the Uniondale Herald Beacon on December 17, 2026.</p>
-            <span class="link-arrow" aria-hidden="true">Read the story →</span>
+      <div class="news-item nl-feature-item" data-cat="news">
+        <a class="nl-feature" href="https://byrncenter.org/uniondale-herald-a-winter-wonderland-inclusive-workshop-at-the-john-j-byrne-community-center/" data-tpl="template-blog-post.html">
+          <span class="nl-feature-media frame"><img src="assets/img/winter-wonderland.jpg" alt="Siblings Helping Siblings and Helping Hands Psychotherapy representatives with Santa at Winter Wonderland" width="1400" height="702" loading="lazy"></span>
+          <span class="nl-feature-body">
+            <span class="label">Featured · In the news</span>
+            <span class="nl-feature-title">Uniondale Herald: a "Winter Wonderland" inclusive workshop <em>at the Center</em></span>
+            <span class="nl-feature-text">Representatives of Siblings Helping Siblings and Helping Hands Psychotherapy joined Santa Claus at Winter Wonderland, originally published in the Uniondale Herald Beacon on December 17, 2026.</span>
+            <span class="nl-byline">December 22, 2026 · By Dina Jalilzadeh</span>
+            <span class="lnk">Read the story</span>
           </span>
         </a>
       </div>
 
-      <div class="grid grid-3">
+      <div class="nl-grid">
         <div class="news-item" data-cat="community">
-          <a class="news-card" href="https://byrncenter.org/shake-a-rake-hofstra-students-gave-our-grounds-a-saturday/" data-tpl="template-blog-post.html">
-            <span class="nc-media"><img src="assets/img/shake-a-rake.jpg" alt="Hofstra students clearing leaves on the Byrne Center grounds" width="1400" height="1050" loading="lazy"></span>
-            <span class="nc-body">
-              <span class="nc-meta"><span class="tag">Community</span><span>November 29, 2026</span></span>
-              <h3>Shake-A-Rake: Hofstra students gave our grounds a Saturday</h3>
-              <p>Students cleared leaves across all three properties at 925, 800 and 806 Jerusalem Avenue before winter.</p>
+          <a class="nl-card" href="https://byrncenter.org/shake-a-rake-hofstra-students-gave-our-grounds-a-saturday/" data-tpl="template-blog-post.html">
+            <span class="nl-media"><img src="assets/img/shake-a-rake.jpg" alt="Hofstra students clearing leaves on the Byrne Center grounds" width="1400" height="1050" loading="lazy"></span>
+            <span class="nl-body">
+              <span class="nl-meta"><span class="tag">Community</span><span>November 29, 2026</span></span>
+              <span class="nl-title">Shake-A-Rake: Hofstra students gave our grounds a Saturday</span>
+              <span class="nl-text">Students cleared leaves across all three properties at 925, 800 and 806 Jerusalem Avenue before winter.</span>
             </span>
           </a>
         </div>
         <div class="news-item" data-cat="gala">
-          <a class="news-card" href="https://byrncenter.org/heroes-in-the-community-starlight-gala-2026/" data-tpl="template-blog-post.html">
-            <span class="nc-media nc-placeholder"><span>Heroes in the Community<br><em>The Starlight Gala</em></span></span>
-            <span class="nc-body">
-              <span class="nc-meta"><span class="tag tag-amber">Gala</span><span>September 1, 2026</span></span>
-              <h3>Heroes in the Community: celebrating the people who make a difference</h3>
-              <p>Honoring the people who lead, serve, advocate, educate, protect and create opportunities for others.</p>
+          <a class="nl-card" href="https://byrncenter.org/heroes-in-the-community-starlight-gala-2026/" data-tpl="template-blog-post.html">
+            <span class="nl-media nl-ph"><span>Heroes in the Community<br><em>The Starlight Gala</em></span></span>
+            <span class="nl-body">
+              <span class="nl-meta"><span class="tag tag-gold">Gala</span><span>September 1, 2026</span></span>
+              <span class="nl-title">Heroes in the Community: celebrating the people who make a difference</span>
+              <span class="nl-text">Honoring the people who lead, serve, advocate, educate, protect and create opportunities for others.</span>
             </span>
           </a>
         </div>
         <div class="news-item" data-cat="announcements">
-          <a class="news-card" href="https://byrncenter.org/helping-hands-psychotherapy-announces-ce-scholarships-for-uniondale-mental-health-professionals/" data-tpl="template-blog-post.html">
-            <span class="nc-media nc-placeholder"><span>Helping Hands<br><em>Scholarships</em></span></span>
-            <span class="nc-body">
-              <span class="nc-meta"><span class="tag">Announcements</span><span><span class="confirm">[David to confirm: date]</span></span></span>
-              <h3>Helping Hands Psychotherapy announces CE scholarships for Uniondale mental health professionals</h3>
-              <p>Scholarships for two upcoming Foundations of Perinatal Mental Health trainings, in partnership with the Byrne Center.</p>
+          <a class="nl-card" href="https://byrncenter.org/helping-hands-psychotherapy-announces-ce-scholarships-for-uniondale-mental-health-professionals/" data-tpl="template-blog-post.html">
+            <span class="nl-media nl-ph"><span>Helping Hands<br><em>Scholarships</em></span></span>
+            <span class="nl-body">
+              <span class="nl-meta"><span class="tag">Announcements</span><span>Recent</span></span>
+              <span class="nl-title">Helping Hands Psychotherapy announces CE scholarships for Uniondale mental health professionals</span>
+              <span class="nl-text">Scholarships for two upcoming Foundations of Perinatal Mental Health trainings, in partnership with the Byrne Center.</span>
             </span>
           </a>
         </div>
         <div class="news-item" data-cat="newsletter">
-          <a class="news-card" href="https://byrncenter.org/newsletter-archive/" data-tpl="template-blog-list.html">
-            <span class="nc-media nc-placeholder"><span>Newsletter<br><em>Archive</em></span></span>
-            <span class="nc-body">
-              <span class="nc-meta"><span class="tag tag-amber">Newsletter</span><span>Archive</span></span>
-              <h3>Catch up on past newsletters</h3>
-              <p>Community Center Matters, Uniondale Matters and Karley's Corner, collected in the newsletter archive.</p>
+          <a class="nl-card" href="https://byrncenter.org/newsletter-archive/" data-tpl="template-blog-list.html">
+            <span class="nl-media nl-ph"><span>Newsletter<br><em>Archive</em></span></span>
+            <span class="nl-body">
+              <span class="nl-meta"><span class="tag tag-gold">Newsletter</span><span>Archive</span></span>
+              <span class="nl-title">Catch up on past newsletters</span>
+              <span class="nl-text">Community Center Matters, Uniondale Matters and Karley's Corner, collected in the newsletter archive.</span>
             </span>
           </a>
         </div>
         <div class="news-item" data-cat="community">
-          <a class="news-card" href="https://byrncenter.org/gov-pataki-visits-uniondale-neighborhood-center/" data-tpl="template-blog-post.html">
-            <span class="nc-media nc-placeholder"><span>From the archive</span></span>
-            <span class="nc-body">
-              <span class="nc-meta"><span class="tag">Community</span><span>November 27, 1994</span></span>
-              <h3>Gov. Pataki visits Uniondale Neighborhood Center</h3>
-              <p>A visit from New York Governor George Pataki, from the Center's early years.</p>
+          <a class="nl-card" href="https://byrncenter.org/gov-pataki-visits-uniondale-neighborhood-center/" data-tpl="template-blog-post.html">
+            <span class="nl-media nl-ph"><span>From the<br><em>archive</em></span></span>
+            <span class="nl-body">
+              <span class="nl-meta"><span class="tag">Community</span><span>November 27, 1994</span></span>
+              <span class="nl-title">Gov. Pataki visits Uniondale Neighborhood Center</span>
+              <span class="nl-text">A visit from New York Governor George Pataki, from the Center's early years.</span>
             </span>
           </a>
         </div>
         <div class="news-item" data-cat="announcements">
-          <a class="news-card" href="https://byrncenter.org/nhcc-and-unc-formalize-cba/" data-tpl="template-blog-post.html">
-            <span class="nc-media nc-placeholder"><span>From the archive</span></span>
-            <span class="nc-body">
-              <span class="nc-meta"><span class="tag">Announcements</span><span>September 15, 2008</span></span>
-              <h3>NHCC and UNC formalize CBA</h3>
-              <p>Uniondale Neighborhood Center and the Uniondale Community Council formalize a community benefits agreement.</p>
+          <a class="nl-card" href="https://byrncenter.org/nhcc-and-unc-formalize-cba/" data-tpl="template-blog-post.html">
+            <span class="nl-media nl-ph"><span>From the<br><em>archive</em></span></span>
+            <span class="nl-body">
+              <span class="nl-meta"><span class="tag">Announcements</span><span>September 15, 2008</span></span>
+              <span class="nl-title">NHCC and UNC formalize CBA</span>
+              <span class="nl-text">Uniondale Neighborhood Center and the Uniondale Community Council formalize a community benefits agreement.</span>
             </span>
           </a>
         </div>
       </div>
 
-      <div class="card empty-state" id="news-empty" role="status">
+      <div class="card empty-state nl-empty" id="news-empty" role="status">
         <h3>No stories in this category yet</h3>
         <p>Choose All to see every story, or browse the newsletter archive below.</p>
       </div>
 
-      <nav class="pagination" aria-label="News pages">
+      <nav class="pagination nl-pages" aria-label="News pages">
         <a href="https://byrncenter.org/blog/" aria-current="page">1</a>
         <a href="https://byrncenter.org/blog/?paged=2">2</a>
         <a href="https://byrncenter.org/blog/?paged=3">3</a>
       </nav>
-      <p class="form-note center mt-4"><span class="confirm">[David to confirm: live blog pagination URLs]</span></p>
     </div>
   </section>
 
-  <!-- 4b. From YouTube: click-to-play facade cards -->
-  <section class="section band-warm" aria-labelledby="yt-title">
+  <!-- 4b. From YouTube: arched click-to-play facades -->
+  <section class="nl-watch" aria-labelledby="yt-title">
     <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Video</p>
-          <h2 id="yt-title">From @byrncenter516 on YouTube</h2>
-          <p>Recent videos from the Center's YouTube channel.</p>
-        </div>
-        <a class="btn btn-outline" href="https://www.youtube.com/@byrncenter516" rel="noopener" target="_blank">Visit the channel <span class="arrow" aria-hidden="true">→</span></a>
+      <div class="nl-watch-head">
+        <span class="label c">Video</span>
+        <h2 class="h2" id="yt-title">From <em>@byrncenter516</em> on YouTube.</h2>
+        <p>Recent videos from the Center's YouTube channel.</p>
       </div>
-      <div class="video-grid video-grid-4">
-        <button class="video-card" type="button" data-video="uOtRNZoIXv4" data-title="Build the Fields: John J. Byrne Community Center, Uniondale" aria-label="Play video: Build the Fields: John J. Byrne Community Center, Uniondale">
-          <span class="vc-media">
-            <img src="https://i.ytimg.com/vi/uOtRNZoIXv4/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          </span>
-          <span class="vc-body">
-            <span class="vc-title">Build the Fields: John J. Byrne Community Center, Uniondale</span>
-            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
-          </span>
-        </button>
-        <button class="video-card" type="button" data-video="Lpegh8j3e6w" data-title="Heroes in the Community 2026 | Starlight Gala" aria-label="Play video: Heroes in the Community 2026, Starlight Gala">
-          <span class="vc-media">
-            <img src="https://i.ytimg.com/vi/Lpegh8j3e6w/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          </span>
-          <span class="vc-body">
-            <span class="vc-title">Heroes in the Community 2026 | Starlight Gala</span>
-            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
-          </span>
-        </button>
-        <button class="video-card" type="button" data-video="F-fLwCYRr6I" data-title="Breakfast With Santa" aria-label="Play video: Breakfast With Santa">
-          <span class="vc-media">
-            <img src="https://i.ytimg.com/vi/F-fLwCYRr6I/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          </span>
-          <span class="vc-body">
-            <span class="vc-title">Breakfast With Santa</span>
-            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
-          </span>
-        </button>
-        <button class="video-card" type="button" data-video="v4SQuuXKxXQ" data-title="Uniondale Community Festival" aria-label="Play video: Uniondale Community Festival">
-          <span class="vc-media">
-            <img src="https://i.ytimg.com/vi/v4SQuuXKxXQ/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-            <span class="vc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-          </span>
-          <span class="vc-body">
-            <span class="vc-title">Uniondale Community Festival</span>
-            <span class="vc-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>YouTube</span>
-          </span>
-        </button>
+      <div class="nl-vrow">
+        <figure>
+          <a class="vid arch-v" href="https://www.youtube.com/watch?v=uOtRNZoIXv4" data-yt="uOtRNZoIXv4" aria-label="Play video: Build the Fields: John J. Byrne Community Center, Uniondale">
+            <span class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/uOtRNZoIXv4/hq720.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play">Watch</span></span>
+          </a>
+          <figcaption>Build the Fields: John J. Byrne Community Center, Uniondale</figcaption>
+        </figure>
+        <figure>
+          <a class="vid arch-v" href="https://www.youtube.com/watch?v=Lpegh8j3e6w" data-yt="Lpegh8j3e6w" aria-label="Play video: Heroes in the Community 2026, Starlight Gala">
+            <span class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/Lpegh8j3e6w/hq720.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play">Watch</span></span>
+          </a>
+          <figcaption>Heroes in the Community 2026 | Starlight Gala</figcaption>
+        </figure>
+        <figure>
+          <a class="vid arch-v" href="https://www.youtube.com/watch?v=F-fLwCYRr6I" data-yt="F-fLwCYRr6I" aria-label="Play video: Breakfast With Santa">
+            <span class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/F-fLwCYRr6I/hqdefault.jpg" alt="" width="480" height="360" loading="lazy"><span class="play">Watch</span></span>
+          </a>
+          <figcaption>Breakfast With Santa</figcaption>
+        </figure>
+        <figure>
+          <a class="vid arch-v" href="https://www.youtube.com/watch?v=v4SQuuXKxXQ" data-yt="v4SQuuXKxXQ" aria-label="Play video: Uniondale Community Festival">
+            <span class="ph" data-yt-frame><img src="https://i.ytimg.com/vi/v4SQuuXKxXQ/hq720.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play">Watch</span></span>
+          </a>
+          <figcaption>Uniondale Community Festival</figcaption>
+        </figure>
       </div>
+      <p class="nl-watch-foot"><a class="lnk" href="https://www.youtube.com/@byrncenter516" rel="noopener" target="_blank">Visit the channel on YouTube</a></p>
     </div>
   </section>
 
   <!-- 5. Newsletter and archive -->
-  <section class="section" aria-labelledby="nl-title">
+  <section class="nl-letter" aria-labelledby="nl-title">
     <div class="container">
-      <div class="split split-aside">
+      <div class="nl-letter-grid">
         <div class="newsletter">
-          <p class="kicker">Newsletter</p>
-          <h2 id="nl-title">Stay in the loop</h2>
-          <p class="lede">Events, workshops and news from the Center, in your inbox. Subscribe to keep informed.</p>
-          <form action="#" onsubmit="return false">
-            <label class="sr-only" for="nl-email">Email address</label>
-            <input class="input" id="nl-email" type="email" placeholder="Your email address" autocomplete="email">
-            <button class="btn btn-dark" type="submit">Subscribe</button>
-          </form>
-          <p class="form-note">Newsletter signup connects to the Center's mailing list at migration. <span class="confirm">[David to confirm: mailing list provider]</span></p>
+          <span class="label">Newsletter</span>
+          <h2 class="h2" id="nl-title">Stay <em>in the loop.</em></h2>
+          <p class="nl-lede">Events, workshops and news from the Center, in your inbox. Subscribe to keep informed.</p>
+          <p style="margin:20px 0"><a class="btn btn-moss" href="https://community.byrncenter.org/newsletter-subscriber" target="_blank" rel="noopener">Subscribe to the newsletter</a></p>
+          <p class="form-note">Opens the Center's newsletter signup form in a new tab.</p>
         </div>
-        <aside class="card" aria-label="Newsletter archive">
+        <aside class="nl-archive" aria-label="Newsletter archive">
+          <span class="plate">Archive drawer</span>
           <h3>Newsletter archive</h3>
           <ul class="archive-list">
             <li><a href="https://byrncenter.org/category/community-center-matters/" data-tpl="template-blog-list.html">Community Center Matters</a><span>Category</span></li>
@@ -222,25 +197,24 @@
             <li><a href="https://byrncenter.org/category/karleys-corner/" data-tpl="template-blog-list.html">Karley's Corner</a><span>Category</span></li>
             <li><a href="https://byrncenter.org/newsletter-archive/" data-tpl="template-blog-list.html">All past issues</a><span>Archive</span></li>
           </ul>
-          <p class="form-note mt-4"><span class="confirm">[David to confirm: month-by-month archive list]</span></p>
         </aside>
       </div>
     </div>
   </section>
 
   <!-- 6. Follow us -->
-  <section class="section-tight band-white" aria-labelledby="follow-title">
+  <section class="nl-follow" aria-labelledby="follow-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="nl-follow-in">
         <div>
-          <p class="kicker">Follow us</p>
-          <h2 id="follow-title">Connect on social media</h2>
+          <span class="label">Follow us</span>
+          <h2 id="follow-title">Connect on <em>social media.</em></h2>
           <p>Stay updated with our latest news and events by following the Center.</p>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-outline" href="https://facebook.com/byrncenter" rel="noopener">Facebook</a>
-          <a class="btn btn-outline" href="https://instagram.com/byrncenter" rel="noopener">Instagram</a>
-          <a class="link-arrow" href="https://byrncenter.org/social-media/" data-tpl="template-blog-list.html">All social channels <span aria-hidden="true">→</span></a>
+        <div class="nl-follow-acts">
+          <a class="btn btn-ghost" href="https://facebook.com/byrncenter" rel="noopener">Facebook</a>
+          <a class="btn btn-ghost" href="https://instagram.com/byrncenter" rel="noopener">Instagram</a>
+          <a class="lnk" href="https://byrncenter.org/social-media/" data-tpl="template-blog-list.html">All social channels</a>
         </div>
       </div>
     </div>

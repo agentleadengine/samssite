@@ -6,12 +6,13 @@
 <title>Contact Us, Volunteer and Book an Event | John J. Byrne Community Center</title>
 <meta name="description" content="Contact the John J. Byrne Community Center at 925 Jerusalem Avenue, Uniondale, NY. Volunteer, or book a room, parking lot or ballfield for your event.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1B3228">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/_parts/give-group.css">
 </head>
 <body data-page="contact">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,32 +22,35 @@
 <main id="main">
 
   <!-- 1. Page hero -->
-  <section class="page-hero" aria-labelledby="ph-title">
+  <section class="page-hero ct-hero" aria-labelledby="ph-title">
     <div class="container">
-      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Get in touch</span>
-      <h1 id="ph-title">We'd love to hear from you</h1>
-      <p>Thank you for reaching out to us! We're delighted to connect with you and share more about our programs, services, and community events. Whether you have a question, need assistance, or want to get involved, our team is here to help.</p>
-      <div class="tags">
-        <span class="tag tag-dark">Call (516) 554-8124</span>
-        <span class="tag tag-dark">925 Jerusalem Avenue</span>
-      </div>
+      <span class="label c">Get in touch · Visit · Join in</span>
+      <h1 id="ph-title">We would love <em>to hear from you.</em></h1>
+      <p>Ask about a program, stop by during office hours, or use the three tabs below to send a message, offer your time or request a room for your next gathering.</p>
+      <ul class="ct-meta" aria-label="Contact at a glance">
+        <li><b>Call us</b><a href="tel:+15165548124">(516) 554-8124</a></li>
+        <li><b>Visit us</b>925 Jerusalem Avenue, Uniondale, NY 11553</li>
+        <li><b>Office hours</b>Monday to Friday, 11:00 AM to 1:30 PM</li>
+      </ul>
     </div>
   </section>
 
   <!-- 2 to 5. Tabs: Contact, Volunteer, Book -->
-  <section class="section contact-tabs-wrap" aria-label="Contact, volunteer and booking">
+  <section class="section contact-tabs-wrap ct-tabs-wrap" aria-label="Contact, volunteer and booking">
     <div class="container">
-      <div class="tabs" role="tablist" aria-label="Choose a form">
-        <button type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="true" data-hash="contact">Contact</button>
+      <div class="tabs ct-tabs" role="tablist" aria-label="Choose a form">
+        <button type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="true" data-hash="contact">Send a message</button>
         <button type="button" role="tab" id="tab-volunteer" aria-controls="panel-volunteer" aria-selected="false" tabindex="-1" data-hash="volunteer">Volunteer</button>
         <button type="button" role="tab" id="tab-book" aria-controls="panel-book" aria-selected="false" tabindex="-1" data-hash="book">Book an event</button>
       </div>
 
       <!-- 3. Contact panel -->
       <div class="tab-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" tabindex="0">
-        <div class="split">
-          <form class="form" action="#" onsubmit="return false" aria-label="Contact form">
+        <div class="ct-grid">
+          <form class="form ct-form" action="#" onsubmit="return false" aria-label="Contact form">
+            <span class="label">Write to us</span>
             <h2>Send us a message</h2>
+            <p>Tell us what you need and we will get back to you during office hours.</p>
             <div class="form-row">
               <div class="field">
                 <label for="c-name">Name</label>
@@ -64,7 +68,7 @@
               </div>
               <div class="field">
                 <label for="c-subject">Subject</label>
-                <input id="c-subject" name="subject" type="text">
+                <input id="c-subject" name="subject" type="text" placeholder="Programs, events, membership, other">
               </div>
             </div>
             <div class="field">
@@ -72,14 +76,14 @@
               <textarea id="c-msg" name="message" required></textarea>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" type="submit">Send message</button>
+              <button class="btn btn-moss" type="submit">Send message</button>
             </div>
-            <p class="form-note">Form delivery connects to the Center's inbox at migration. <span class="confirm">[David to confirm: form recipient and plugin]</span></p>
+            <p class="form-note">Prefer to reach us directly? Call <a href="tel:+15165548124">(516) 554-8124</a> or email <a href="mailto:info@byrncenter.org">info@byrncenter.org</a>.</p>
           </form>
-          <aside class="stack">
-            <div class="card">
-              <h3>Main location</h3>
-              <ul class="info-list">
+          <aside class="ct-aside">
+            <div class="ct-card">
+              <h3>Visit or call</h3>
+              <ul class="ct-info">
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
                   <span><b>Address</b>925 Jerusalem Avenue, Uniondale, NY 11553</span>
@@ -106,12 +110,12 @@
                 </li>
               </ul>
             </div>
-            <div class="card">
+            <div class="ct-card">
               <h3>Office hours</h3>
-              <table class="hours" aria-label="Office hours">
+              <table class="ct-hours" aria-label="Office hours">
                 <tr><td>Monday to Friday</td><td>11:00 AM to 1:30 PM</td></tr>
                 <tr><td>Saturday</td><td>10:00 AM to 1:00 PM</td></tr>
-                <tr><td>Sunday</td><td>Closed</td></tr>
+                <tr><td>Sunday</td><td>Closed, except classes</td></tr>
               </table>
             </div>
           </aside>
@@ -120,12 +124,13 @@
 
       <!-- 4. Volunteer panel -->
       <div class="tab-panel" role="tabpanel" id="panel-volunteer" aria-labelledby="tab-volunteer" tabindex="0" hidden>
-        <div class="split">
-          <form class="form" action="#" onsubmit="return false" aria-label="Volunteer interest form">
+        <div class="ct-grid">
+          <form class="form ct-form" action="#" onsubmit="return false" aria-label="Volunteer interest form">
+            <span class="label">Give your time</span>
             <h2>Become a volunteer</h2>
-            <p>Join us in making a difference in our community by volunteering at the John J. Byrne Community Center. Whether you have a few hours a week or can commit to a regular schedule, your time and skills are invaluable. From mentoring youth and assisting with events to supporting our administrative tasks, there's a volunteer opportunity for everyone.</p>
-            <fieldset style="border:0;padding:0;margin:0;display:grid;gap:var(--s-2)">
-              <legend class="label" style="font-weight:650;font-size:.92rem;color:var(--navy-900);margin-bottom:var(--s-2)">I am interested in</legend>
+            <p>Join us in making a difference in our community by volunteering at the John J. Byrne Community Center. Whether you have a few hours a week or can commit to a regular schedule, your time and skills are invaluable. From mentoring youth and assisting with events to supporting our administrative tasks, there is a volunteer opportunity for everyone.</p>
+            <fieldset>
+              <legend>I am interested in</legend>
               <div class="choice-row">
                 <label class="choice"><input type="checkbox" name="interest" value="Mentoring youth"><span>Mentoring youth</span></label>
                 <label class="choice"><input type="checkbox" name="interest" value="Assisting with events"><span>Assisting with events</span></label>
@@ -133,8 +138,8 @@
                 <label class="choice"><input type="checkbox" name="interest" value="Other"><span>Other</span></label>
               </div>
             </fieldset>
-            <fieldset style="border:0;padding:0;margin:0;display:grid;gap:var(--s-2)">
-              <legend class="label" style="font-weight:650;font-size:.92rem;color:var(--navy-900);margin-bottom:var(--s-2)">Availability</legend>
+            <fieldset>
+              <legend>Availability</legend>
               <div class="choice-row">
                 <label class="choice"><input type="radio" name="availability" value="Weekdays" checked><span>Weekdays</span></label>
                 <label class="choice"><input type="radio" name="availability" value="Weekends"><span>Weekends</span></label>
@@ -172,147 +177,158 @@
               <textarea id="v-msg" name="message"></textarea>
             </div>
             <div class="btn-row">
-              <button class="btn btn-primary" type="submit">Send volunteer interest</button>
+              <button class="btn btn-moss" type="submit">Send volunteer interest</button>
             </div>
-            <p class="form-note">This replaces the live Volunteer page and application. <span class="confirm">[David to confirm: current volunteer application URL and fields]</span></p>
+            <p class="form-note">You can also call <a href="tel:+15165548124">(516) 554-8124</a> or email <a href="mailto:info@byrncenter.org">info@byrncenter.org</a>.</p>
           </form>
-          <aside class="card">
-            <h3>How to get started</h3>
-            <p>Visit our Volunteer page to learn more about current opportunities, or contact us directly at <a href="tel:+15165548124">(516) 554-8124</a> or <a href="mailto:info@byrncenter.org">info@byrncenter.org</a>.</p>
-            <p class="small">If you would like to partner with us instead, see <a href="https://byrncenter.org/partner-with-us/" data-tpl="template-support.html">Partner with Us</a>.</p>
+          <aside class="ct-aside">
+            <div class="ct-callout">
+              <span class="label">Sign up online</span>
+              <h3>Pick a shift on our Volunteer page</h3>
+              <p>Open opportunities are posted on the Center's volunteer signup page. Choose the times that fit your week and you are all set.</p>
+              <a class="btn btn-brass" href="https://byrncenter.org/volunteer/" rel="noopener">Go to the Volunteer page</a>
+            </div>
+            <div class="ct-card">
+              <h3>How to get started</h3>
+              <p>Visit our Volunteer page to learn more about current opportunities, or contact us directly at <a href="tel:+15165548124">(516) 554-8124</a> or <a href="mailto:info@byrncenter.org">info@byrncenter.org</a>.</p>
+              <p style="margin-top:12px">If you would like to partner with us instead, see <a href="https://byrncenter.org/partner-with-us/" data-tpl="template-support.html">Partner with Us</a>.</p>
+            </div>
           </aside>
         </div>
       </div>
 
       <!-- 5. Book an event panel -->
       <div class="tab-panel" role="tabpanel" id="panel-book" aria-labelledby="tab-book" tabindex="0" hidden>
-        <div class="split">
-          <div class="stack">
-            <h2>Book an event</h2>
-            <p>Host your next meeting, reception or community event at the Byrne Center. Rooms, parking lot and ballfields are available for one-time or recurring bookings.</p>
-            <div class="card">
-              <h3>Rates</h3>
-              <div class="rooms">
-                <div class="room">
-                  <h4>Meeting Room A</h4>
-                  <span class="r-price">from $500 per event</span>
-                  <p>Seats 90 in banquet style.</p>
-                </div>
-                <div class="room">
-                  <h4>Room B</h4>
-                  <span class="r-price">from $250 per event</span>
-                  <p>Meets the live list of bookable spaces. Capacity <span class="confirm">[David to confirm]</span></p>
-                </div>
-                <div class="room">
-                  <h4>Rooms A + B</h4>
-                  <span class="r-price">$650 per event</span>
-                  <p>Combined rooms for larger gatherings.</p>
-                </div>
-                <div class="room">
-                  <h4>Conference Room</h4>
-                  <span class="r-price">from $25 per hour</span>
-                  <p>Small meeting space.</p>
-                </div>
-                <div class="room">
-                  <h4>Room C</h4>
-                  <span class="r-price">from $15 per hour</span>
-                  <p>Small classroom or meeting room.</p>
-                </div>
-                <div class="room">
-                  <h4>Parking Lot</h4>
-                  <span class="r-price">from $500 per event</span>
-                  <p>Rear parking lot at 925 Jerusalem Avenue.</p>
-                </div>
-                <div class="room">
-                  <h4>Ballfields</h4>
-                  <span class="r-price">$75 per hour or $500 per day</span>
-                  <p>Two ballfields used by Uniondale youth programs.</p>
-                </div>
-              </div>
-              <p class="small mt-4">Everything included: rooms come with smart TVs and workstations. <span class="confirm">[David to confirm: full list of included equipment and any deposit]</span></p>
+        <div class="ct-grid">
+          <div class="ct-rates">
+            <span class="label">Rooms and fields</span>
+            <h2 class="h2">Host it <em>at the Center.</em></h2>
+            <p class="ct-rate-note">Host your next meeting, reception or community event at the Byrne Center. Rooms, the parking lot and ballfields are available for one-time or recurring bookings. Rooms come with smart TVs and workstations.</p>
+            <div class="ct-rate">
+              <h4>Meeting Room A</h4>
+              <span class="ct-price">from $500 per event</span>
+              <p>Seats 90 in banquet style.</p>
+            </div>
+            <div class="ct-rate">
+              <h4>Room B</h4>
+              <span class="ct-price">from $250 per event</span>
+              <p>A smaller meeting room, bookable on its own or together with Room A.</p>
+            </div>
+            <div class="ct-rate">
+              <h4>Rooms A + B</h4>
+              <span class="ct-price">$650 per event</span>
+              <p>Combined rooms for larger gatherings.</p>
+            </div>
+            <div class="ct-rate">
+              <h4>Conference Room</h4>
+              <span class="ct-price">from $25 per hour</span>
+              <p>Small meeting space.</p>
+            </div>
+            <div class="ct-rate">
+              <h4>Room C</h4>
+              <span class="ct-price">from $15 per hour</span>
+              <p>Small classroom or meeting room.</p>
+            </div>
+            <div class="ct-rate">
+              <h4>Parking Lot</h4>
+              <span class="ct-price">from $500 per event</span>
+              <p>Rear parking lot at 925 Jerusalem Avenue.</p>
+            </div>
+            <div class="ct-rate">
+              <h4>Ballfields</h4>
+              <span class="ct-price">$75 per hour or $500 per day</span>
+              <p>Two ballfields used by Uniondale youth programs.</p>
             </div>
           </div>
-          <form class="form card" action="#" onsubmit="return false" aria-label="Event booking request form">
-            <h3>Request a booking</h3>
-            <div class="field">
-              <label for="b-type">Type of event</label>
-              <input id="b-type" name="event-type" type="text" placeholder="Meeting, reception, sports, party" required>
+          <div class="ct-aside">
+            <div class="ct-callout">
+              <span class="label">Request a space online</span>
+              <h3>Start your booking request</h3>
+              <p>Fill out the Center's event space request form and staff will confirm availability with you.</p>
+              <a class="btn btn-brass" href="https://community.byrncenter.org/event-space-request-form" rel="noopener">Open the space request form</a>
             </div>
-            <div class="form-row">
+            <form class="form ct-form" action="#" onsubmit="return false" aria-label="Event booking request form">
+              <h3>Or send us the details here</h3>
               <div class="field">
-                <label for="b-date">Preferred date</label>
-                <input id="b-date" name="date" type="date" required>
+                <label for="b-type">Type of event</label>
+                <input id="b-type" name="event-type" type="text" placeholder="Meeting, reception, sports, party" required>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="b-date">Preferred date</label>
+                  <input id="b-date" name="date" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="b-time">Preferred time</label>
+                  <input id="b-time" name="time" type="time">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="b-guests">Number of guests</label>
+                  <input id="b-guests" name="guests" type="number" min="1">
+                </div>
+                <div class="field">
+                  <label for="b-space">Space</label>
+                  <select id="b-space" name="space">
+                    <option>Meeting Room A</option>
+                    <option>Room B</option>
+                    <option>Rooms A + B</option>
+                    <option>Conference Room</option>
+                    <option>Room C</option>
+                    <option>Parking Lot</option>
+                    <option>Ballfields</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+              </div>
+              <fieldset>
+                <legend>Booking type</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="recurring" value="One-time" checked><span>One-time</span></label>
+                  <label class="choice"><input type="radio" name="recurring" value="Recurring"><span>Recurring</span></label>
+                </div>
+              </fieldset>
+              <div class="form-row">
+                <div class="field">
+                  <label for="b-name">Name</label>
+                  <input id="b-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="b-email">Email</label>
+                  <input id="b-email" name="email" type="email" autocomplete="email" required>
+                </div>
               </div>
               <div class="field">
-                <label for="b-time">Preferred time</label>
-                <input id="b-time" name="time" type="time">
+                <label for="b-msg">Anything else we should know?</label>
+                <textarea id="b-msg" name="message"></textarea>
               </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="b-guests">Number of guests</label>
-                <input id="b-guests" name="guests" type="number" min="1">
+              <div class="btn-row">
+                <button class="btn btn-moss" type="submit">Send booking request</button>
               </div>
-              <div class="field">
-                <label for="b-space">Space</label>
-                <select id="b-space" name="space">
-                  <option>Meeting Room A</option>
-                  <option>Room B</option>
-                  <option>Rooms A + B</option>
-                  <option>Conference Room</option>
-                  <option>Room C</option>
-                  <option>Parking Lot</option>
-                  <option>Ballfields</option>
-                  <option>Not sure yet</option>
-                </select>
-              </div>
-            </div>
-            <fieldset style="border:0;padding:0;margin:0;display:grid;gap:var(--s-2)">
-              <legend class="label" style="font-weight:650;font-size:.92rem;color:var(--navy-900);margin-bottom:var(--s-2)">Booking type</legend>
-              <div class="choice-row">
-                <label class="choice"><input type="radio" name="recurring" value="One-time" checked><span>One-time</span></label>
-                <label class="choice"><input type="radio" name="recurring" value="Recurring"><span>Recurring</span></label>
-              </div>
-            </fieldset>
-            <div class="form-row">
-              <div class="field">
-                <label for="b-name">Name</label>
-                <input id="b-name" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="b-email">Email</label>
-                <input id="b-email" name="email" type="email" autocomplete="email" required>
-              </div>
-            </div>
-            <div class="field">
-              <label for="b-msg">Anything else we should know?</label>
-              <textarea id="b-msg" name="message"></textarea>
-            </div>
-            <div class="btn-row">
-              <button class="btn btn-primary" type="submit">Send booking request</button>
-            </div>
-            <p class="form-note">Requests are confirmed by staff. <span class="confirm">[David to confirm: booking form recipient and confirmation page]</span></p>
-          </form>
+              <p class="form-note">Requests are confirmed by staff. You can also call <a href="tel:+15165548124">(516) 554-8124</a>.</p>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 6. Map and directions -->
-  <section class="section band-white" aria-labelledby="visit-title">
+  <section class="section band-white ct-visit" aria-labelledby="visit-title">
     <div class="container">
-      <div class="split split-even" style="align-items:center">
-        <div class="stack">
-          <p class="kicker">Visit us</p>
-          <h2 id="visit-title">925 Jerusalem Avenue, Uniondale</h2>
-          <p class="lede">Next to Turtle Hook Middle School, across the street from Grace Cathedral. Parking is in the rear. Satellite locations at 800 and 806 Jerusalem Avenue.</p>
-          <p>Office hours: Monday to Friday 11:00 AM to 1:30 PM, Saturday 10:00 AM to 1:00 PM, Sunday closed.</p>
-          <div class="btn-row">
-            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=925+Jerusalem+Ave+Uniondale+NY+11553" rel="noopener">Get directions <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="link-arrow" href="tel:+15165548124">Call (516) 554-8124 <span aria-hidden="true">→</span></a>
+      <div class="ct-grid ct-grid-even">
+        <div>
+          <span class="label">Visit us</span>
+          <h2 class="h2" id="visit-title" style="margin-top:16px">925 Jerusalem Avenue, <em>Uniondale.</em></h2>
+          <p style="margin-top:20px;color:var(--bl-mute)">Next to Turtle Hook Middle School, across the street from Grace Cathedral. Parking is in the rear. Satellite locations at 800 and 806 Jerusalem Avenue.</p>
+          <p style="margin-top:14px;color:var(--bl-mute)">Office hours: Monday to Friday 11:00 AM to 1:30 PM, Saturday 10:00 AM to 1:00 PM, Sunday closed except classes.</p>
+          <div class="btn-row" style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn btn-moss" href="https://www.google.com/maps/search/?api=1&amp;query=925+Jerusalem+Ave+Uniondale+NY+11553" rel="noopener">Get directions</a>
+            <a class="lnk" href="tel:+15165548124">Call (516) 554-8124</a>
           </div>
         </div>
-        <div class="map-frame"><img src="assets/img/map-925.jpg" alt="Map showing the Byrne Center at 925 Jerusalem Avenue, Uniondale" width="874" height="715" loading="lazy"></div>
+        <figure class="map-frame" style="margin:0"><img src="assets/img/map-925.jpg" alt="Map showing the Byrne Center at 925 Jerusalem Avenue, Uniondale" width="874" height="715" loading="lazy"></figure>
       </div>
     </div>
   </section>

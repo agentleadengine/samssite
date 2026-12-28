@@ -6,12 +6,13 @@
 <title>Uniondale Local Business Directory | John J. Byrne Community Center</title>
 <meta name="description" content="Search local businesses in Uniondale and Nassau County in the Byrne Center Business Network directory. Free listings for local business owners.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#1B3228">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/_parts/story-group.css">
 </head>
 <body data-page="directory">
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -21,172 +22,155 @@
 <main id="main">
 
   <!-- 1. Page hero -->
-  <section class="page-hero" aria-labelledby="ph-title">
+  <section class="page-hero sg-hero" aria-labelledby="ph-title">
     <div class="container">
-      <span class="chip"><span class="chip-dot" aria-hidden="true"></span>Business Network</span>
-      <h1 id="ph-title">Search local businesses</h1>
+      <span class="label c">Byrne Center Business Network</span>
+      <h1 id="ph-title">Search local <em>businesses.</em></h1>
       <p>Browse businesses based in Uniondale and across Nassau County, listed in the Byrne Center Business Network.</p>
-      <div class="tags">
-        <span class="tag tag-dark">Free listing</span>
-        <span class="tag tag-dark">Uniondale and Nassau County</span>
-      </div>
+      <ul class="sg-meta" aria-label="About the directory">
+        <li><b>Free listing</b> For local business owners</li>
+        <li><b>Uniondale and Nassau County</b> Local businesses</li>
+      </ul>
     </div>
   </section>
 
-  <!-- 2. Search bar -->
-  <section class="section-tight" style="padding-bottom:var(--s-5)" aria-label="Search the directory">
+  <!-- 2. Search drawer -->
+  <section class="dir-search" aria-label="Search the directory">
     <div class="container">
-      <form class="search-bar" id="biz-form" role="search">
-        <label class="sr-only" for="biz-q">Keyword</label>
-        <input id="biz-q" type="search" placeholder="Business name or keyword" autocomplete="off">
-        <label class="sr-only" for="biz-cat">Category</label>
-        <select id="biz-cat">
-          <option value="all">All categories</option>
-          <option value="nonprofit">Nonprofit and Community Organizations</option>
-          <option value="professional">Professional Services</option>
-          <option value="tech">Technology and Media</option>
-          <option value="transport">Transportation and Logistics</option>
-          <option value="other">Other</option>
-        </select>
-        <label class="sr-only" for="biz-town">Town</label>
-        <select id="biz-town">
-          <option value="all">All towns</option>
-          <option value="Uniondale">Uniondale</option>
-          <option value="Hicksville">Hicksville</option>
-          <option value="Valley Stream">Valley Stream</option>
-        </select>
-        <button class="btn btn-dark" type="submit">Search</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- 3. Results -->
-  <section class="section" style="padding-top:var(--s-5)" aria-labelledby="results-title">
-    <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Directory</p>
-          <h2 id="results-title">Local listings</h2>
+      <div class="dir-drawer">
+        <div class="dir-drawer-top">
+          <span class="plate">Card catalogue</span>
+          <span class="dir-hint">Search by name or keyword, then narrow by category or town.</span>
         </div>
-        <p class="muted small" id="biz-count" aria-live="polite">5 businesses</p>
+        <form class="dir-form" id="biz-form" role="search">
+          <label class="sr-only" for="biz-q">Keyword</label>
+          <input id="biz-q" type="search" placeholder="Business name or keyword" autocomplete="off">
+          <label class="sr-only" for="biz-cat">Category</label>
+          <select id="biz-cat">
+            <option value="all">All categories</option>
+            <option value="nonprofit">Nonprofit and Community Organizations</option>
+            <option value="professional">Professional Services</option>
+            <option value="tech">Technology and Media</option>
+            <option value="transport">Transportation and Logistics</option>
+            <option value="other">Other</option>
+          </select>
+          <label class="sr-only" for="biz-town">Town</label>
+          <select id="biz-town">
+            <option value="all">All towns</option>
+            <option value="Uniondale">Uniondale</option>
+            <option value="Hicksville">Hicksville</option>
+            <option value="Valley Stream">Valley Stream</option>
+          </select>
+          <button class="btn btn-brass" type="submit">Search</button>
+        </form>
       </div>
-      <div class="grid grid-3">
-        <div class="biz-item" data-name="John J. Byrne Community Center" data-cat="nonprofit" data-town="Uniondale">
-          <div class="card biz-card">
-            <span class="biz-logo" aria-hidden="true">JB</span>
-            <div>
-              <span class="biz-cat">Nonprofit and Community Organizations</span>
-              <h3><a href="https://byrncenter.org/directory/john-j-byrne-community-center-uniondale/" data-tpl="template-directory.html">John J. Byrne Community Center</a></h3>
-              <div class="biz-lines">
-              <span class="biz-lines">
-                <span>925 Jerusalem Avenue, Uniondale, NY 11553</span>
-                <a href="tel:+15165548124">(516) 554-8124</a>
-              </span>
+    </div>
+  </section>
+
+  <!-- 3. Results: catalogue cards -->
+  <section class="dir-results" aria-labelledby="results-title">
+    <div class="container">
+      <div class="dir-head">
+        <div>
+          <span class="label">Directory</span>
+          <h2 class="h2" id="results-title">Local <em>listings.</em></h2>
+        </div>
+        <p class="dir-count" id="biz-count" aria-live="polite">5 businesses</p>
+      </div>
+      <div class="dir-grid">
+        <div class="biz-item dir-feat" data-name="John J. Byrne Community Center" data-cat="nonprofit" data-town="Uniondale">
+          <article class="dir-card">
+            <div class="dir-card-top"><span class="dir-cat">Nonprofit and Community Organizations</span><span class="biz-logo" aria-hidden="true">JB</span></div>
+            <h3><a href="https://byrncenter.org/directory/john-j-byrne-community-center-uniondale/" data-tpl="template-directory.html">John J. Byrne Community Center</a></h3>
+            <div class="dir-lines">
+              <span>925 Jerusalem Avenue, Uniondale, NY 11553</span>
+              <a href="tel:+15165548124">(516) 554-8124</a>
             </div>
-            </div>
-          </div>
+          </article>
         </div>
         <div class="biz-item" data-name="Art of Media Design LLC" data-cat="tech" data-town="Hicksville">
-          <div class="card biz-card">
-            <span class="biz-logo" aria-hidden="true">AM</span>
-            <div>
-              <span class="biz-cat">Technology and Media</span>
-              <h3><a href="https://byrncenter.org/directory/art-of-media-design-llc/" data-tpl="template-directory.html">Art of Media Design, LLC</a></h3>
-              <div class="biz-lines">
-              <span class="biz-lines">
-                <span>Hicksville, NY</span>
-                <a href="tel:+16317424187">631-742-4187</a>
-              </span>
+          <article class="dir-card">
+            <div class="dir-card-top"><span class="dir-cat">Technology and Media</span><span class="biz-logo" aria-hidden="true">AM</span></div>
+            <h3><a href="https://byrncenter.org/directory/art-of-media-design-llc/" data-tpl="template-directory.html">Art of Media Design, LLC</a></h3>
+            <div class="dir-lines">
+              <span>Hicksville, NY</span>
+              <a href="tel:+16317424187">631-742-4187</a>
             </div>
-            </div>
-          </div>
+          </article>
         </div>
         <div class="biz-item" data-name="Misbah Chaudhry Law Firm PLLC" data-cat="professional" data-town="Hicksville">
-          <div class="card biz-card">
-            <span class="biz-logo" aria-hidden="true">MC</span>
-            <div>
-              <span class="biz-cat">Professional Services</span>
-              <h3><a href="https://byrncenter.org/directory/misbah-chaudhry-law-firm-pllc/" data-tpl="template-directory.html">Misbah Chaudhry Law Firm, PLLC</a></h3>
-              <div class="biz-lines">
-              <span class="biz-lines">
-                <span>Hicksville, NY</span>
-                <a href="tel:+15165957703">(516) 595-7703</a>
-              </span>
+          <article class="dir-card">
+            <div class="dir-card-top"><span class="dir-cat">Professional Services</span><span class="biz-logo" aria-hidden="true">MC</span></div>
+            <h3><a href="https://byrncenter.org/directory/misbah-chaudhry-law-firm-pllc/" data-tpl="template-directory.html">Misbah Chaudhry Law Firm, PLLC</a></h3>
+            <div class="dir-lines">
+              <span>Hicksville, NY</span>
+              <a href="tel:+15165957703">(516) 595-7703</a>
             </div>
-            </div>
-          </div>
+          </article>
         </div>
         <div class="biz-item" data-name="Adam Black Truck" data-cat="transport" data-town="Valley Stream">
-          <div class="card biz-card">
-            <span class="biz-logo" aria-hidden="true">AB</span>
-            <div>
-              <span class="biz-cat">Transportation and Logistics</span>
-              <h3><a href="https://byrncenter.org/directory/adam-black-truck/" data-tpl="template-directory.html">Adam Black Truck</a></h3>
-              <div class="biz-lines">
-              <span class="biz-lines">
-                <span>Valley Stream, NY</span>
-                <a href="tel:+15164400000">+1 (516) 440-0000</a>
-              </span>
+          <article class="dir-card">
+            <div class="dir-card-top"><span class="dir-cat">Transportation and Logistics</span><span class="biz-logo" aria-hidden="true">AB</span></div>
+            <h3><a href="https://byrncenter.org/directory/adam-black-truck/" data-tpl="template-directory.html">Adam Black Truck</a></h3>
+            <div class="dir-lines">
+              <span>Valley Stream, NY</span>
+              <a href="tel:+15164400000">+1 (516) 440-0000</a>
             </div>
-            </div>
-          </div>
+          </article>
         </div>
         <div class="biz-item" data-name="Maid Brigade of Long Island" data-cat="other" data-town="Hicksville">
-          <div class="card biz-card">
-            <span class="biz-logo" aria-hidden="true">MB</span>
-            <div>
-              <span class="biz-cat">Other</span>
-              <h3><a href="https://byrncenter.org/directory/maid-brigade-of-long-island/" data-tpl="template-directory.html">Maid Brigade of Long Island</a></h3>
-              <div class="biz-lines">
-              <span class="biz-lines">
-                <span>Hicksville, NY</span>
-                <a href="tel:+15169376243">(516) 937-6243</a>
-              </span>
+          <article class="dir-card">
+            <div class="dir-card-top"><span class="dir-cat">Other</span><span class="biz-logo" aria-hidden="true">MB</span></div>
+            <h3><a href="https://byrncenter.org/directory/maid-brigade-of-long-island/" data-tpl="template-directory.html">Maid Brigade of Long Island</a></h3>
+            <div class="dir-lines">
+              <span>Hicksville, NY</span>
+              <a href="tel:+15169376243">(516) 937-6243</a>
             </div>
-            </div>
-          </div>
+          </article>
         </div>
       </div>
 
-      <div class="card empty-state" id="biz-empty" role="status">
+      <div class="card empty-state dir-empty" id="biz-empty" role="status">
         <h3>No businesses match your search</h3>
         <p>Try another keyword, or choose All categories and All towns.</p>
       </div>
-      <p class="form-note mt-5">Listing details and categories come from the live directory. <span class="confirm">[David to confirm: listing categories and full addresses from the live site]</span></p>
+      <p class="form-note dir-note">Listing details and categories come from the live directory and stay the same in the new site.</p>
     </div>
   </section>
 
-  <!-- 4. For business owners: stone band with cobalt action -->
-  <section class="section band-warm" aria-labelledby="bcbn-title">
+  <!-- 4. For business owners: moss band -->
+  <section class="dir-join" aria-labelledby="bcbn-title">
     <div class="container">
-      <div class="split split-even" style="align-items:center">
-        <div class="stack">
-          <p class="kicker">Business Network</p>
-          <h2 id="bcbn-title">The Byrne Center Business Network is a free listing</h2>
-          <p>List your business in the Uniondale Local Business Directory, reach neighbors and show support for the Center's work.</p>
-          <p class="small">Already a member? Sign in to manage your listing.</p>
+      <div class="dir-join-grid">
+        <div>
+          <span class="label">Business Network</span>
+          <h2 class="h2" id="bcbn-title">The Byrne Center Business Network is <em>a free listing.</em></h2>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://byrncenter.org/list-your-business/" data-tpl="template-directory.html">Join the BCBN, free <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="link-arrow" href="https://byrncenter.org/member-login/" data-tpl="template-directory.html">Member login <span aria-hidden="true">→</span></a>
+        <div>
+          <p>List your business in the Uniondale Local Business Directory, reach neighbors and show support for the Center's work.</p>
+          <p>Already a member? Sign in to manage your listing.</p>
+          <div class="dir-join-acts">
+            <a class="btn btn-brass" href="https://byrncenter.org/list-your-business/" data-tpl="template-directory.html">Join the BCBN, free</a>
+            <a class="lnk" href="https://byrncenter.org/member-login/" data-tpl="template-directory.html">Member login</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- 5. Single listing variant -->
-  <section class="section" aria-labelledby="single-title">
+  <section class="dir-single" aria-labelledby="single-title">
     <div class="container">
-      <div class="sec-head">
+      <div class="dir-head">
         <div>
-          <p class="kicker">Single listing variant</p>
-          <h2 id="single-title">Each listing gets its own page</h2>
-          <p>A single listing page uses this template with the business name and category in the hero, contact details, a map, and a link to report a change.</p>
+          <span class="label">Single listing variant</span>
+          <h2 class="h2" id="single-title">Each listing gets <em>its own page.</em></h2>
         </div>
+        <p>A single listing page uses this template with the business name and category in the hero, contact details, a map, and a link to report a change.</p>
       </div>
-      <div class="split split-even">
-        <div class="card">
-          <span class="biz-cat">Nonprofit and Community Organizations</span>
+      <div class="dir-single-grid">
+        <article class="dir-card dir-card-lg">
+          <div class="dir-card-top"><span class="dir-cat">Nonprofit and Community Organizations</span><span class="biz-logo" aria-hidden="true">JB</span></div>
           <h3>John J. Byrne Community Center</h3>
           <ul class="info-list">
             <li>
@@ -202,9 +186,9 @@
               <span><b>Email</b><a href="mailto:info@byrncenter.org">info@byrncenter.org</a></span>
             </li>
           </ul>
-          <p class="small mt-4"><a href="https://byrncenter.org/directory/john-j-byrne-community-center-uniondale/" data-tpl="template-directory.html">Open the live listing</a> · <a href="mailto:info@byrncenter.org?subject=Directory%20listing%20change">Report a change</a></p>
-        </div>
-        <div class="map-frame"><img src="assets/img/map-925.jpg" alt="Map showing 925 Jerusalem Avenue, Uniondale, NY" width="874" height="715" loading="lazy"></div>
+          <p class="dir-card-links"><a class="lnk" href="https://byrncenter.org/directory/john-j-byrne-community-center-uniondale/" data-tpl="template-directory.html">Open the live listing</a><a class="lnk" href="mailto:info@byrncenter.org?subject=Directory%20listing%20change">Report a change</a></p>
+        </article>
+        <figure class="map-frame dir-map"><img src="assets/img/map-925.jpg" alt="Map showing 925 Jerusalem Avenue, Uniondale, NY" width="874" height="715" loading="lazy"></figure>
       </div>
     </div>
   </section>
