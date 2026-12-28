@@ -1,11 +1,17 @@
 /* John J. Byrne Community Center: shared chrome for the redesign kit.
    Injects the Design Review Bar, site header (with mobile menu) and footer.
-   Pages provide: <body data-page="home">, <div id="review-bar"></div>,
+   Pages provide: <body data-page="home" data-root="../">, <div id="review-bar"></div>,
    <div id="site-header"></div>, <div id="site-footer"></div>.
-   Links carry data-tpl (template file) and href (live byrncenter.org fallback).
-   When a template is built, add its file to BUILT and every link switches to it. */
+   data-root is the relative prefix to the site root ("" at root, "../" one level
+   deep, "../../" two levels). Every link and image below goes through abs(),
+   so the same chrome works under /sites/byrnecenter/ and at a root domain. */
 (function () {
   "use strict";
+
+  var ROOT = document.documentElement.getAttribute("data-root");
+  if (ROOT === null) ROOT = document.body.getAttribute("data-root") || "";
+  var abs = function (p) { return ROOT + p; };
+  var homeHref = ROOT || "./";
 
   // Templates that exist in this kit. Add a file here once it is built.
   var BUILT = ["index.html", "template-program.html", "template-events.html", "template-event-detail.html", "template-about.html", "template-blog-list.html", "template-blog-post.html", "template-support.html", "template-directory.html", "template-contact.html", "templates.html"];
@@ -25,18 +31,19 @@
   ];
 
   var NAV = [
-    { page: "about", label: "About", tpl: "template-about.html", live: "https://byrncenter.org/about/" },
-    { page: "program", label: "Programs", tpl: "template-program.html", live: "https://byrncenter.org/programs/" },
-    { page: "events", label: "Events", tpl: "template-events.html", live: "https://byrncenter.org/events-calendar/" },
-    { page: "news", label: "News", tpl: "template-blog-list.html", live: "https://byrncenter.org/blog/" },
-    { page: "support", label: "Support", tpl: "template-support.html", live: "https://byrncenter.org/gala/" },
-    { page: "directory", label: "Directory", tpl: "template-directory.html", live: "https://byrncenter.org/business-directory/" },
-    { page: "contact", label: "Contact", tpl: "template-contact.html", live: "https://byrncenter.org/contact-us/" }
+    { page: "about", label: "About", path: "about/" },
+    { page: "program", label: "Programs", path: "programs/" },
+    { page: "events", label: "Events", path: "events-calendar/" },
+    { page: "news", label: "News", path: "blog/" },
+    { page: "support", label: "Support", path: "donate/" },
+    { page: "directory", label: "Directory", path: "business-directory/" },
+    { page: "contact", label: "Contact", path: "contact-us/" }
   ];
 
   var built = function (f) { return BUILT.indexOf(f) !== -1; };
-  var href = function (tpl, live) { return built(tpl) ? tpl : (live || "#"); };
-  var current = (location.pathname.split("/").pop() || "index.html");
+  var href = function (path, fallback) { return path ? abs(path) : (fallback || "#"); };
+  var current = location.pathname.endsWith("/") ? "" : (location.pathname.split("/").pop() || "");
+  if (current === "" && (location.pathname === "/" || /\/sites\/byrnecenter\/$/.test(location.pathname))) current = "index.html";
   var page = document.body.getAttribute("data-page") || "";
 
   var ICON = {
@@ -62,7 +69,7 @@
   var CHEV = '<svg class="rd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
   var ARROW_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
   var ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
-  var CREST = '<img src="assets/img/logo-mark.png" alt="" width="50" height="30">' +
+  var CREST = '<img src="' + abs("assets/img/logo-mark.png") + '" alt="" width="50" height="30">' +
     '<span><b>John J. Byrne Community Center</b><small>Uniondale · Est. 1986</small></span>';
 
   /* ---------- Design Review dock: floating bottom pill ----------
@@ -75,7 +82,7 @@
     var list = TEMPLATES.filter(function (t) { return built(t.file) || t.live; });
     var idx = list.findIndex(function (t) { return t.file === current; });
     var cur = idx === -1 ? null : list[idx];
-    var target = function (t) { return built(t.file) ? t.file : t.live; };
+    var target = function (t) { return built(t.file) ? abs(t.file) : t.live; };
     var prev = list[(idx - 1 + list.length) % list.length];
     var next = list[(idx + 1) % list.length];
 
@@ -126,20 +133,20 @@
     var slot = document.getElementById("site-header");
     if (!slot) return;
     var item = function (n) {
-      return '<li><a href="' + href(n.tpl, n.live) + '"' + (n.page === page ? ' aria-current="page"' : "") + ">" + n.label + "</a></li>";
+      return '<li><a href="' + href(n.path) + '"' + (n.page === page ? ' aria-current="page"' : "") + ">" + n.label + "</a></li>";
     };
     var left = NAV.slice(0, 4).map(item).join("");
     var right = NAV.slice(4).map(item).join("");
     var all = NAV.map(item).join("");
-    var donate = href("template-support.html", "https://byrncenter.org/donate/");
-    var rsvp = href("template-event-detail.html", "https://community.byrncenter.org/event-registration");
+    var donate = href("donate/");
+    var rsvp = href("event/free-ai-workshop-jan-10-email-files-calendar/");
 
     slot.outerHTML =
       '<div class="utility"><div class="container"><span>Free AI classes, Sundays Jan 10 to Feb 7, English and Spanish. <a href="' + rsvp + '">Reserve a seat</a></span>' +
       '<span class="r"><a href="tel:+15165548124">(516) 554-8124</a><span>Mon to Fri 11:00 AM to 1:30 PM</span></span></div></div>' +
       '<header class="site-header mast" id="top"><div class="container mast-in">' +
       '<nav class="mast-nav mast-l" aria-label="Main"><ul>' + left + "</ul></nav>" +
-      '<a class="crest" href="index.html" aria-label="John J. Byrne Community Center, home">' + CREST + "</a>" +
+      '<a class="crest" href="' + homeHref + '" aria-label="John J. Byrne Community Center, home">' + CREST + "</a>" +
       '<div class="mast-r"><nav class="mast-nav" aria-label="More"><ul>' + right + "</ul></nav>" +
       '<a class="btn btn-moss btn-donate" href="' + donate + '">Donate</a>' +
       '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">' + ICON.menu + "</button></div>" +
@@ -171,13 +178,13 @@
     var slot = document.getElementById("site-footer");
     if (!slot) return;
     var links = function (items) {
-      return items.map(function (i) { return '<a href="' + href(i[1], i[2]) + '">' + i[0] + "</a>"; }).join("");
+      return items.map(function (i) { return '<a href="' + href(i[1]) + '">' + i[0] + "</a>"; }).join("");
     };
     var year = new Date().getFullYear();
     slot.outerHTML =
       '<footer class="site-footer full"><div class="container">' +
       '<div class="cols">' +
-      '<div><a class="crest" href="index.html" aria-label="John J. Byrne Community Center, home">' + CREST + "</a>" +
+      '<div><a class="crest" href="' + homeHref + '" aria-label="John J. Byrne Community Center, home">' + CREST + "</a>" +
       '<p class="mline">We believe in a future where families of all ages, religions, races, and nationalities come together to achieve their aspirations.</p>' +
       '<div class="social">' + socialHTML + "</div></div>" +
       '<div><h4>Visit</h4><address>' +
@@ -185,18 +192,22 @@
       '<a href="tel:+15165548124">(516) 554-8124</a>' +
       '<a href="mailto:info@byrncenter.org">info@byrncenter.org</a>' +
       "<span>Mail: P.O. Box 53, Uniondale, NY 11553</span></address></div>" +
-      "<div><h4>Explore</h4>" + links([["About the Center", "template-about.html", "https://byrncenter.org/about/"], ["Programs", "template-program.html", "https://byrncenter.org/programs/"], ["Events calendar", "template-events.html", "https://byrncenter.org/events-calendar/"], ["News and stories", "template-blog-list.html", "https://byrncenter.org/blog/"], ["Business directory", "template-directory.html", "https://byrncenter.org/business-directory/"], ["Contact", "template-contact.html", "https://byrncenter.org/contact-us/"]]) + "</div>" +
-      "<div><h4>Get involved</h4>" + links([["Make a donation", "template-support.html", "https://byrncenter.org/donate/"], ["Starlight Gala", "template-support.html", "https://byrncenter.org/gala/"], ["Become a member", "template-support.html", "https://byrncenter.org/become-a-member/"], ["Volunteer", "template-contact.html", "https://byrncenter.org/volunteer/"], ["Book an event", "template-contact.html", "https://community.byrncenter.org/event-space-request-form"]]) + "</div>" +
+      "<div><h4>Explore</h4>" + links([["About the Center", "about/"], ["Programs", "programs/"], ["Events calendar", "events-calendar/"], ["News and stories", "blog/"], ["Business directory", "business-directory/"], ["Contact", "contact-us/"]]) + "</div>" +
+      "<div><h4>Get involved</h4>" + links([["Make a donation", "donate/"], ["Starlight Gala", "gala/"], ["Become a member", "become-a-member/"], ["Volunteer", "volunteer/"], ["Book an event", "book-an-event/"]]) + "</div>" +
       "</div>" +
       '<div class="base"><span>© ' + year + " John J. Byrne Community Center · Uniondale Neighborhood Center, Inc. · 501(c)(3), EIN 11-2815433</span>" +
-      '<ul><li><a href="https://byrncenter.org/privacy-policy/">Privacy Policy</a></li><li><a href="https://byrncenter.org/refund-policy/">Refund Policy</a></li></ul></div>' +
+      '<ul><li><a href="' + href("privacy-policy/") + '">Privacy Policy</a></li><li><a href="' + href("refund-policy/") + '">Refund Policy</a></li></ul></div>' +
       "</div></footer>";
   }
 
   /* ---------- Template-aware links in page content ---------- */
   function tplLinks() {
     document.querySelectorAll("a[data-tpl]").forEach(function (a) {
-      if (built(a.getAttribute("data-tpl"))) a.setAttribute("href", a.getAttribute("data-tpl"));
+      var h = a.getAttribute("href") || "";
+      var tpl = a.getAttribute("data-tpl");
+      // Only swap links that still point at the old live site; local staged
+      // routes have already been rewritten at build time and stay untouched.
+      if (h.indexOf("byrncenter.org") !== -1 && built(tpl)) a.setAttribute("href", abs(tpl));
     });
   }
 
