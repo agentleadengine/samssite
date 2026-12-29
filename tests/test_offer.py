@@ -44,7 +44,7 @@ class OfferTests(unittest.TestCase):
 
     def test_home_calls_to_action_and_work_note(self):
         for name, label in (
-            ('index.html', 'See a workshop example'), ('es/index.html', 'Cómo es el taller'),
+            ('index.html', 'See how a session works'), ('es/index.html', 'Mira cómo trabajamos'),
         ):
             with self.subTest(page=name):
                 soup = read(name)
