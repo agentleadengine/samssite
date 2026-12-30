@@ -916,3 +916,82 @@ img,video {
 .sec-head h2 { max-width: 32ch; }
 .split-col.right p + p { margin-top: 14px; }
 .k-contact a, .k-lib a, .foot a { display:inline-flex; align-items:center; min-height:44px; }
+
+.outcomes {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: clamp(40px, 5vw, 64px) 0;
+}
+
+.outcomes-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 32px;
+    margin-bottom: clamp(24px, 3.2vw, 36px);
+}
+
+.outcomes-head h2 {
+    font: 450 clamp(26px, 2.5vw, 34px)/1.15 var(--display);
+    color: var(--ink);
+    max-width: 28ch;
+}
+
+.outcomes-note {
+    font-size: 15.5px;
+    color: var(--muted);
+    max-width: 48ch;
+}
+
+.outcomes-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(22px, 3vw, 40px);
+}
+
+.outcome-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 2px solid var(--ink);
+    padding-top: 18px;
+}
+
+.outcome-card .outcome-num {
+    font: 450 clamp(36px, 3.8vw, 52px)/1.04 var(--display);
+    color: var(--accent);
+    letter-spacing: -0.02em;
+}
+
+.outcome-card h3 {
+    font: 500 clamp(19px, 1.55vw, 22px)/1.25 var(--display);
+    color: var(--ink);
+}
+
+.outcome-card p {
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--muted);
+}
+
+.outcome-card .outcome-how {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.outcome-card .outcome-how strong {
+    font-weight: 600;
+}
+
+@media (max-width: 920px) {
+    .outcomes-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+}

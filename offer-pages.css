@@ -152,3 +152,61 @@
 @media (max-width: 650px) {
     .offer-main { padding-block: 40px 56px; }
 }
+
+.offer-outcomes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+}
+
+.offer-outcome-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+}
+
+.offer-outcome-card .outcome-num {
+    font: 450 clamp(32px, 3.4vw, 44px)/1.04 var(--display);
+    color: var(--accent);
+    letter-spacing: -0.02em;
+}
+
+.offer-outcome-card h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(19px, 1.55vw, 22px);
+    line-height: 1.25;
+    color: var(--ink);
+}
+
+.offer-outcome-card p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--muted);
+}
+
+.offer-outcome-card .outcome-how {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+}
+
+.offer-outcome-card .outcome-how strong {
+    font-weight: 600;
+}
+
+@media (max-width: 780px) {
+    .offer-outcomes {
+        grid-template-columns: 1fr;
+    }
+}
