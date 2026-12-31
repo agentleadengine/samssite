@@ -30,3 +30,61 @@
         }
     }
 })();
+
+// Tracking (Microsoft Clarity) + the booking calendar.
+// /ma, /it and /teams are the links in website-form notes. They land here with ?from=..., which stays with the visit.
+(() => {
+    const names = { ma: 'ma-form', it: 'it-form', teams: 'teams-form' };
+    let from = names[new URLSearchParams(location.search).get('from')] || '';
+    try {
+        if (from) sessionStorage.setItem('from', from);
+        else from = sessionStorage.getItem('from') || '';
+    } catch {}
+    const seen = new Set();
+    const event = name => {
+        if (seen.has(name) || typeof window.clarity !== 'function') return;
+        seen.add(name);
+        window.clarity('event', name);
+        if (from) window.clarity('event', `${from}_${name}`);
+    };
+    if (from && typeof window.clarity === 'function') window.clarity('set', 'from', from);
+    event('visit');
+    const page = location.pathname.replace(/\.html$/, '').replace(/\/$/, '');
+    if (page === '/testimonials') event('saw_testimonials');
+
+    document.addEventListener('click', e => {
+        const a = e.target.closest?.('a[href]');
+        if (!a) return;
+        const href = a.getAttribute('href');
+        if (href.startsWith('mailto:')) event('clicked_email');
+        else if (href.startsWith('tel:')) event('clicked_phone');
+        else if (/^(\/es)?\/contact$|^contact\.html$/.test(href)) event('clicked_contact');
+        else if (/linkedin\.com/.test(href)) event('clicked_linkedin');
+        else if (/testimonials/.test(href)) event('clicked_testimonials');
+    }, true);
+    document.addEventListener('play', e => { if (e.target.matches?.('video')) event('played_video'); }, true);
+    setTimeout(() => event('stayed_30s'), 30000);
+    addEventListener('scroll', () => {
+        const deep = (scrollY + innerHeight) / document.documentElement.scrollHeight;
+        if (deep > 0.5) event('read_half');
+        if (deep > 0.9) event('read_all');
+    }, { passive: true });
+
+    const watch = (el, fn) => {
+        if (!el) return;
+        const io = new IntersectionObserver(list => {
+            if (list.some(x => x.isIntersecting)) { io.disconnect(); fn(); }
+        });
+        io.observe(el);
+    };
+    watch(document.querySelector('#testimonials'), () => event('saw_testimonials'));
+
+    const cal = document.querySelector('iframe[data-calendar]');
+    if (!cal) return;
+    cal.src = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0kxNAYkyJ9wo8_EgDQ7ZSlqMy-hZs2SD-KyfbgwNHQcyMxSela1UA-lJvzJ0v0FcmwfGkxPeyB?gv=true';
+    watch(cal, () => event('saw_calendar'));
+    // Google does not tell the page about a booking, so count the first click inside the calendar.
+    addEventListener('blur', () => setTimeout(() => {
+        if (document.activeElement === cal) event('used_calendar');
+    }));
+})();
